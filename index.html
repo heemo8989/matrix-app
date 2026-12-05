@@ -13,10 +13,22 @@
   body { -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
   * { -webkit-tap-highlight-color: transparent; }
   input, textarea, select, button { font-family: inherit; }
+
+  /* The native calendar icon renders near-black on a dark field, which makes it
+     almost invisible. Invert it and give the whole field a pointer cursor. */
+  input[type="date"] { color-scheme: dark; }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.72);
+    cursor: pointer;
+    opacity: 0.95;
+    padding: 2px;
+  }
+  input[type="date"]:hover::-webkit-calendar-picker-indicator { filter: invert(1); }
+  input[type="date"]::-webkit-inner-spin-button { display: none; }
 </style>
 </head>
 <body>
 <div id="root"></div>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

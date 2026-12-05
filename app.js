@@ -1,78 +1,10898 @@
-(()=>{var dm=Object.create;var zd=Object.defineProperty;var im=Object.getOwnPropertyDescriptor;var fm=Object.getOwnPropertyNames;var cm=Object.getPrototypeOf,pm=Object.prototype.hasOwnProperty;var Jt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(a){throw t=0,a}};var mm=(e,t,a,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of fm(t))!pm.call(e,o)&&o!==a&&zd(e,o,{get:()=>t[o],enumerable:!(r=im(t,o))||r.enumerable});return e};var gr=(e,t,a)=>(a=e!=null?dm(cm(e)):{},mm(t||!e||!e.__esModule?zd(a,"default",{value:e,enumerable:!0}):a,e));var jd=Jt(R=>{"use strict";var hr=Symbol.for("react.element"),gm=Symbol.for("react.portal"),hm=Symbol.for("react.fragment"),xm=Symbol.for("react.strict_mode"),Lm=Symbol.for("react.profiler"),Im=Symbol.for("react.provider"),ym=Symbol.for("react.context"),Sm=Symbol.for("react.forward_ref"),Cm=Symbol.for("react.suspense"),vm=Symbol.for("react.memo"),wm=Symbol.for("react.lazy"),Od=Symbol.iterator;function km(e){return e===null||typeof e!="object"?null:(e=Od&&e[Od]||e["@@iterator"],typeof e=="function"?e:null)}var qd={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},Hd=Object.assign,Nd={};function ka(e,t,a){this.props=e,this.context=t,this.refs=Nd,this.updater=a||qd}ka.prototype.isReactComponent={};ka.prototype.setState=function(e,t){if(typeof e!="object"&&typeof e!="function"&&e!=null)throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");this.updater.enqueueSetState(this,e,t,"setState")};ka.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(this,e,"forceUpdate")};function bd(){}bd.prototype=ka.prototype;function gn(e,t,a){this.props=e,this.context=t,this.refs=Nd,this.updater=a||qd}var hn=gn.prototype=new bd;hn.constructor=gn;Hd(hn,ka.prototype);hn.isPureReactComponent=!0;var Ud=Array.isArray,_d=Object.prototype.hasOwnProperty,xn={current:null},Wd={key:!0,ref:!0,__self:!0,__source:!0};function Vd(e,t,a){var r,o={},l=null,n=null;if(t!=null)for(r in t.ref!==void 0&&(n=t.ref),t.key!==void 0&&(l=""+t.key),t)_d.call(t,r)&&!Wd.hasOwnProperty(r)&&(o[r]=t[r]);var s=arguments.length-2;if(s===1)o.children=a;else if(1<s){for(var d=Array(s),i=0;i<s;i++)d[i]=arguments[i+2];o.children=d}if(e&&e.defaultProps)for(r in s=e.defaultProps,s)o[r]===void 0&&(o[r]=s[r]);return{$$typeof:hr,type:e,key:l,ref:n,props:o,_owner:xn.current}}function Pm(e,t){return{$$typeof:hr,type:e.type,key:t,ref:e.ref,props:e.props,_owner:e._owner}}function Ln(e){return typeof e=="object"&&e!==null&&e.$$typeof===hr}function Dm(e){var t={"=":"=0",":":"=2"};return"$"+e.replace(/[=:]/g,function(a){return t[a]})}var Rd=/\/+/g;function mn(e,t){return typeof e=="object"&&e!==null&&e.key!=null?Dm(""+e.key):t.toString(36)}function Po(e,t,a,r,o){var l=typeof e;(l==="undefined"||l==="boolean")&&(e=null);var n=!1;if(e===null)n=!0;else switch(l){case"string":case"number":n=!0;break;case"object":switch(e.$$typeof){case hr:case gm:n=!0}}if(n)return n=e,o=o(n),e=r===""?"."+mn(n,0):r,Ud(o)?(a="",e!=null&&(a=e.replace(Rd,"$&/")+"/"),Po(o,t,a,"",function(i){return i})):o!=null&&(Ln(o)&&(o=Pm(o,a+(!o.key||n&&n.key===o.key?"":(""+o.key).replace(Rd,"$&/")+"/")+e)),t.push(o)),1;if(n=0,r=r===""?".":r+":",Ud(e))for(var s=0;s<e.length;s++){l=e[s];var d=r+mn(l,s);n+=Po(l,t,a,d,o)}else if(d=km(e),typeof d=="function")for(e=d.call(e),s=0;!(l=e.next()).done;)l=l.value,d=r+mn(l,s++),n+=Po(l,t,a,d,o);else if(l==="object")throw t=String(e),Error("Objects are not valid as a React child (found: "+(t==="[object Object]"?"object with keys {"+Object.keys(e).join(", ")+"}":t)+"). If you meant to render a collection of children, use an array instead.");return n}function ko(e,t,a){if(e==null)return e;var r=[],o=0;return Po(e,r,"","",function(l){return t.call(a,l,o++)}),r}function Am(e){if(e._status===-1){var t=e._result;t=t(),t.then(function(a){(e._status===0||e._status===-1)&&(e._status=1,e._result=a)},function(a){(e._status===0||e._status===-1)&&(e._status=2,e._result=a)}),e._status===-1&&(e._status=0,e._result=t)}if(e._status===1)return e._result.default;throw e._result}var me={current:null},Do={transition:null},Tm={ReactCurrentDispatcher:me,ReactCurrentBatchConfig:Do,ReactCurrentOwner:xn};function Gd(){throw Error("act(...) is not supported in production builds of React.")}R.Children={map:ko,forEach:function(e,t,a){ko(e,function(){t.apply(this,arguments)},a)},count:function(e){var t=0;return ko(e,function(){t++}),t},toArray:function(e){return ko(e,function(t){return t})||[]},only:function(e){if(!Ln(e))throw Error("React.Children.only expected to receive a single React element child.");return e}};R.Component=ka;R.Fragment=hm;R.Profiler=Lm;R.PureComponent=gn;R.StrictMode=xm;R.Suspense=Cm;R.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=Tm;R.act=Gd;R.cloneElement=function(e,t,a){if(e==null)throw Error("React.cloneElement(...): The argument must be a React element, but you passed "+e+".");var r=Hd({},e.props),o=e.key,l=e.ref,n=e._owner;if(t!=null){if(t.ref!==void 0&&(l=t.ref,n=xn.current),t.key!==void 0&&(o=""+t.key),e.type&&e.type.defaultProps)var s=e.type.defaultProps;for(d in t)_d.call(t,d)&&!Wd.hasOwnProperty(d)&&(r[d]=t[d]===void 0&&s!==void 0?s[d]:t[d])}var d=arguments.length-2;if(d===1)r.children=a;else if(1<d){s=Array(d);for(var i=0;i<d;i++)s[i]=arguments[i+2];r.children=s}return{$$typeof:hr,type:e.type,key:o,ref:l,props:r,_owner:n}};R.createContext=function(e){return e={$$typeof:ym,_currentValue:e,_currentValue2:e,_threadCount:0,Provider:null,Consumer:null,_defaultValue:null,_globalName:null},e.Provider={$$typeof:Im,_context:e},e.Consumer=e};R.createElement=Vd;R.createFactory=function(e){var t=Vd.bind(null,e);return t.type=e,t};R.createRef=function(){return{current:null}};R.forwardRef=function(e){return{$$typeof:Sm,render:e}};R.isValidElement=Ln;R.lazy=function(e){return{$$typeof:wm,_payload:{_status:-1,_result:e},_init:Am}};R.memo=function(e,t){return{$$typeof:vm,type:e,compare:t===void 0?null:t}};R.startTransition=function(e){var t=Do.transition;Do.transition={};try{e()}finally{Do.transition=t}};R.unstable_act=Gd;R.useCallback=function(e,t){return me.current.useCallback(e,t)};R.useContext=function(e){return me.current.useContext(e)};R.useDebugValue=function(){};R.useDeferredValue=function(e){return me.current.useDeferredValue(e)};R.useEffect=function(e,t){return me.current.useEffect(e,t)};R.useId=function(){return me.current.useId()};R.useImperativeHandle=function(e,t,a){return me.current.useImperativeHandle(e,t,a)};R.useInsertionEffect=function(e,t){return me.current.useInsertionEffect(e,t)};R.useLayoutEffect=function(e,t){return me.current.useLayoutEffect(e,t)};R.useMemo=function(e,t){return me.current.useMemo(e,t)};R.useReducer=function(e,t,a){return me.current.useReducer(e,t,a)};R.useRef=function(e){return me.current.useRef(e)};R.useState=function(e){return me.current.useState(e)};R.useSyncExternalStore=function(e,t,a){return me.current.useSyncExternalStore(e,t,a)};R.useTransition=function(){return me.current.useTransition()};R.version="18.3.1"});var Pa=Jt((mx,$d)=>{"use strict";$d.exports=jd()});var ri=Jt(b=>{"use strict";function Cn(e,t){var a=e.length;e.push(t);e:for(;0<a;){var r=a-1>>>1,o=e[r];if(0<Ao(o,t))e[r]=t,e[a]=o,a=r;else break e}}function Ve(e){return e.length===0?null:e[0]}function Mo(e){if(e.length===0)return null;var t=e[0],a=e.pop();if(a!==t){e[0]=a;e:for(var r=0,o=e.length,l=o>>>1;r<l;){var n=2*(r+1)-1,s=e[n],d=n+1,i=e[d];if(0>Ao(s,a))d<o&&0>Ao(i,s)?(e[r]=i,e[d]=a,r=d):(e[r]=s,e[n]=a,r=n);else if(d<o&&0>Ao(i,a))e[r]=i,e[d]=a,r=d;else break e}}return t}function Ao(e,t){var a=e.sortIndex-t.sortIndex;return a!==0?a:e.id-t.id}typeof performance=="object"&&typeof performance.now=="function"?(Xd=performance,b.unstable_now=function(){return Xd.now()}):(In=Date,Kd=In.now(),b.unstable_now=function(){return In.now()-Kd});var Xd,In,Kd,tt=[],Ct=[],Mm=1,ze=null,ue=3,Fo=!1,Zt=!1,Lr=!1,Jd=typeof setTimeout=="function"?setTimeout:null,Zd=typeof clearTimeout=="function"?clearTimeout:null,Qd=typeof setImmediate<"u"?setImmediate:null;typeof navigator<"u"&&navigator.scheduling!==void 0&&navigator.scheduling.isInputPending!==void 0&&navigator.scheduling.isInputPending.bind(navigator.scheduling);function vn(e){for(var t=Ve(Ct);t!==null;){if(t.callback===null)Mo(Ct);else if(t.startTime<=e)Mo(Ct),t.sortIndex=t.expirationTime,Cn(tt,t);else break;t=Ve(Ct)}}function wn(e){if(Lr=!1,vn(e),!Zt)if(Ve(tt)!==null)Zt=!0,Pn(kn);else{var t=Ve(Ct);t!==null&&Dn(wn,t.startTime-e)}}function kn(e,t){Zt=!1,Lr&&(Lr=!1,Zd(Ir),Ir=-1),Fo=!0;var a=ue;try{for(vn(t),ze=Ve(tt);ze!==null&&(!(ze.expirationTime>t)||e&&!ai());){var r=ze.callback;if(typeof r=="function"){ze.callback=null,ue=ze.priorityLevel;var o=r(ze.expirationTime<=t);t=b.unstable_now(),typeof o=="function"?ze.callback=o:ze===Ve(tt)&&Mo(tt),vn(t)}else Mo(tt);ze=Ve(tt)}if(ze!==null)var l=!0;else{var n=Ve(Ct);n!==null&&Dn(wn,n.startTime-t),l=!1}return l}finally{ze=null,ue=a,Fo=!1}}var Bo=!1,To=null,Ir=-1,ei=5,ti=-1;function ai(){return!(b.unstable_now()-ti<ei)}function yn(){if(To!==null){var e=b.unstable_now();ti=e;var t=!0;try{t=To(!0,e)}finally{t?xr():(Bo=!1,To=null)}}else Bo=!1}var xr;typeof Qd=="function"?xr=function(){Qd(yn)}:typeof MessageChannel<"u"?(Sn=new MessageChannel,Yd=Sn.port2,Sn.port1.onmessage=yn,xr=function(){Yd.postMessage(null)}):xr=function(){Jd(yn,0)};var Sn,Yd;function Pn(e){To=e,Bo||(Bo=!0,xr())}function Dn(e,t){Ir=Jd(function(){e(b.unstable_now())},t)}b.unstable_IdlePriority=5;b.unstable_ImmediatePriority=1;b.unstable_LowPriority=4;b.unstable_NormalPriority=3;b.unstable_Profiling=null;b.unstable_UserBlockingPriority=2;b.unstable_cancelCallback=function(e){e.callback=null};b.unstable_continueExecution=function(){Zt||Fo||(Zt=!0,Pn(kn))};b.unstable_forceFrameRate=function(e){0>e||125<e?console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported"):ei=0<e?Math.floor(1e3/e):5};b.unstable_getCurrentPriorityLevel=function(){return ue};b.unstable_getFirstCallbackNode=function(){return Ve(tt)};b.unstable_next=function(e){switch(ue){case 1:case 2:case 3:var t=3;break;default:t=ue}var a=ue;ue=t;try{return e()}finally{ue=a}};b.unstable_pauseExecution=function(){};b.unstable_requestPaint=function(){};b.unstable_runWithPriority=function(e,t){switch(e){case 1:case 2:case 3:case 4:case 5:break;default:e=3}var a=ue;ue=e;try{return t()}finally{ue=a}};b.unstable_scheduleCallback=function(e,t,a){var r=b.unstable_now();switch(typeof a=="object"&&a!==null?(a=a.delay,a=typeof a=="number"&&0<a?r+a:r):a=r,e){case 1:var o=-1;break;case 2:o=250;break;case 5:o=1073741823;break;case 4:o=1e4;break;default:o=5e3}return o=a+o,e={id:Mm++,callback:t,priorityLevel:e,startTime:a,expirationTime:o,sortIndex:-1},a>r?(e.sortIndex=a,Cn(Ct,e),Ve(tt)===null&&e===Ve(Ct)&&(Lr?(Zd(Ir),Ir=-1):Lr=!0,Dn(wn,a-r))):(e.sortIndex=o,Cn(tt,e),Zt||Fo||(Zt=!0,Pn(kn))),e};b.unstable_shouldYield=ai;b.unstable_wrapCallback=function(e){var t=ue;return function(){var a=ue;ue=t;try{return e.apply(this,arguments)}finally{ue=a}}}});var li=Jt((hx,oi)=>{"use strict";oi.exports=ri()});var ip=Jt(Be=>{"use strict";var Fm=Pa(),Me=li();function w(e){for(var t="https://reactjs.org/docs/error-decoder.html?invariant="+e,a=1;a<arguments.length;a++)t+="&args[]="+encodeURIComponent(arguments[a]);return"Minified React error #"+e+"; visit "+t+" for the full message or use the non-minified dev environment for full errors and additional helpful warnings."}var pf=new Set,br={};function ca(e,t){$a(e,t),$a(e+"Capture",t)}function $a(e,t){for(br[e]=t,e=0;e<t.length;e++)pf.add(t[e])}var pt=!(typeof window>"u"||typeof window.document>"u"||typeof window.document.createElement>"u"),Qn=Object.prototype.hasOwnProperty,Bm=/^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/,ni={},ui={};function Em(e){return Qn.call(ui,e)?!0:Qn.call(ni,e)?!1:Bm.test(e)?ui[e]=!0:(ni[e]=!0,!1)}function zm(e,t,a,r){if(a!==null&&a.type===0)return!1;switch(typeof t){case"function":case"symbol":return!0;case"boolean":return r?!1:a!==null?!a.acceptsBooleans:(e=e.toLowerCase().slice(0,5),e!=="data-"&&e!=="aria-");default:return!1}}function Om(e,t,a,r){if(t===null||typeof t>"u"||zm(e,t,a,r))return!0;if(r)return!1;if(a!==null)switch(a.type){case 3:return!t;case 4:return t===!1;case 5:return isNaN(t);case 6:return isNaN(t)||1>t}return!1}function xe(e,t,a,r,o,l,n){this.acceptsBooleans=t===2||t===3||t===4,this.attributeName=r,this.attributeNamespace=o,this.mustUseProperty=a,this.propertyName=e,this.type=t,this.sanitizeURL=l,this.removeEmptyString=n}var ne={};"children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(e){ne[e]=new xe(e,0,!1,e,null,!1,!1)});[["acceptCharset","accept-charset"],["className","class"],["htmlFor","for"],["httpEquiv","http-equiv"]].forEach(function(e){var t=e[0];ne[t]=new xe(t,1,!1,e[1],null,!1,!1)});["contentEditable","draggable","spellCheck","value"].forEach(function(e){ne[e]=new xe(e,2,!1,e.toLowerCase(),null,!1,!1)});["autoReverse","externalResourcesRequired","focusable","preserveAlpha"].forEach(function(e){ne[e]=new xe(e,2,!1,e,null,!1,!1)});"allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(e){ne[e]=new xe(e,3,!1,e.toLowerCase(),null,!1,!1)});["checked","multiple","muted","selected"].forEach(function(e){ne[e]=new xe(e,3,!0,e,null,!1,!1)});["capture","download"].forEach(function(e){ne[e]=new xe(e,4,!1,e,null,!1,!1)});["cols","rows","size","span"].forEach(function(e){ne[e]=new xe(e,6,!1,e,null,!1,!1)});["rowSpan","start"].forEach(function(e){ne[e]=new xe(e,5,!1,e.toLowerCase(),null,!1,!1)});var _u=/[\-:]([a-z])/g;function Wu(e){return e[1].toUpperCase()}"accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(e){var t=e.replace(_u,Wu);ne[t]=new xe(t,1,!1,e,null,!1,!1)});"xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(e){var t=e.replace(_u,Wu);ne[t]=new xe(t,1,!1,e,"http://www.w3.org/1999/xlink",!1,!1)});["xml:base","xml:lang","xml:space"].forEach(function(e){var t=e.replace(_u,Wu);ne[t]=new xe(t,1,!1,e,"http://www.w3.org/XML/1998/namespace",!1,!1)});["tabIndex","crossOrigin"].forEach(function(e){ne[e]=new xe(e,1,!1,e.toLowerCase(),null,!1,!1)});ne.xlinkHref=new xe("xlinkHref",1,!1,"xlink:href","http://www.w3.org/1999/xlink",!0,!1);["src","href","action","formAction"].forEach(function(e){ne[e]=new xe(e,1,!1,e.toLowerCase(),null,!0,!0)});function Vu(e,t,a,r){var o=ne.hasOwnProperty(t)?ne[t]:null;(o!==null?o.type!==0:r||!(2<t.length)||t[0]!=="o"&&t[0]!=="O"||t[1]!=="n"&&t[1]!=="N")&&(Om(t,a,o,r)&&(a=null),r||o===null?Em(t)&&(a===null?e.removeAttribute(t):e.setAttribute(t,""+a)):o.mustUseProperty?e[o.propertyName]=a===null?o.type===3?!1:"":a:(t=o.attributeName,r=o.attributeNamespace,a===null?e.removeAttribute(t):(o=o.type,a=o===3||o===4&&a===!0?"":""+a,r?e.setAttributeNS(r,t,a):e.setAttribute(t,a))))}var xt=Fm.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED,Eo=Symbol.for("react.element"),Ta=Symbol.for("react.portal"),Ma=Symbol.for("react.fragment"),Gu=Symbol.for("react.strict_mode"),Yn=Symbol.for("react.profiler"),mf=Symbol.for("react.provider"),gf=Symbol.for("react.context"),ju=Symbol.for("react.forward_ref"),Jn=Symbol.for("react.suspense"),Zn=Symbol.for("react.suspense_list"),$u=Symbol.for("react.memo"),wt=Symbol.for("react.lazy"),hf=Symbol.for("react.offscreen"),si=Symbol.iterator;function yr(e){return e===null||typeof e!="object"?null:(e=si&&e[si]||e["@@iterator"],typeof e=="function"?e:null)}var K=Object.assign,An;function Ar(e){if(An===void 0)try{throw Error()}catch(a){var t=a.stack.trim().match(/\n( *(at )?)/);An=t&&t[1]||""}return`
-`+An+e}var Tn=!1;function Mn(e,t){if(!e||Tn)return"";Tn=!0;var a=Error.prepareStackTrace;Error.prepareStackTrace=void 0;try{if(t)if(t=function(){throw Error()},Object.defineProperty(t.prototype,"props",{set:function(){throw Error()}}),typeof Reflect=="object"&&Reflect.construct){try{Reflect.construct(t,[])}catch(i){var r=i}Reflect.construct(e,[],t)}else{try{t.call()}catch(i){r=i}e.call(t.prototype)}else{try{throw Error()}catch(i){r=i}e()}}catch(i){if(i&&r&&typeof i.stack=="string"){for(var o=i.stack.split(`
-`),l=r.stack.split(`
-`),n=o.length-1,s=l.length-1;1<=n&&0<=s&&o[n]!==l[s];)s--;for(;1<=n&&0<=s;n--,s--)if(o[n]!==l[s]){if(n!==1||s!==1)do if(n--,s--,0>s||o[n]!==l[s]){var d=`
-`+o[n].replace(" at new "," at ");return e.displayName&&d.includes("<anonymous>")&&(d=d.replace("<anonymous>",e.displayName)),d}while(1<=n&&0<=s);break}}}finally{Tn=!1,Error.prepareStackTrace=a}return(e=e?e.displayName||e.name:"")?Ar(e):""}function Um(e){switch(e.tag){case 5:return Ar(e.type);case 16:return Ar("Lazy");case 13:return Ar("Suspense");case 19:return Ar("SuspenseList");case 0:case 2:case 15:return e=Mn(e.type,!1),e;case 11:return e=Mn(e.type.render,!1),e;case 1:return e=Mn(e.type,!0),e;default:return""}}function eu(e){if(e==null)return null;if(typeof e=="function")return e.displayName||e.name||null;if(typeof e=="string")return e;switch(e){case Ma:return"Fragment";case Ta:return"Portal";case Yn:return"Profiler";case Gu:return"StrictMode";case Jn:return"Suspense";case Zn:return"SuspenseList"}if(typeof e=="object")switch(e.$$typeof){case gf:return(e.displayName||"Context")+".Consumer";case mf:return(e._context.displayName||"Context")+".Provider";case ju:var t=e.render;return e=e.displayName,e||(e=t.displayName||t.name||"",e=e!==""?"ForwardRef("+e+")":"ForwardRef"),e;case $u:return t=e.displayName||null,t!==null?t:eu(e.type)||"Memo";case wt:t=e._payload,e=e._init;try{return eu(e(t))}catch{}}return null}function Rm(e){var t=e.type;switch(e.tag){case 24:return"Cache";case 9:return(t.displayName||"Context")+".Consumer";case 10:return(t._context.displayName||"Context")+".Provider";case 18:return"DehydratedFragment";case 11:return e=t.render,e=e.displayName||e.name||"",t.displayName||(e!==""?"ForwardRef("+e+")":"ForwardRef");case 7:return"Fragment";case 5:return t;case 4:return"Portal";case 3:return"Root";case 6:return"Text";case 16:return eu(t);case 8:return t===Gu?"StrictMode":"Mode";case 22:return"Offscreen";case 12:return"Profiler";case 21:return"Scope";case 13:return"Suspense";case 19:return"SuspenseList";case 25:return"TracingMarker";case 1:case 0:case 17:case 2:case 14:case 15:if(typeof t=="function")return t.displayName||t.name||null;if(typeof t=="string")return t}return null}function qt(e){switch(typeof e){case"boolean":case"number":case"string":case"undefined":return e;case"object":return e;default:return""}}function xf(e){var t=e.type;return(e=e.nodeName)&&e.toLowerCase()==="input"&&(t==="checkbox"||t==="radio")}function qm(e){var t=xf(e)?"checked":"value",a=Object.getOwnPropertyDescriptor(e.constructor.prototype,t),r=""+e[t];if(!e.hasOwnProperty(t)&&typeof a<"u"&&typeof a.get=="function"&&typeof a.set=="function"){var o=a.get,l=a.set;return Object.defineProperty(e,t,{configurable:!0,get:function(){return o.call(this)},set:function(n){r=""+n,l.call(this,n)}}),Object.defineProperty(e,t,{enumerable:a.enumerable}),{getValue:function(){return r},setValue:function(n){r=""+n},stopTracking:function(){e._valueTracker=null,delete e[t]}}}}function zo(e){e._valueTracker||(e._valueTracker=qm(e))}function Lf(e){if(!e)return!1;var t=e._valueTracker;if(!t)return!0;var a=t.getValue(),r="";return e&&(r=xf(e)?e.checked?"true":"false":e.value),e=r,e!==a?(t.setValue(e),!0):!1}function sl(e){if(e=e||(typeof document<"u"?document:void 0),typeof e>"u")return null;try{return e.activeElement||e.body}catch{return e.body}}function tu(e,t){var a=t.checked;return K({},t,{defaultChecked:void 0,defaultValue:void 0,value:void 0,checked:a??e._wrapperState.initialChecked})}function di(e,t){var a=t.defaultValue==null?"":t.defaultValue,r=t.checked!=null?t.checked:t.defaultChecked;a=qt(t.value!=null?t.value:a),e._wrapperState={initialChecked:r,initialValue:a,controlled:t.type==="checkbox"||t.type==="radio"?t.checked!=null:t.value!=null}}function If(e,t){t=t.checked,t!=null&&Vu(e,"checked",t,!1)}function au(e,t){If(e,t);var a=qt(t.value),r=t.type;if(a!=null)r==="number"?(a===0&&e.value===""||e.value!=a)&&(e.value=""+a):e.value!==""+a&&(e.value=""+a);else if(r==="submit"||r==="reset"){e.removeAttribute("value");return}t.hasOwnProperty("value")?ru(e,t.type,a):t.hasOwnProperty("defaultValue")&&ru(e,t.type,qt(t.defaultValue)),t.checked==null&&t.defaultChecked!=null&&(e.defaultChecked=!!t.defaultChecked)}function ii(e,t,a){if(t.hasOwnProperty("value")||t.hasOwnProperty("defaultValue")){var r=t.type;if(!(r!=="submit"&&r!=="reset"||t.value!==void 0&&t.value!==null))return;t=""+e._wrapperState.initialValue,a||t===e.value||(e.value=t),e.defaultValue=t}a=e.name,a!==""&&(e.name=""),e.defaultChecked=!!e._wrapperState.initialChecked,a!==""&&(e.name=a)}function ru(e,t,a){(t!=="number"||sl(e.ownerDocument)!==e)&&(a==null?e.defaultValue=""+e._wrapperState.initialValue:e.defaultValue!==""+a&&(e.defaultValue=""+a))}var Tr=Array.isArray;function ba(e,t,a,r){if(e=e.options,t){t={};for(var o=0;o<a.length;o++)t["$"+a[o]]=!0;for(a=0;a<e.length;a++)o=t.hasOwnProperty("$"+e[a].value),e[a].selected!==o&&(e[a].selected=o),o&&r&&(e[a].defaultSelected=!0)}else{for(a=""+qt(a),t=null,o=0;o<e.length;o++){if(e[o].value===a){e[o].selected=!0,r&&(e[o].defaultSelected=!0);return}t!==null||e[o].disabled||(t=e[o])}t!==null&&(t.selected=!0)}}function ou(e,t){if(t.dangerouslySetInnerHTML!=null)throw Error(w(91));return K({},t,{value:void 0,defaultValue:void 0,children:""+e._wrapperState.initialValue})}function fi(e,t){var a=t.value;if(a==null){if(a=t.children,t=t.defaultValue,a!=null){if(t!=null)throw Error(w(92));if(Tr(a)){if(1<a.length)throw Error(w(93));a=a[0]}t=a}t==null&&(t=""),a=t}e._wrapperState={initialValue:qt(a)}}function yf(e,t){var a=qt(t.value),r=qt(t.defaultValue);a!=null&&(a=""+a,a!==e.value&&(e.value=a),t.defaultValue==null&&e.defaultValue!==a&&(e.defaultValue=a)),r!=null&&(e.defaultValue=""+r)}function ci(e){var t=e.textContent;t===e._wrapperState.initialValue&&t!==""&&t!==null&&(e.value=t)}function Sf(e){switch(e){case"svg":return"http://www.w3.org/2000/svg";case"math":return"http://www.w3.org/1998/Math/MathML";default:return"http://www.w3.org/1999/xhtml"}}function lu(e,t){return e==null||e==="http://www.w3.org/1999/xhtml"?Sf(t):e==="http://www.w3.org/2000/svg"&&t==="foreignObject"?"http://www.w3.org/1999/xhtml":e}var Oo,Cf=(function(e){return typeof MSApp<"u"&&MSApp.execUnsafeLocalFunction?function(t,a,r,o){MSApp.execUnsafeLocalFunction(function(){return e(t,a,r,o)})}:e})(function(e,t){if(e.namespaceURI!=="http://www.w3.org/2000/svg"||"innerHTML"in e)e.innerHTML=t;else{for(Oo=Oo||document.createElement("div"),Oo.innerHTML="<svg>"+t.valueOf().toString()+"</svg>",t=Oo.firstChild;e.firstChild;)e.removeChild(e.firstChild);for(;t.firstChild;)e.appendChild(t.firstChild)}});function _r(e,t){if(t){var a=e.firstChild;if(a&&a===e.lastChild&&a.nodeType===3){a.nodeValue=t;return}}e.textContent=t}var Br={animationIterationCount:!0,aspectRatio:!0,borderImageOutset:!0,borderImageSlice:!0,borderImageWidth:!0,boxFlex:!0,boxFlexGroup:!0,boxOrdinalGroup:!0,columnCount:!0,columns:!0,flex:!0,flexGrow:!0,flexPositive:!0,flexShrink:!0,flexNegative:!0,flexOrder:!0,gridArea:!0,gridRow:!0,gridRowEnd:!0,gridRowSpan:!0,gridRowStart:!0,gridColumn:!0,gridColumnEnd:!0,gridColumnSpan:!0,gridColumnStart:!0,fontWeight:!0,lineClamp:!0,lineHeight:!0,opacity:!0,order:!0,orphans:!0,tabSize:!0,widows:!0,zIndex:!0,zoom:!0,fillOpacity:!0,floodOpacity:!0,stopOpacity:!0,strokeDasharray:!0,strokeDashoffset:!0,strokeMiterlimit:!0,strokeOpacity:!0,strokeWidth:!0},Hm=["Webkit","ms","Moz","O"];Object.keys(Br).forEach(function(e){Hm.forEach(function(t){t=t+e.charAt(0).toUpperCase()+e.substring(1),Br[t]=Br[e]})});function vf(e,t,a){return t==null||typeof t=="boolean"||t===""?"":a||typeof t!="number"||t===0||Br.hasOwnProperty(e)&&Br[e]?(""+t).trim():t+"px"}function wf(e,t){e=e.style;for(var a in t)if(t.hasOwnProperty(a)){var r=a.indexOf("--")===0,o=vf(a,t[a],r);a==="float"&&(a="cssFloat"),r?e.setProperty(a,o):e[a]=o}}var Nm=K({menuitem:!0},{area:!0,base:!0,br:!0,col:!0,embed:!0,hr:!0,img:!0,input:!0,keygen:!0,link:!0,meta:!0,param:!0,source:!0,track:!0,wbr:!0});function nu(e,t){if(t){if(Nm[e]&&(t.children!=null||t.dangerouslySetInnerHTML!=null))throw Error(w(137,e));if(t.dangerouslySetInnerHTML!=null){if(t.children!=null)throw Error(w(60));if(typeof t.dangerouslySetInnerHTML!="object"||!("__html"in t.dangerouslySetInnerHTML))throw Error(w(61))}if(t.style!=null&&typeof t.style!="object")throw Error(w(62))}}function uu(e,t){if(e.indexOf("-")===-1)return typeof t.is=="string";switch(e){case"annotation-xml":case"color-profile":case"font-face":case"font-face-src":case"font-face-uri":case"font-face-format":case"font-face-name":case"missing-glyph":return!1;default:return!0}}var su=null;function Xu(e){return e=e.target||e.srcElement||window,e.correspondingUseElement&&(e=e.correspondingUseElement),e.nodeType===3?e.parentNode:e}var du=null,_a=null,Wa=null;function pi(e){if(e=no(e)){if(typeof du!="function")throw Error(w(280));var t=e.stateNode;t&&(t=Ul(t),du(e.stateNode,e.type,t))}}function kf(e){_a?Wa?Wa.push(e):Wa=[e]:_a=e}function Pf(){if(_a){var e=_a,t=Wa;if(Wa=_a=null,pi(e),t)for(e=0;e<t.length;e++)pi(t[e])}}function Df(e,t){return e(t)}function Af(){}var Fn=!1;function Tf(e,t,a){if(Fn)return e(t,a);Fn=!0;try{return Df(e,t,a)}finally{Fn=!1,(_a!==null||Wa!==null)&&(Af(),Pf())}}function Wr(e,t){var a=e.stateNode;if(a===null)return null;var r=Ul(a);if(r===null)return null;a=r[t];e:switch(t){case"onClick":case"onClickCapture":case"onDoubleClick":case"onDoubleClickCapture":case"onMouseDown":case"onMouseDownCapture":case"onMouseMove":case"onMouseMoveCapture":case"onMouseUp":case"onMouseUpCapture":case"onMouseEnter":(r=!r.disabled)||(e=e.type,r=!(e==="button"||e==="input"||e==="select"||e==="textarea")),e=!r;break e;default:e=!1}if(e)return null;if(a&&typeof a!="function")throw Error(w(231,t,typeof a));return a}var iu=!1;if(pt)try{Da={},Object.defineProperty(Da,"passive",{get:function(){iu=!0}}),window.addEventListener("test",Da,Da),window.removeEventListener("test",Da,Da)}catch{iu=!1}var Da;function bm(e,t,a,r,o,l,n,s,d){var i=Array.prototype.slice.call(arguments,3);try{t.apply(a,i)}catch(x){this.onError(x)}}var Er=!1,dl=null,il=!1,fu=null,_m={onError:function(e){Er=!0,dl=e}};function Wm(e,t,a,r,o,l,n,s,d){Er=!1,dl=null,bm.apply(_m,arguments)}function Vm(e,t,a,r,o,l,n,s,d){if(Wm.apply(this,arguments),Er){if(Er){var i=dl;Er=!1,dl=null}else throw Error(w(198));il||(il=!0,fu=i)}}function pa(e){var t=e,a=e;if(e.alternate)for(;t.return;)t=t.return;else{e=t;do t=e,(t.flags&4098)!==0&&(a=t.return),e=t.return;while(e)}return t.tag===3?a:null}function Mf(e){if(e.tag===13){var t=e.memoizedState;if(t===null&&(e=e.alternate,e!==null&&(t=e.memoizedState)),t!==null)return t.dehydrated}return null}function mi(e){if(pa(e)!==e)throw Error(w(188))}function Gm(e){var t=e.alternate;if(!t){if(t=pa(e),t===null)throw Error(w(188));return t!==e?null:e}for(var a=e,r=t;;){var o=a.return;if(o===null)break;var l=o.alternate;if(l===null){if(r=o.return,r!==null){a=r;continue}break}if(o.child===l.child){for(l=o.child;l;){if(l===a)return mi(o),e;if(l===r)return mi(o),t;l=l.sibling}throw Error(w(188))}if(a.return!==r.return)a=o,r=l;else{for(var n=!1,s=o.child;s;){if(s===a){n=!0,a=o,r=l;break}if(s===r){n=!0,r=o,a=l;break}s=s.sibling}if(!n){for(s=l.child;s;){if(s===a){n=!0,a=l,r=o;break}if(s===r){n=!0,r=l,a=o;break}s=s.sibling}if(!n)throw Error(w(189))}}if(a.alternate!==r)throw Error(w(190))}if(a.tag!==3)throw Error(w(188));return a.stateNode.current===a?e:t}function Ff(e){return e=Gm(e),e!==null?Bf(e):null}function Bf(e){if(e.tag===5||e.tag===6)return e;for(e=e.child;e!==null;){var t=Bf(e);if(t!==null)return t;e=e.sibling}return null}var Ef=Me.unstable_scheduleCallback,gi=Me.unstable_cancelCallback,jm=Me.unstable_shouldYield,$m=Me.unstable_requestPaint,J=Me.unstable_now,Xm=Me.unstable_getCurrentPriorityLevel,Ku=Me.unstable_ImmediatePriority,zf=Me.unstable_UserBlockingPriority,fl=Me.unstable_NormalPriority,Km=Me.unstable_LowPriority,Of=Me.unstable_IdlePriority,Bl=null,lt=null;function Qm(e){if(lt&&typeof lt.onCommitFiberRoot=="function")try{lt.onCommitFiberRoot(Bl,e,void 0,(e.current.flags&128)===128)}catch{}}var Ke=Math.clz32?Math.clz32:Zm,Ym=Math.log,Jm=Math.LN2;function Zm(e){return e>>>=0,e===0?32:31-(Ym(e)/Jm|0)|0}var Uo=64,Ro=4194304;function Mr(e){switch(e&-e){case 1:return 1;case 2:return 2;case 4:return 4;case 8:return 8;case 16:return 16;case 32:return 32;case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:return e&4194240;case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:return e&130023424;case 134217728:return 134217728;case 268435456:return 268435456;case 536870912:return 536870912;case 1073741824:return 1073741824;default:return e}}function cl(e,t){var a=e.pendingLanes;if(a===0)return 0;var r=0,o=e.suspendedLanes,l=e.pingedLanes,n=a&268435455;if(n!==0){var s=n&~o;s!==0?r=Mr(s):(l&=n,l!==0&&(r=Mr(l)))}else n=a&~o,n!==0?r=Mr(n):l!==0&&(r=Mr(l));if(r===0)return 0;if(t!==0&&t!==r&&(t&o)===0&&(o=r&-r,l=t&-t,o>=l||o===16&&(l&4194240)!==0))return t;if((r&4)!==0&&(r|=a&16),t=e.entangledLanes,t!==0)for(e=e.entanglements,t&=r;0<t;)a=31-Ke(t),o=1<<a,r|=e[a],t&=~o;return r}function eg(e,t){switch(e){case 1:case 2:case 4:return t+250;case 8:case 16:case 32:case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:return t+5e3;case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:return-1;case 134217728:case 268435456:case 536870912:case 1073741824:return-1;default:return-1}}function tg(e,t){for(var a=e.suspendedLanes,r=e.pingedLanes,o=e.expirationTimes,l=e.pendingLanes;0<l;){var n=31-Ke(l),s=1<<n,d=o[n];d===-1?((s&a)===0||(s&r)!==0)&&(o[n]=eg(s,t)):d<=t&&(e.expiredLanes|=s),l&=~s}}function cu(e){return e=e.pendingLanes&-1073741825,e!==0?e:e&1073741824?1073741824:0}function Uf(){var e=Uo;return Uo<<=1,(Uo&4194240)===0&&(Uo=64),e}function Bn(e){for(var t=[],a=0;31>a;a++)t.push(e);return t}function oo(e,t,a){e.pendingLanes|=t,t!==536870912&&(e.suspendedLanes=0,e.pingedLanes=0),e=e.eventTimes,t=31-Ke(t),e[t]=a}function ag(e,t){var a=e.pendingLanes&~t;e.pendingLanes=t,e.suspendedLanes=0,e.pingedLanes=0,e.expiredLanes&=t,e.mutableReadLanes&=t,e.entangledLanes&=t,t=e.entanglements;var r=e.eventTimes;for(e=e.expirationTimes;0<a;){var o=31-Ke(a),l=1<<o;t[o]=0,r[o]=-1,e[o]=-1,a&=~l}}function Qu(e,t){var a=e.entangledLanes|=t;for(e=e.entanglements;a;){var r=31-Ke(a),o=1<<r;o&t|e[r]&t&&(e[r]|=t),a&=~o}}var N=0;function Rf(e){return e&=-e,1<e?4<e?(e&268435455)!==0?16:536870912:4:1}var qf,Yu,Hf,Nf,bf,pu=!1,qo=[],Mt=null,Ft=null,Bt=null,Vr=new Map,Gr=new Map,Pt=[],rg="mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset submit".split(" ");function hi(e,t){switch(e){case"focusin":case"focusout":Mt=null;break;case"dragenter":case"dragleave":Ft=null;break;case"mouseover":case"mouseout":Bt=null;break;case"pointerover":case"pointerout":Vr.delete(t.pointerId);break;case"gotpointercapture":case"lostpointercapture":Gr.delete(t.pointerId)}}function Sr(e,t,a,r,o,l){return e===null||e.nativeEvent!==l?(e={blockedOn:t,domEventName:a,eventSystemFlags:r,nativeEvent:l,targetContainers:[o]},t!==null&&(t=no(t),t!==null&&Yu(t)),e):(e.eventSystemFlags|=r,t=e.targetContainers,o!==null&&t.indexOf(o)===-1&&t.push(o),e)}function og(e,t,a,r,o){switch(t){case"focusin":return Mt=Sr(Mt,e,t,a,r,o),!0;case"dragenter":return Ft=Sr(Ft,e,t,a,r,o),!0;case"mouseover":return Bt=Sr(Bt,e,t,a,r,o),!0;case"pointerover":var l=o.pointerId;return Vr.set(l,Sr(Vr.get(l)||null,e,t,a,r,o)),!0;case"gotpointercapture":return l=o.pointerId,Gr.set(l,Sr(Gr.get(l)||null,e,t,a,r,o)),!0}return!1}function _f(e){var t=aa(e.target);if(t!==null){var a=pa(t);if(a!==null){if(t=a.tag,t===13){if(t=Mf(a),t!==null){e.blockedOn=t,bf(e.priority,function(){Hf(a)});return}}else if(t===3&&a.stateNode.current.memoizedState.isDehydrated){e.blockedOn=a.tag===3?a.stateNode.containerInfo:null;return}}}e.blockedOn=null}function Jo(e){if(e.blockedOn!==null)return!1;for(var t=e.targetContainers;0<t.length;){var a=mu(e.domEventName,e.eventSystemFlags,t[0],e.nativeEvent);if(a===null){a=e.nativeEvent;var r=new a.constructor(a.type,a);su=r,a.target.dispatchEvent(r),su=null}else return t=no(a),t!==null&&Yu(t),e.blockedOn=a,!1;t.shift()}return!0}function xi(e,t,a){Jo(e)&&a.delete(t)}function lg(){pu=!1,Mt!==null&&Jo(Mt)&&(Mt=null),Ft!==null&&Jo(Ft)&&(Ft=null),Bt!==null&&Jo(Bt)&&(Bt=null),Vr.forEach(xi),Gr.forEach(xi)}function Cr(e,t){e.blockedOn===t&&(e.blockedOn=null,pu||(pu=!0,Me.unstable_scheduleCallback(Me.unstable_NormalPriority,lg)))}function jr(e){function t(o){return Cr(o,e)}if(0<qo.length){Cr(qo[0],e);for(var a=1;a<qo.length;a++){var r=qo[a];r.blockedOn===e&&(r.blockedOn=null)}}for(Mt!==null&&Cr(Mt,e),Ft!==null&&Cr(Ft,e),Bt!==null&&Cr(Bt,e),Vr.forEach(t),Gr.forEach(t),a=0;a<Pt.length;a++)r=Pt[a],r.blockedOn===e&&(r.blockedOn=null);for(;0<Pt.length&&(a=Pt[0],a.blockedOn===null);)_f(a),a.blockedOn===null&&Pt.shift()}var Va=xt.ReactCurrentBatchConfig,pl=!0;function ng(e,t,a,r){var o=N,l=Va.transition;Va.transition=null;try{N=1,Ju(e,t,a,r)}finally{N=o,Va.transition=l}}function ug(e,t,a,r){var o=N,l=Va.transition;Va.transition=null;try{N=4,Ju(e,t,a,r)}finally{N=o,Va.transition=l}}function Ju(e,t,a,r){if(pl){var o=mu(e,t,a,r);if(o===null)Hn(e,t,r,ml,a),hi(e,r);else if(og(o,e,t,a,r))r.stopPropagation();else if(hi(e,r),t&4&&-1<rg.indexOf(e)){for(;o!==null;){var l=no(o);if(l!==null&&qf(l),l=mu(e,t,a,r),l===null&&Hn(e,t,r,ml,a),l===o)break;o=l}o!==null&&r.stopPropagation()}else Hn(e,t,r,null,a)}}var ml=null;function mu(e,t,a,r){if(ml=null,e=Xu(r),e=aa(e),e!==null)if(t=pa(e),t===null)e=null;else if(a=t.tag,a===13){if(e=Mf(t),e!==null)return e;e=null}else if(a===3){if(t.stateNode.current.memoizedState.isDehydrated)return t.tag===3?t.stateNode.containerInfo:null;e=null}else t!==e&&(e=null);return ml=e,null}function Wf(e){switch(e){case"cancel":case"click":case"close":case"contextmenu":case"copy":case"cut":case"auxclick":case"dblclick":case"dragend":case"dragstart":case"drop":case"focusin":case"focusout":case"input":case"invalid":case"keydown":case"keypress":case"keyup":case"mousedown":case"mouseup":case"paste":case"pause":case"play":case"pointercancel":case"pointerdown":case"pointerup":case"ratechange":case"reset":case"resize":case"seeked":case"submit":case"touchcancel":case"touchend":case"touchstart":case"volumechange":case"change":case"selectionchange":case"textInput":case"compositionstart":case"compositionend":case"compositionupdate":case"beforeblur":case"afterblur":case"beforeinput":case"blur":case"fullscreenchange":case"focus":case"hashchange":case"popstate":case"select":case"selectstart":return 1;case"drag":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"mousemove":case"mouseout":case"mouseover":case"pointermove":case"pointerout":case"pointerover":case"scroll":case"toggle":case"touchmove":case"wheel":case"mouseenter":case"mouseleave":case"pointerenter":case"pointerleave":return 4;case"message":switch(Xm()){case Ku:return 1;case zf:return 4;case fl:case Km:return 16;case Of:return 536870912;default:return 16}default:return 16}}var At=null,Zu=null,Zo=null;function Vf(){if(Zo)return Zo;var e,t=Zu,a=t.length,r,o="value"in At?At.value:At.textContent,l=o.length;for(e=0;e<a&&t[e]===o[e];e++);var n=a-e;for(r=1;r<=n&&t[a-r]===o[l-r];r++);return Zo=o.slice(e,1<r?1-r:void 0)}function el(e){var t=e.keyCode;return"charCode"in e?(e=e.charCode,e===0&&t===13&&(e=13)):e=t,e===10&&(e=13),32<=e||e===13?e:0}function Ho(){return!0}function Li(){return!1}function Fe(e){function t(a,r,o,l,n){this._reactName=a,this._targetInst=o,this.type=r,this.nativeEvent=l,this.target=n,this.currentTarget=null;for(var s in e)e.hasOwnProperty(s)&&(a=e[s],this[s]=a?a(l):l[s]);return this.isDefaultPrevented=(l.defaultPrevented!=null?l.defaultPrevented:l.returnValue===!1)?Ho:Li,this.isPropagationStopped=Li,this}return K(t.prototype,{preventDefault:function(){this.defaultPrevented=!0;var a=this.nativeEvent;a&&(a.preventDefault?a.preventDefault():typeof a.returnValue!="unknown"&&(a.returnValue=!1),this.isDefaultPrevented=Ho)},stopPropagation:function(){var a=this.nativeEvent;a&&(a.stopPropagation?a.stopPropagation():typeof a.cancelBubble!="unknown"&&(a.cancelBubble=!0),this.isPropagationStopped=Ho)},persist:function(){},isPersistent:Ho}),t}var er={eventPhase:0,bubbles:0,cancelable:0,timeStamp:function(e){return e.timeStamp||Date.now()},defaultPrevented:0,isTrusted:0},es=Fe(er),lo=K({},er,{view:0,detail:0}),sg=Fe(lo),En,zn,vr,El=K({},lo,{screenX:0,screenY:0,clientX:0,clientY:0,pageX:0,pageY:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,getModifierState:ts,button:0,buttons:0,relatedTarget:function(e){return e.relatedTarget===void 0?e.fromElement===e.srcElement?e.toElement:e.fromElement:e.relatedTarget},movementX:function(e){return"movementX"in e?e.movementX:(e!==vr&&(vr&&e.type==="mousemove"?(En=e.screenX-vr.screenX,zn=e.screenY-vr.screenY):zn=En=0,vr=e),En)},movementY:function(e){return"movementY"in e?e.movementY:zn}}),Ii=Fe(El),dg=K({},El,{dataTransfer:0}),ig=Fe(dg),fg=K({},lo,{relatedTarget:0}),On=Fe(fg),cg=K({},er,{animationName:0,elapsedTime:0,pseudoElement:0}),pg=Fe(cg),mg=K({},er,{clipboardData:function(e){return"clipboardData"in e?e.clipboardData:window.clipboardData}}),gg=Fe(mg),hg=K({},er,{data:0}),yi=Fe(hg),xg={Esc:"Escape",Spacebar:" ",Left:"ArrowLeft",Up:"ArrowUp",Right:"ArrowRight",Down:"ArrowDown",Del:"Delete",Win:"OS",Menu:"ContextMenu",Apps:"ContextMenu",Scroll:"ScrollLock",MozPrintableKey:"Unidentified"},Lg={8:"Backspace",9:"Tab",12:"Clear",13:"Enter",16:"Shift",17:"Control",18:"Alt",19:"Pause",20:"CapsLock",27:"Escape",32:" ",33:"PageUp",34:"PageDown",35:"End",36:"Home",37:"ArrowLeft",38:"ArrowUp",39:"ArrowRight",40:"ArrowDown",45:"Insert",46:"Delete",112:"F1",113:"F2",114:"F3",115:"F4",116:"F5",117:"F6",118:"F7",119:"F8",120:"F9",121:"F10",122:"F11",123:"F12",144:"NumLock",145:"ScrollLock",224:"Meta"},Ig={Alt:"altKey",Control:"ctrlKey",Meta:"metaKey",Shift:"shiftKey"};function yg(e){var t=this.nativeEvent;return t.getModifierState?t.getModifierState(e):(e=Ig[e])?!!t[e]:!1}function ts(){return yg}var Sg=K({},lo,{key:function(e){if(e.key){var t=xg[e.key]||e.key;if(t!=="Unidentified")return t}return e.type==="keypress"?(e=el(e),e===13?"Enter":String.fromCharCode(e)):e.type==="keydown"||e.type==="keyup"?Lg[e.keyCode]||"Unidentified":""},code:0,location:0,ctrlKey:0,shiftKey:0,altKey:0,metaKey:0,repeat:0,locale:0,getModifierState:ts,charCode:function(e){return e.type==="keypress"?el(e):0},keyCode:function(e){return e.type==="keydown"||e.type==="keyup"?e.keyCode:0},which:function(e){return e.type==="keypress"?el(e):e.type==="keydown"||e.type==="keyup"?e.keyCode:0}}),Cg=Fe(Sg),vg=K({},El,{pointerId:0,width:0,height:0,pressure:0,tangentialPressure:0,tiltX:0,tiltY:0,twist:0,pointerType:0,isPrimary:0}),Si=Fe(vg),wg=K({},lo,{touches:0,targetTouches:0,changedTouches:0,altKey:0,metaKey:0,ctrlKey:0,shiftKey:0,getModifierState:ts}),kg=Fe(wg),Pg=K({},er,{propertyName:0,elapsedTime:0,pseudoElement:0}),Dg=Fe(Pg),Ag=K({},El,{deltaX:function(e){return"deltaX"in e?e.deltaX:"wheelDeltaX"in e?-e.wheelDeltaX:0},deltaY:function(e){return"deltaY"in e?e.deltaY:"wheelDeltaY"in e?-e.wheelDeltaY:"wheelDelta"in e?-e.wheelDelta:0},deltaZ:0,deltaMode:0}),Tg=Fe(Ag),Mg=[9,13,27,32],as=pt&&"CompositionEvent"in window,zr=null;pt&&"documentMode"in document&&(zr=document.documentMode);var Fg=pt&&"TextEvent"in window&&!zr,Gf=pt&&(!as||zr&&8<zr&&11>=zr),Ci=" ",vi=!1;function jf(e,t){switch(e){case"keyup":return Mg.indexOf(t.keyCode)!==-1;case"keydown":return t.keyCode!==229;case"keypress":case"mousedown":case"focusout":return!0;default:return!1}}function $f(e){return e=e.detail,typeof e=="object"&&"data"in e?e.data:null}var Fa=!1;function Bg(e,t){switch(e){case"compositionend":return $f(t);case"keypress":return t.which!==32?null:(vi=!0,Ci);case"textInput":return e=t.data,e===Ci&&vi?null:e;default:return null}}function Eg(e,t){if(Fa)return e==="compositionend"||!as&&jf(e,t)?(e=Vf(),Zo=Zu=At=null,Fa=!1,e):null;switch(e){case"paste":return null;case"keypress":if(!(t.ctrlKey||t.altKey||t.metaKey)||t.ctrlKey&&t.altKey){if(t.char&&1<t.char.length)return t.char;if(t.which)return String.fromCharCode(t.which)}return null;case"compositionend":return Gf&&t.locale!=="ko"?null:t.data;default:return null}}var zg={color:!0,date:!0,datetime:!0,"datetime-local":!0,email:!0,month:!0,number:!0,password:!0,range:!0,search:!0,tel:!0,text:!0,time:!0,url:!0,week:!0};function wi(e){var t=e&&e.nodeName&&e.nodeName.toLowerCase();return t==="input"?!!zg[e.type]:t==="textarea"}function Xf(e,t,a,r){kf(r),t=gl(t,"onChange"),0<t.length&&(a=new es("onChange","change",null,a,r),e.push({event:a,listeners:t}))}var Or=null,$r=null;function Og(e){lc(e,0)}function zl(e){var t=za(e);if(Lf(t))return e}function Ug(e,t){if(e==="change")return t}var Kf=!1;pt&&(pt?(bo="oninput"in document,bo||(Un=document.createElement("div"),Un.setAttribute("oninput","return;"),bo=typeof Un.oninput=="function"),No=bo):No=!1,Kf=No&&(!document.documentMode||9<document.documentMode));var No,bo,Un;function ki(){Or&&(Or.detachEvent("onpropertychange",Qf),$r=Or=null)}function Qf(e){if(e.propertyName==="value"&&zl($r)){var t=[];Xf(t,$r,e,Xu(e)),Tf(Og,t)}}function Rg(e,t,a){e==="focusin"?(ki(),Or=t,$r=a,Or.attachEvent("onpropertychange",Qf)):e==="focusout"&&ki()}function qg(e){if(e==="selectionchange"||e==="keyup"||e==="keydown")return zl($r)}function Hg(e,t){if(e==="click")return zl(t)}function Ng(e,t){if(e==="input"||e==="change")return zl(t)}function bg(e,t){return e===t&&(e!==0||1/e===1/t)||e!==e&&t!==t}var Ye=typeof Object.is=="function"?Object.is:bg;function Xr(e,t){if(Ye(e,t))return!0;if(typeof e!="object"||e===null||typeof t!="object"||t===null)return!1;var a=Object.keys(e),r=Object.keys(t);if(a.length!==r.length)return!1;for(r=0;r<a.length;r++){var o=a[r];if(!Qn.call(t,o)||!Ye(e[o],t[o]))return!1}return!0}function Pi(e){for(;e&&e.firstChild;)e=e.firstChild;return e}function Di(e,t){var a=Pi(e);e=0;for(var r;a;){if(a.nodeType===3){if(r=e+a.textContent.length,e<=t&&r>=t)return{node:a,offset:t-e};e=r}e:{for(;a;){if(a.nextSibling){a=a.nextSibling;break e}a=a.parentNode}a=void 0}a=Pi(a)}}function Yf(e,t){return e&&t?e===t?!0:e&&e.nodeType===3?!1:t&&t.nodeType===3?Yf(e,t.parentNode):"contains"in e?e.contains(t):e.compareDocumentPosition?!!(e.compareDocumentPosition(t)&16):!1:!1}function Jf(){for(var e=window,t=sl();t instanceof e.HTMLIFrameElement;){try{var a=typeof t.contentWindow.location.href=="string"}catch{a=!1}if(a)e=t.contentWindow;else break;t=sl(e.document)}return t}function rs(e){var t=e&&e.nodeName&&e.nodeName.toLowerCase();return t&&(t==="input"&&(e.type==="text"||e.type==="search"||e.type==="tel"||e.type==="url"||e.type==="password")||t==="textarea"||e.contentEditable==="true")}function _g(e){var t=Jf(),a=e.focusedElem,r=e.selectionRange;if(t!==a&&a&&a.ownerDocument&&Yf(a.ownerDocument.documentElement,a)){if(r!==null&&rs(a)){if(t=r.start,e=r.end,e===void 0&&(e=t),"selectionStart"in a)a.selectionStart=t,a.selectionEnd=Math.min(e,a.value.length);else if(e=(t=a.ownerDocument||document)&&t.defaultView||window,e.getSelection){e=e.getSelection();var o=a.textContent.length,l=Math.min(r.start,o);r=r.end===void 0?l:Math.min(r.end,o),!e.extend&&l>r&&(o=r,r=l,l=o),o=Di(a,l);var n=Di(a,r);o&&n&&(e.rangeCount!==1||e.anchorNode!==o.node||e.anchorOffset!==o.offset||e.focusNode!==n.node||e.focusOffset!==n.offset)&&(t=t.createRange(),t.setStart(o.node,o.offset),e.removeAllRanges(),l>r?(e.addRange(t),e.extend(n.node,n.offset)):(t.setEnd(n.node,n.offset),e.addRange(t)))}}for(t=[],e=a;e=e.parentNode;)e.nodeType===1&&t.push({element:e,left:e.scrollLeft,top:e.scrollTop});for(typeof a.focus=="function"&&a.focus(),a=0;a<t.length;a++)e=t[a],e.element.scrollLeft=e.left,e.element.scrollTop=e.top}}var Wg=pt&&"documentMode"in document&&11>=document.documentMode,Ba=null,gu=null,Ur=null,hu=!1;function Ai(e,t,a){var r=a.window===a?a.document:a.nodeType===9?a:a.ownerDocument;hu||Ba==null||Ba!==sl(r)||(r=Ba,"selectionStart"in r&&rs(r)?r={start:r.selectionStart,end:r.selectionEnd}:(r=(r.ownerDocument&&r.ownerDocument.defaultView||window).getSelection(),r={anchorNode:r.anchorNode,anchorOffset:r.anchorOffset,focusNode:r.focusNode,focusOffset:r.focusOffset}),Ur&&Xr(Ur,r)||(Ur=r,r=gl(gu,"onSelect"),0<r.length&&(t=new es("onSelect","select",null,t,a),e.push({event:t,listeners:r}),t.target=Ba)))}function _o(e,t){var a={};return a[e.toLowerCase()]=t.toLowerCase(),a["Webkit"+e]="webkit"+t,a["Moz"+e]="moz"+t,a}var Ea={animationend:_o("Animation","AnimationEnd"),animationiteration:_o("Animation","AnimationIteration"),animationstart:_o("Animation","AnimationStart"),transitionend:_o("Transition","TransitionEnd")},Rn={},Zf={};pt&&(Zf=document.createElement("div").style,"AnimationEvent"in window||(delete Ea.animationend.animation,delete Ea.animationiteration.animation,delete Ea.animationstart.animation),"TransitionEvent"in window||delete Ea.transitionend.transition);function Ol(e){if(Rn[e])return Rn[e];if(!Ea[e])return e;var t=Ea[e],a;for(a in t)if(t.hasOwnProperty(a)&&a in Zf)return Rn[e]=t[a];return e}var ec=Ol("animationend"),tc=Ol("animationiteration"),ac=Ol("animationstart"),rc=Ol("transitionend"),oc=new Map,Ti="abort auxClick cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");function Nt(e,t){oc.set(e,t),ca(t,[e])}for(Wo=0;Wo<Ti.length;Wo++)Vo=Ti[Wo],Mi=Vo.toLowerCase(),Fi=Vo[0].toUpperCase()+Vo.slice(1),Nt(Mi,"on"+Fi);var Vo,Mi,Fi,Wo;Nt(ec,"onAnimationEnd");Nt(tc,"onAnimationIteration");Nt(ac,"onAnimationStart");Nt("dblclick","onDoubleClick");Nt("focusin","onFocus");Nt("focusout","onBlur");Nt(rc,"onTransitionEnd");$a("onMouseEnter",["mouseout","mouseover"]);$a("onMouseLeave",["mouseout","mouseover"]);$a("onPointerEnter",["pointerout","pointerover"]);$a("onPointerLeave",["pointerout","pointerover"]);ca("onChange","change click focusin focusout input keydown keyup selectionchange".split(" "));ca("onSelect","focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" "));ca("onBeforeInput",["compositionend","keypress","textInput","paste"]);ca("onCompositionEnd","compositionend focusout keydown keypress keyup mousedown".split(" "));ca("onCompositionStart","compositionstart focusout keydown keypress keyup mousedown".split(" "));ca("onCompositionUpdate","compositionupdate focusout keydown keypress keyup mousedown".split(" "));var Fr="abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" "),Vg=new Set("cancel close invalid load scroll toggle".split(" ").concat(Fr));function Bi(e,t,a){var r=e.type||"unknown-event";e.currentTarget=a,Vm(r,t,void 0,e),e.currentTarget=null}function lc(e,t){t=(t&4)!==0;for(var a=0;a<e.length;a++){var r=e[a],o=r.event;r=r.listeners;e:{var l=void 0;if(t)for(var n=r.length-1;0<=n;n--){var s=r[n],d=s.instance,i=s.currentTarget;if(s=s.listener,d!==l&&o.isPropagationStopped())break e;Bi(o,s,i),l=d}else for(n=0;n<r.length;n++){if(s=r[n],d=s.instance,i=s.currentTarget,s=s.listener,d!==l&&o.isPropagationStopped())break e;Bi(o,s,i),l=d}}}if(il)throw e=fu,il=!1,fu=null,e}function V(e,t){var a=t[Su];a===void 0&&(a=t[Su]=new Set);var r=e+"__bubble";a.has(r)||(nc(t,e,2,!1),a.add(r))}function qn(e,t,a){var r=0;t&&(r|=4),nc(a,e,r,t)}var Go="_reactListening"+Math.random().toString(36).slice(2);function Kr(e){if(!e[Go]){e[Go]=!0,pf.forEach(function(a){a!=="selectionchange"&&(Vg.has(a)||qn(a,!1,e),qn(a,!0,e))});var t=e.nodeType===9?e:e.ownerDocument;t===null||t[Go]||(t[Go]=!0,qn("selectionchange",!1,t))}}function nc(e,t,a,r){switch(Wf(t)){case 1:var o=ng;break;case 4:o=ug;break;default:o=Ju}a=o.bind(null,t,a,e),o=void 0,!iu||t!=="touchstart"&&t!=="touchmove"&&t!=="wheel"||(o=!0),r?o!==void 0?e.addEventListener(t,a,{capture:!0,passive:o}):e.addEventListener(t,a,!0):o!==void 0?e.addEventListener(t,a,{passive:o}):e.addEventListener(t,a,!1)}function Hn(e,t,a,r,o){var l=r;if((t&1)===0&&(t&2)===0&&r!==null)e:for(;;){if(r===null)return;var n=r.tag;if(n===3||n===4){var s=r.stateNode.containerInfo;if(s===o||s.nodeType===8&&s.parentNode===o)break;if(n===4)for(n=r.return;n!==null;){var d=n.tag;if((d===3||d===4)&&(d=n.stateNode.containerInfo,d===o||d.nodeType===8&&d.parentNode===o))return;n=n.return}for(;s!==null;){if(n=aa(s),n===null)return;if(d=n.tag,d===5||d===6){r=l=n;continue e}s=s.parentNode}}r=r.return}Tf(function(){var i=l,x=Xu(a),I=[];e:{var h=oc.get(e);if(h!==void 0){var y=es,C=e;switch(e){case"keypress":if(el(a)===0)break e;case"keydown":case"keyup":y=Cg;break;case"focusin":C="focus",y=On;break;case"focusout":C="blur",y=On;break;case"beforeblur":case"afterblur":y=On;break;case"click":if(a.button===2)break e;case"auxclick":case"dblclick":case"mousedown":case"mousemove":case"mouseup":case"mouseout":case"mouseover":case"contextmenu":y=Ii;break;case"drag":case"dragend":case"dragenter":case"dragexit":case"dragleave":case"dragover":case"dragstart":case"drop":y=ig;break;case"touchcancel":case"touchend":case"touchmove":case"touchstart":y=kg;break;case ec:case tc:case ac:y=pg;break;case rc:y=Dg;break;case"scroll":y=sg;break;case"wheel":y=Tg;break;case"copy":case"cut":case"paste":y=gg;break;case"gotpointercapture":case"lostpointercapture":case"pointercancel":case"pointerdown":case"pointermove":case"pointerout":case"pointerover":case"pointerup":y=Si}var L=(t&4)!==0,U=!L&&e==="scroll",p=L?h!==null?h+"Capture":null:h;L=[];for(var f=i,m;f!==null;){m=f;var v=m.stateNode;if(m.tag===5&&v!==null&&(m=v,p!==null&&(v=Wr(f,p),v!=null&&L.push(Qr(f,v,m)))),U)break;f=f.return}0<L.length&&(h=new y(h,C,null,a,x),I.push({event:h,listeners:L}))}}if((t&7)===0){e:{if(h=e==="mouseover"||e==="pointerover",y=e==="mouseout"||e==="pointerout",h&&a!==su&&(C=a.relatedTarget||a.fromElement)&&(aa(C)||C[mt]))break e;if((y||h)&&(h=x.window===x?x:(h=x.ownerDocument)?h.defaultView||h.parentWindow:window,y?(C=a.relatedTarget||a.toElement,y=i,C=C?aa(C):null,C!==null&&(U=pa(C),C!==U||C.tag!==5&&C.tag!==6)&&(C=null)):(y=null,C=i),y!==C)){if(L=Ii,v="onMouseLeave",p="onMouseEnter",f="mouse",(e==="pointerout"||e==="pointerover")&&(L=Si,v="onPointerLeave",p="onPointerEnter",f="pointer"),U=y==null?h:za(y),m=C==null?h:za(C),h=new L(v,f+"leave",y,a,x),h.target=U,h.relatedTarget=m,v=null,aa(x)===i&&(L=new L(p,f+"enter",C,a,x),L.target=m,L.relatedTarget=U,v=L),U=v,y&&C)t:{for(L=y,p=C,f=0,m=L;m;m=Aa(m))f++;for(m=0,v=p;v;v=Aa(v))m++;for(;0<f-m;)L=Aa(L),f--;for(;0<m-f;)p=Aa(p),m--;for(;f--;){if(L===p||p!==null&&L===p.alternate)break t;L=Aa(L),p=Aa(p)}L=null}else L=null;y!==null&&Ei(I,h,y,L,!1),C!==null&&U!==null&&Ei(I,U,C,L,!0)}}e:{if(h=i?za(i):window,y=h.nodeName&&h.nodeName.toLowerCase(),y==="select"||y==="input"&&h.type==="file")var k=Ug;else if(wi(h))if(Kf)k=Ng;else{k=qg;var D=Rg}else(y=h.nodeName)&&y.toLowerCase()==="input"&&(h.type==="checkbox"||h.type==="radio")&&(k=Hg);if(k&&(k=k(e,i))){Xf(I,k,a,x);break e}D&&D(e,h,i),e==="focusout"&&(D=h._wrapperState)&&D.controlled&&h.type==="number"&&ru(h,"number",h.value)}switch(D=i?za(i):window,e){case"focusin":(wi(D)||D.contentEditable==="true")&&(Ba=D,gu=i,Ur=null);break;case"focusout":Ur=gu=Ba=null;break;case"mousedown":hu=!0;break;case"contextmenu":case"mouseup":case"dragend":hu=!1,Ai(I,a,x);break;case"selectionchange":if(Wg)break;case"keydown":case"keyup":Ai(I,a,x)}var T;if(as)e:{switch(e){case"compositionstart":var M="onCompositionStart";break e;case"compositionend":M="onCompositionEnd";break e;case"compositionupdate":M="onCompositionUpdate";break e}M=void 0}else Fa?jf(e,a)&&(M="onCompositionEnd"):e==="keydown"&&a.keyCode===229&&(M="onCompositionStart");M&&(Gf&&a.locale!=="ko"&&(Fa||M!=="onCompositionStart"?M==="onCompositionEnd"&&Fa&&(T=Vf()):(At=x,Zu="value"in At?At.value:At.textContent,Fa=!0)),D=gl(i,M),0<D.length&&(M=new yi(M,e,null,a,x),I.push({event:M,listeners:D}),T?M.data=T:(T=$f(a),T!==null&&(M.data=T)))),(T=Fg?Bg(e,a):Eg(e,a))&&(i=gl(i,"onBeforeInput"),0<i.length&&(x=new yi("onBeforeInput","beforeinput",null,a,x),I.push({event:x,listeners:i}),x.data=T))}lc(I,t)})}function Qr(e,t,a){return{instance:e,listener:t,currentTarget:a}}function gl(e,t){for(var a=t+"Capture",r=[];e!==null;){var o=e,l=o.stateNode;o.tag===5&&l!==null&&(o=l,l=Wr(e,a),l!=null&&r.unshift(Qr(e,l,o)),l=Wr(e,t),l!=null&&r.push(Qr(e,l,o))),e=e.return}return r}function Aa(e){if(e===null)return null;do e=e.return;while(e&&e.tag!==5);return e||null}function Ei(e,t,a,r,o){for(var l=t._reactName,n=[];a!==null&&a!==r;){var s=a,d=s.alternate,i=s.stateNode;if(d!==null&&d===r)break;s.tag===5&&i!==null&&(s=i,o?(d=Wr(a,l),d!=null&&n.unshift(Qr(a,d,s))):o||(d=Wr(a,l),d!=null&&n.push(Qr(a,d,s)))),a=a.return}n.length!==0&&e.push({event:t,listeners:n})}var Gg=/\r\n?/g,jg=/\u0000|\uFFFD/g;function zi(e){return(typeof e=="string"?e:""+e).replace(Gg,`
-`).replace(jg,"")}function jo(e,t,a){if(t=zi(t),zi(e)!==t&&a)throw Error(w(425))}function hl(){}var xu=null,Lu=null;function Iu(e,t){return e==="textarea"||e==="noscript"||typeof t.children=="string"||typeof t.children=="number"||typeof t.dangerouslySetInnerHTML=="object"&&t.dangerouslySetInnerHTML!==null&&t.dangerouslySetInnerHTML.__html!=null}var yu=typeof setTimeout=="function"?setTimeout:void 0,$g=typeof clearTimeout=="function"?clearTimeout:void 0,Oi=typeof Promise=="function"?Promise:void 0,Xg=typeof queueMicrotask=="function"?queueMicrotask:typeof Oi<"u"?function(e){return Oi.resolve(null).then(e).catch(Kg)}:yu;function Kg(e){setTimeout(function(){throw e})}function Nn(e,t){var a=t,r=0;do{var o=a.nextSibling;if(e.removeChild(a),o&&o.nodeType===8)if(a=o.data,a==="/$"){if(r===0){e.removeChild(o),jr(t);return}r--}else a!=="$"&&a!=="$?"&&a!=="$!"||r++;a=o}while(a);jr(t)}function Et(e){for(;e!=null;e=e.nextSibling){var t=e.nodeType;if(t===1||t===3)break;if(t===8){if(t=e.data,t==="$"||t==="$!"||t==="$?")break;if(t==="/$")return null}}return e}function Ui(e){e=e.previousSibling;for(var t=0;e;){if(e.nodeType===8){var a=e.data;if(a==="$"||a==="$!"||a==="$?"){if(t===0)return e;t--}else a==="/$"&&t++}e=e.previousSibling}return null}var tr=Math.random().toString(36).slice(2),ot="__reactFiber$"+tr,Yr="__reactProps$"+tr,mt="__reactContainer$"+tr,Su="__reactEvents$"+tr,Qg="__reactListeners$"+tr,Yg="__reactHandles$"+tr;function aa(e){var t=e[ot];if(t)return t;for(var a=e.parentNode;a;){if(t=a[mt]||a[ot]){if(a=t.alternate,t.child!==null||a!==null&&a.child!==null)for(e=Ui(e);e!==null;){if(a=e[ot])return a;e=Ui(e)}return t}e=a,a=e.parentNode}return null}function no(e){return e=e[ot]||e[mt],!e||e.tag!==5&&e.tag!==6&&e.tag!==13&&e.tag!==3?null:e}function za(e){if(e.tag===5||e.tag===6)return e.stateNode;throw Error(w(33))}function Ul(e){return e[Yr]||null}var Cu=[],Oa=-1;function bt(e){return{current:e}}function G(e){0>Oa||(e.current=Cu[Oa],Cu[Oa]=null,Oa--)}function _(e,t){Oa++,Cu[Oa]=e.current,e.current=t}var Ht={},fe=bt(Ht),ye=bt(!1),ua=Ht;function Xa(e,t){var a=e.type.contextTypes;if(!a)return Ht;var r=e.stateNode;if(r&&r.__reactInternalMemoizedUnmaskedChildContext===t)return r.__reactInternalMemoizedMaskedChildContext;var o={},l;for(l in a)o[l]=t[l];return r&&(e=e.stateNode,e.__reactInternalMemoizedUnmaskedChildContext=t,e.__reactInternalMemoizedMaskedChildContext=o),o}function Se(e){return e=e.childContextTypes,e!=null}function xl(){G(ye),G(fe)}function Ri(e,t,a){if(fe.current!==Ht)throw Error(w(168));_(fe,t),_(ye,a)}function uc(e,t,a){var r=e.stateNode;if(t=t.childContextTypes,typeof r.getChildContext!="function")return a;r=r.getChildContext();for(var o in r)if(!(o in t))throw Error(w(108,Rm(e)||"Unknown",o));return K({},a,r)}function Ll(e){return e=(e=e.stateNode)&&e.__reactInternalMemoizedMergedChildContext||Ht,ua=fe.current,_(fe,e),_(ye,ye.current),!0}function qi(e,t,a){var r=e.stateNode;if(!r)throw Error(w(169));a?(e=uc(e,t,ua),r.__reactInternalMemoizedMergedChildContext=e,G(ye),G(fe),_(fe,e)):G(ye),_(ye,a)}var dt=null,Rl=!1,bn=!1;function sc(e){dt===null?dt=[e]:dt.push(e)}function Jg(e){Rl=!0,sc(e)}function _t(){if(!bn&&dt!==null){bn=!0;var e=0,t=N;try{var a=dt;for(N=1;e<a.length;e++){var r=a[e];do r=r(!0);while(r!==null)}dt=null,Rl=!1}catch(o){throw dt!==null&&(dt=dt.slice(e+1)),Ef(Ku,_t),o}finally{N=t,bn=!1}}return null}var Ua=[],Ra=0,Il=null,yl=0,Oe=[],Ue=0,sa=null,it=1,ft="";function ea(e,t){Ua[Ra++]=yl,Ua[Ra++]=Il,Il=e,yl=t}function dc(e,t,a){Oe[Ue++]=it,Oe[Ue++]=ft,Oe[Ue++]=sa,sa=e;var r=it;e=ft;var o=32-Ke(r)-1;r&=~(1<<o),a+=1;var l=32-Ke(t)+o;if(30<l){var n=o-o%5;l=(r&(1<<n)-1).toString(32),r>>=n,o-=n,it=1<<32-Ke(t)+o|a<<o|r,ft=l+e}else it=1<<l|a<<o|r,ft=e}function os(e){e.return!==null&&(ea(e,1),dc(e,1,0))}function ls(e){for(;e===Il;)Il=Ua[--Ra],Ua[Ra]=null,yl=Ua[--Ra],Ua[Ra]=null;for(;e===sa;)sa=Oe[--Ue],Oe[Ue]=null,ft=Oe[--Ue],Oe[Ue]=null,it=Oe[--Ue],Oe[Ue]=null}var Te=null,Ae=null,j=!1,Xe=null;function ic(e,t){var a=Re(5,null,null,0);a.elementType="DELETED",a.stateNode=t,a.return=e,t=e.deletions,t===null?(e.deletions=[a],e.flags|=16):t.push(a)}function Hi(e,t){switch(e.tag){case 5:var a=e.type;return t=t.nodeType!==1||a.toLowerCase()!==t.nodeName.toLowerCase()?null:t,t!==null?(e.stateNode=t,Te=e,Ae=Et(t.firstChild),!0):!1;case 6:return t=e.pendingProps===""||t.nodeType!==3?null:t,t!==null?(e.stateNode=t,Te=e,Ae=null,!0):!1;case 13:return t=t.nodeType!==8?null:t,t!==null?(a=sa!==null?{id:it,overflow:ft}:null,e.memoizedState={dehydrated:t,treeContext:a,retryLane:1073741824},a=Re(18,null,null,0),a.stateNode=t,a.return=e,e.child=a,Te=e,Ae=null,!0):!1;default:return!1}}function vu(e){return(e.mode&1)!==0&&(e.flags&128)===0}function wu(e){if(j){var t=Ae;if(t){var a=t;if(!Hi(e,t)){if(vu(e))throw Error(w(418));t=Et(a.nextSibling);var r=Te;t&&Hi(e,t)?ic(r,a):(e.flags=e.flags&-4097|2,j=!1,Te=e)}}else{if(vu(e))throw Error(w(418));e.flags=e.flags&-4097|2,j=!1,Te=e}}}function Ni(e){for(e=e.return;e!==null&&e.tag!==5&&e.tag!==3&&e.tag!==13;)e=e.return;Te=e}function $o(e){if(e!==Te)return!1;if(!j)return Ni(e),j=!0,!1;var t;if((t=e.tag!==3)&&!(t=e.tag!==5)&&(t=e.type,t=t!=="head"&&t!=="body"&&!Iu(e.type,e.memoizedProps)),t&&(t=Ae)){if(vu(e))throw fc(),Error(w(418));for(;t;)ic(e,t),t=Et(t.nextSibling)}if(Ni(e),e.tag===13){if(e=e.memoizedState,e=e!==null?e.dehydrated:null,!e)throw Error(w(317));e:{for(e=e.nextSibling,t=0;e;){if(e.nodeType===8){var a=e.data;if(a==="/$"){if(t===0){Ae=Et(e.nextSibling);break e}t--}else a!=="$"&&a!=="$!"&&a!=="$?"||t++}e=e.nextSibling}Ae=null}}else Ae=Te?Et(e.stateNode.nextSibling):null;return!0}function fc(){for(var e=Ae;e;)e=Et(e.nextSibling)}function Ka(){Ae=Te=null,j=!1}function ns(e){Xe===null?Xe=[e]:Xe.push(e)}var Zg=xt.ReactCurrentBatchConfig;function wr(e,t,a){if(e=a.ref,e!==null&&typeof e!="function"&&typeof e!="object"){if(a._owner){if(a=a._owner,a){if(a.tag!==1)throw Error(w(309));var r=a.stateNode}if(!r)throw Error(w(147,e));var o=r,l=""+e;return t!==null&&t.ref!==null&&typeof t.ref=="function"&&t.ref._stringRef===l?t.ref:(t=function(n){var s=o.refs;n===null?delete s[l]:s[l]=n},t._stringRef=l,t)}if(typeof e!="string")throw Error(w(284));if(!a._owner)throw Error(w(290,e))}return e}function Xo(e,t){throw e=Object.prototype.toString.call(t),Error(w(31,e==="[object Object]"?"object with keys {"+Object.keys(t).join(", ")+"}":e))}function bi(e){var t=e._init;return t(e._payload)}function cc(e){function t(p,f){if(e){var m=p.deletions;m===null?(p.deletions=[f],p.flags|=16):m.push(f)}}function a(p,f){if(!e)return null;for(;f!==null;)t(p,f),f=f.sibling;return null}function r(p,f){for(p=new Map;f!==null;)f.key!==null?p.set(f.key,f):p.set(f.index,f),f=f.sibling;return p}function o(p,f){return p=Rt(p,f),p.index=0,p.sibling=null,p}function l(p,f,m){return p.index=m,e?(m=p.alternate,m!==null?(m=m.index,m<f?(p.flags|=2,f):m):(p.flags|=2,f)):(p.flags|=1048576,f)}function n(p){return e&&p.alternate===null&&(p.flags|=2),p}function s(p,f,m,v){return f===null||f.tag!==6?(f=Xn(m,p.mode,v),f.return=p,f):(f=o(f,m),f.return=p,f)}function d(p,f,m,v){var k=m.type;return k===Ma?x(p,f,m.props.children,v,m.key):f!==null&&(f.elementType===k||typeof k=="object"&&k!==null&&k.$$typeof===wt&&bi(k)===f.type)?(v=o(f,m.props),v.ref=wr(p,f,m),v.return=p,v):(v=ul(m.type,m.key,m.props,null,p.mode,v),v.ref=wr(p,f,m),v.return=p,v)}function i(p,f,m,v){return f===null||f.tag!==4||f.stateNode.containerInfo!==m.containerInfo||f.stateNode.implementation!==m.implementation?(f=Kn(m,p.mode,v),f.return=p,f):(f=o(f,m.children||[]),f.return=p,f)}function x(p,f,m,v,k){return f===null||f.tag!==7?(f=na(m,p.mode,v,k),f.return=p,f):(f=o(f,m),f.return=p,f)}function I(p,f,m){if(typeof f=="string"&&f!==""||typeof f=="number")return f=Xn(""+f,p.mode,m),f.return=p,f;if(typeof f=="object"&&f!==null){switch(f.$$typeof){case Eo:return m=ul(f.type,f.key,f.props,null,p.mode,m),m.ref=wr(p,null,f),m.return=p,m;case Ta:return f=Kn(f,p.mode,m),f.return=p,f;case wt:var v=f._init;return I(p,v(f._payload),m)}if(Tr(f)||yr(f))return f=na(f,p.mode,m,null),f.return=p,f;Xo(p,f)}return null}function h(p,f,m,v){var k=f!==null?f.key:null;if(typeof m=="string"&&m!==""||typeof m=="number")return k!==null?null:s(p,f,""+m,v);if(typeof m=="object"&&m!==null){switch(m.$$typeof){case Eo:return m.key===k?d(p,f,m,v):null;case Ta:return m.key===k?i(p,f,m,v):null;case wt:return k=m._init,h(p,f,k(m._payload),v)}if(Tr(m)||yr(m))return k!==null?null:x(p,f,m,v,null);Xo(p,m)}return null}function y(p,f,m,v,k){if(typeof v=="string"&&v!==""||typeof v=="number")return p=p.get(m)||null,s(f,p,""+v,k);if(typeof v=="object"&&v!==null){switch(v.$$typeof){case Eo:return p=p.get(v.key===null?m:v.key)||null,d(f,p,v,k);case Ta:return p=p.get(v.key===null?m:v.key)||null,i(f,p,v,k);case wt:var D=v._init;return y(p,f,m,D(v._payload),k)}if(Tr(v)||yr(v))return p=p.get(m)||null,x(f,p,v,k,null);Xo(f,v)}return null}function C(p,f,m,v){for(var k=null,D=null,T=f,M=f=0,W=null;T!==null&&M<m.length;M++){T.index>M?(W=T,T=null):W=T.sibling;var z=h(p,T,m[M],v);if(z===null){T===null&&(T=W);break}e&&T&&z.alternate===null&&t(p,T),f=l(z,f,M),D===null?k=z:D.sibling=z,D=z,T=W}if(M===m.length)return a(p,T),j&&ea(p,M),k;if(T===null){for(;M<m.length;M++)T=I(p,m[M],v),T!==null&&(f=l(T,f,M),D===null?k=T:D.sibling=T,D=T);return j&&ea(p,M),k}for(T=r(p,T);M<m.length;M++)W=y(T,p,M,m[M],v),W!==null&&(e&&W.alternate!==null&&T.delete(W.key===null?M:W.key),f=l(W,f,M),D===null?k=W:D.sibling=W,D=W);return e&&T.forEach(function(we){return t(p,we)}),j&&ea(p,M),k}function L(p,f,m,v){var k=yr(m);if(typeof k!="function")throw Error(w(150));if(m=k.call(m),m==null)throw Error(w(151));for(var D=k=null,T=f,M=f=0,W=null,z=m.next();T!==null&&!z.done;M++,z=m.next()){T.index>M?(W=T,T=null):W=T.sibling;var we=h(p,T,z.value,v);if(we===null){T===null&&(T=W);break}e&&T&&we.alternate===null&&t(p,T),f=l(we,f,M),D===null?k=we:D.sibling=we,D=we,T=W}if(z.done)return a(p,T),j&&ea(p,M),k;if(T===null){for(;!z.done;M++,z=m.next())z=I(p,z.value,v),z!==null&&(f=l(z,f,M),D===null?k=z:D.sibling=z,D=z);return j&&ea(p,M),k}for(T=r(p,T);!z.done;M++,z=m.next())z=y(T,p,M,z.value,v),z!==null&&(e&&z.alternate!==null&&T.delete(z.key===null?M:z.key),f=l(z,f,M),D===null?k=z:D.sibling=z,D=z);return e&&T.forEach(function(It){return t(p,It)}),j&&ea(p,M),k}function U(p,f,m,v){if(typeof m=="object"&&m!==null&&m.type===Ma&&m.key===null&&(m=m.props.children),typeof m=="object"&&m!==null){switch(m.$$typeof){case Eo:e:{for(var k=m.key,D=f;D!==null;){if(D.key===k){if(k=m.type,k===Ma){if(D.tag===7){a(p,D.sibling),f=o(D,m.props.children),f.return=p,p=f;break e}}else if(D.elementType===k||typeof k=="object"&&k!==null&&k.$$typeof===wt&&bi(k)===D.type){a(p,D.sibling),f=o(D,m.props),f.ref=wr(p,D,m),f.return=p,p=f;break e}a(p,D);break}else t(p,D);D=D.sibling}m.type===Ma?(f=na(m.props.children,p.mode,v,m.key),f.return=p,p=f):(v=ul(m.type,m.key,m.props,null,p.mode,v),v.ref=wr(p,f,m),v.return=p,p=v)}return n(p);case Ta:e:{for(D=m.key;f!==null;){if(f.key===D)if(f.tag===4&&f.stateNode.containerInfo===m.containerInfo&&f.stateNode.implementation===m.implementation){a(p,f.sibling),f=o(f,m.children||[]),f.return=p,p=f;break e}else{a(p,f);break}else t(p,f);f=f.sibling}f=Kn(m,p.mode,v),f.return=p,p=f}return n(p);case wt:return D=m._init,U(p,f,D(m._payload),v)}if(Tr(m))return C(p,f,m,v);if(yr(m))return L(p,f,m,v);Xo(p,m)}return typeof m=="string"&&m!==""||typeof m=="number"?(m=""+m,f!==null&&f.tag===6?(a(p,f.sibling),f=o(f,m),f.return=p,p=f):(a(p,f),f=Xn(m,p.mode,v),f.return=p,p=f),n(p)):a(p,f)}return U}var Qa=cc(!0),pc=cc(!1),Sl=bt(null),Cl=null,qa=null,us=null;function ss(){us=qa=Cl=null}function ds(e){var t=Sl.current;G(Sl),e._currentValue=t}function ku(e,t,a){for(;e!==null;){var r=e.alternate;if((e.childLanes&t)!==t?(e.childLanes|=t,r!==null&&(r.childLanes|=t)):r!==null&&(r.childLanes&t)!==t&&(r.childLanes|=t),e===a)break;e=e.return}}function Ga(e,t){Cl=e,us=qa=null,e=e.dependencies,e!==null&&e.firstContext!==null&&((e.lanes&t)!==0&&(Ie=!0),e.firstContext=null)}function He(e){var t=e._currentValue;if(us!==e)if(e={context:e,memoizedValue:t,next:null},qa===null){if(Cl===null)throw Error(w(308));qa=e,Cl.dependencies={lanes:0,firstContext:e}}else qa=qa.next=e;return t}var ra=null;function is(e){ra===null?ra=[e]:ra.push(e)}function mc(e,t,a,r){var o=t.interleaved;return o===null?(a.next=a,is(t)):(a.next=o.next,o.next=a),t.interleaved=a,gt(e,r)}function gt(e,t){e.lanes|=t;var a=e.alternate;for(a!==null&&(a.lanes|=t),a=e,e=e.return;e!==null;)e.childLanes|=t,a=e.alternate,a!==null&&(a.childLanes|=t),a=e,e=e.return;return a.tag===3?a.stateNode:null}var kt=!1;function fs(e){e.updateQueue={baseState:e.memoizedState,firstBaseUpdate:null,lastBaseUpdate:null,shared:{pending:null,interleaved:null,lanes:0},effects:null}}function gc(e,t){e=e.updateQueue,t.updateQueue===e&&(t.updateQueue={baseState:e.baseState,firstBaseUpdate:e.firstBaseUpdate,lastBaseUpdate:e.lastBaseUpdate,shared:e.shared,effects:e.effects})}function ct(e,t){return{eventTime:e,lane:t,tag:0,payload:null,callback:null,next:null}}function zt(e,t,a){var r=e.updateQueue;if(r===null)return null;if(r=r.shared,(H&2)!==0){var o=r.pending;return o===null?t.next=t:(t.next=o.next,o.next=t),r.pending=t,gt(e,a)}return o=r.interleaved,o===null?(t.next=t,is(r)):(t.next=o.next,o.next=t),r.interleaved=t,gt(e,a)}function tl(e,t,a){if(t=t.updateQueue,t!==null&&(t=t.shared,(a&4194240)!==0)){var r=t.lanes;r&=e.pendingLanes,a|=r,t.lanes=a,Qu(e,a)}}function _i(e,t){var a=e.updateQueue,r=e.alternate;if(r!==null&&(r=r.updateQueue,a===r)){var o=null,l=null;if(a=a.firstBaseUpdate,a!==null){do{var n={eventTime:a.eventTime,lane:a.lane,tag:a.tag,payload:a.payload,callback:a.callback,next:null};l===null?o=l=n:l=l.next=n,a=a.next}while(a!==null);l===null?o=l=t:l=l.next=t}else o=l=t;a={baseState:r.baseState,firstBaseUpdate:o,lastBaseUpdate:l,shared:r.shared,effects:r.effects},e.updateQueue=a;return}e=a.lastBaseUpdate,e===null?a.firstBaseUpdate=t:e.next=t,a.lastBaseUpdate=t}function vl(e,t,a,r){var o=e.updateQueue;kt=!1;var l=o.firstBaseUpdate,n=o.lastBaseUpdate,s=o.shared.pending;if(s!==null){o.shared.pending=null;var d=s,i=d.next;d.next=null,n===null?l=i:n.next=i,n=d;var x=e.alternate;x!==null&&(x=x.updateQueue,s=x.lastBaseUpdate,s!==n&&(s===null?x.firstBaseUpdate=i:s.next=i,x.lastBaseUpdate=d))}if(l!==null){var I=o.baseState;n=0,x=i=d=null,s=l;do{var h=s.lane,y=s.eventTime;if((r&h)===h){x!==null&&(x=x.next={eventTime:y,lane:0,tag:s.tag,payload:s.payload,callback:s.callback,next:null});e:{var C=e,L=s;switch(h=t,y=a,L.tag){case 1:if(C=L.payload,typeof C=="function"){I=C.call(y,I,h);break e}I=C;break e;case 3:C.flags=C.flags&-65537|128;case 0:if(C=L.payload,h=typeof C=="function"?C.call(y,I,h):C,h==null)break e;I=K({},I,h);break e;case 2:kt=!0}}s.callback!==null&&s.lane!==0&&(e.flags|=64,h=o.effects,h===null?o.effects=[s]:h.push(s))}else y={eventTime:y,lane:h,tag:s.tag,payload:s.payload,callback:s.callback,next:null},x===null?(i=x=y,d=I):x=x.next=y,n|=h;if(s=s.next,s===null){if(s=o.shared.pending,s===null)break;h=s,s=h.next,h.next=null,o.lastBaseUpdate=h,o.shared.pending=null}}while(!0);if(x===null&&(d=I),o.baseState=d,o.firstBaseUpdate=i,o.lastBaseUpdate=x,t=o.shared.interleaved,t!==null){o=t;do n|=o.lane,o=o.next;while(o!==t)}else l===null&&(o.shared.lanes=0);ia|=n,e.lanes=n,e.memoizedState=I}}function Wi(e,t,a){if(e=t.effects,t.effects=null,e!==null)for(t=0;t<e.length;t++){var r=e[t],o=r.callback;if(o!==null){if(r.callback=null,r=a,typeof o!="function")throw Error(w(191,o));o.call(r)}}}var uo={},nt=bt(uo),Jr=bt(uo),Zr=bt(uo);function oa(e){if(e===uo)throw Error(w(174));return e}function cs(e,t){switch(_(Zr,t),_(Jr,e),_(nt,uo),e=t.nodeType,e){case 9:case 11:t=(t=t.documentElement)?t.namespaceURI:lu(null,"");break;default:e=e===8?t.parentNode:t,t=e.namespaceURI||null,e=e.tagName,t=lu(t,e)}G(nt),_(nt,t)}function Ya(){G(nt),G(Jr),G(Zr)}function hc(e){oa(Zr.current);var t=oa(nt.current),a=lu(t,e.type);t!==a&&(_(Jr,e),_(nt,a))}function ps(e){Jr.current===e&&(G(nt),G(Jr))}var $=bt(0);function wl(e){for(var t=e;t!==null;){if(t.tag===13){var a=t.memoizedState;if(a!==null&&(a=a.dehydrated,a===null||a.data==="$?"||a.data==="$!"))return t}else if(t.tag===19&&t.memoizedProps.revealOrder!==void 0){if((t.flags&128)!==0)return t}else if(t.child!==null){t.child.return=t,t=t.child;continue}if(t===e)break;for(;t.sibling===null;){if(t.return===null||t.return===e)return null;t=t.return}t.sibling.return=t.return,t=t.sibling}return null}var _n=[];function ms(){for(var e=0;e<_n.length;e++)_n[e]._workInProgressVersionPrimary=null;_n.length=0}var al=xt.ReactCurrentDispatcher,Wn=xt.ReactCurrentBatchConfig,da=0,X=null,ee=null,ae=null,kl=!1,Rr=!1,eo=0,eh=0;function se(){throw Error(w(321))}function gs(e,t){if(t===null)return!1;for(var a=0;a<t.length&&a<e.length;a++)if(!Ye(e[a],t[a]))return!1;return!0}function hs(e,t,a,r,o,l){if(da=l,X=t,t.memoizedState=null,t.updateQueue=null,t.lanes=0,al.current=e===null||e.memoizedState===null?oh:lh,e=a(r,o),Rr){l=0;do{if(Rr=!1,eo=0,25<=l)throw Error(w(301));l+=1,ae=ee=null,t.updateQueue=null,al.current=nh,e=a(r,o)}while(Rr)}if(al.current=Pl,t=ee!==null&&ee.next!==null,da=0,ae=ee=X=null,kl=!1,t)throw Error(w(300));return e}function xs(){var e=eo!==0;return eo=0,e}function rt(){var e={memoizedState:null,baseState:null,baseQueue:null,queue:null,next:null};return ae===null?X.memoizedState=ae=e:ae=ae.next=e,ae}function Ne(){if(ee===null){var e=X.alternate;e=e!==null?e.memoizedState:null}else e=ee.next;var t=ae===null?X.memoizedState:ae.next;if(t!==null)ae=t,ee=e;else{if(e===null)throw Error(w(310));ee=e,e={memoizedState:ee.memoizedState,baseState:ee.baseState,baseQueue:ee.baseQueue,queue:ee.queue,next:null},ae===null?X.memoizedState=ae=e:ae=ae.next=e}return ae}function to(e,t){return typeof t=="function"?t(e):t}function Vn(e){var t=Ne(),a=t.queue;if(a===null)throw Error(w(311));a.lastRenderedReducer=e;var r=ee,o=r.baseQueue,l=a.pending;if(l!==null){if(o!==null){var n=o.next;o.next=l.next,l.next=n}r.baseQueue=o=l,a.pending=null}if(o!==null){l=o.next,r=r.baseState;var s=n=null,d=null,i=l;do{var x=i.lane;if((da&x)===x)d!==null&&(d=d.next={lane:0,action:i.action,hasEagerState:i.hasEagerState,eagerState:i.eagerState,next:null}),r=i.hasEagerState?i.eagerState:e(r,i.action);else{var I={lane:x,action:i.action,hasEagerState:i.hasEagerState,eagerState:i.eagerState,next:null};d===null?(s=d=I,n=r):d=d.next=I,X.lanes|=x,ia|=x}i=i.next}while(i!==null&&i!==l);d===null?n=r:d.next=s,Ye(r,t.memoizedState)||(Ie=!0),t.memoizedState=r,t.baseState=n,t.baseQueue=d,a.lastRenderedState=r}if(e=a.interleaved,e!==null){o=e;do l=o.lane,X.lanes|=l,ia|=l,o=o.next;while(o!==e)}else o===null&&(a.lanes=0);return[t.memoizedState,a.dispatch]}function Gn(e){var t=Ne(),a=t.queue;if(a===null)throw Error(w(311));a.lastRenderedReducer=e;var r=a.dispatch,o=a.pending,l=t.memoizedState;if(o!==null){a.pending=null;var n=o=o.next;do l=e(l,n.action),n=n.next;while(n!==o);Ye(l,t.memoizedState)||(Ie=!0),t.memoizedState=l,t.baseQueue===null&&(t.baseState=l),a.lastRenderedState=l}return[l,r]}function xc(){}function Lc(e,t){var a=X,r=Ne(),o=t(),l=!Ye(r.memoizedState,o);if(l&&(r.memoizedState=o,Ie=!0),r=r.queue,Ls(Sc.bind(null,a,r,e),[e]),r.getSnapshot!==t||l||ae!==null&&ae.memoizedState.tag&1){if(a.flags|=2048,ao(9,yc.bind(null,a,r,o,t),void 0,null),re===null)throw Error(w(349));(da&30)!==0||Ic(a,t,o)}return o}function Ic(e,t,a){e.flags|=16384,e={getSnapshot:t,value:a},t=X.updateQueue,t===null?(t={lastEffect:null,stores:null},X.updateQueue=t,t.stores=[e]):(a=t.stores,a===null?t.stores=[e]:a.push(e))}function yc(e,t,a,r){t.value=a,t.getSnapshot=r,Cc(t)&&vc(e)}function Sc(e,t,a){return a(function(){Cc(t)&&vc(e)})}function Cc(e){var t=e.getSnapshot;e=e.value;try{var a=t();return!Ye(e,a)}catch{return!0}}function vc(e){var t=gt(e,1);t!==null&&Qe(t,e,1,-1)}function Vi(e){var t=rt();return typeof e=="function"&&(e=e()),t.memoizedState=t.baseState=e,e={pending:null,interleaved:null,lanes:0,dispatch:null,lastRenderedReducer:to,lastRenderedState:e},t.queue=e,e=e.dispatch=rh.bind(null,X,e),[t.memoizedState,e]}function ao(e,t,a,r){return e={tag:e,create:t,destroy:a,deps:r,next:null},t=X.updateQueue,t===null?(t={lastEffect:null,stores:null},X.updateQueue=t,t.lastEffect=e.next=e):(a=t.lastEffect,a===null?t.lastEffect=e.next=e:(r=a.next,a.next=e,e.next=r,t.lastEffect=e)),e}function wc(){return Ne().memoizedState}function rl(e,t,a,r){var o=rt();X.flags|=e,o.memoizedState=ao(1|t,a,void 0,r===void 0?null:r)}function ql(e,t,a,r){var o=Ne();r=r===void 0?null:r;var l=void 0;if(ee!==null){var n=ee.memoizedState;if(l=n.destroy,r!==null&&gs(r,n.deps)){o.memoizedState=ao(t,a,l,r);return}}X.flags|=e,o.memoizedState=ao(1|t,a,l,r)}function Gi(e,t){return rl(8390656,8,e,t)}function Ls(e,t){return ql(2048,8,e,t)}function kc(e,t){return ql(4,2,e,t)}function Pc(e,t){return ql(4,4,e,t)}function Dc(e,t){if(typeof t=="function")return e=e(),t(e),function(){t(null)};if(t!=null)return e=e(),t.current=e,function(){t.current=null}}function Ac(e,t,a){return a=a!=null?a.concat([e]):null,ql(4,4,Dc.bind(null,t,e),a)}function Is(){}function Tc(e,t){var a=Ne();t=t===void 0?null:t;var r=a.memoizedState;return r!==null&&t!==null&&gs(t,r[1])?r[0]:(a.memoizedState=[e,t],e)}function Mc(e,t){var a=Ne();t=t===void 0?null:t;var r=a.memoizedState;return r!==null&&t!==null&&gs(t,r[1])?r[0]:(e=e(),a.memoizedState=[e,t],e)}function Fc(e,t,a){return(da&21)===0?(e.baseState&&(e.baseState=!1,Ie=!0),e.memoizedState=a):(Ye(a,t)||(a=Uf(),X.lanes|=a,ia|=a,e.baseState=!0),t)}function th(e,t){var a=N;N=a!==0&&4>a?a:4,e(!0);var r=Wn.transition;Wn.transition={};try{e(!1),t()}finally{N=a,Wn.transition=r}}function Bc(){return Ne().memoizedState}function ah(e,t,a){var r=Ut(e);if(a={lane:r,action:a,hasEagerState:!1,eagerState:null,next:null},Ec(e))zc(t,a);else if(a=mc(e,t,a,r),a!==null){var o=he();Qe(a,e,r,o),Oc(a,t,r)}}function rh(e,t,a){var r=Ut(e),o={lane:r,action:a,hasEagerState:!1,eagerState:null,next:null};if(Ec(e))zc(t,o);else{var l=e.alternate;if(e.lanes===0&&(l===null||l.lanes===0)&&(l=t.lastRenderedReducer,l!==null))try{var n=t.lastRenderedState,s=l(n,a);if(o.hasEagerState=!0,o.eagerState=s,Ye(s,n)){var d=t.interleaved;d===null?(o.next=o,is(t)):(o.next=d.next,d.next=o),t.interleaved=o;return}}catch{}a=mc(e,t,o,r),a!==null&&(o=he(),Qe(a,e,r,o),Oc(a,t,r))}}function Ec(e){var t=e.alternate;return e===X||t!==null&&t===X}function zc(e,t){Rr=kl=!0;var a=e.pending;a===null?t.next=t:(t.next=a.next,a.next=t),e.pending=t}function Oc(e,t,a){if((a&4194240)!==0){var r=t.lanes;r&=e.pendingLanes,a|=r,t.lanes=a,Qu(e,a)}}var Pl={readContext:He,useCallback:se,useContext:se,useEffect:se,useImperativeHandle:se,useInsertionEffect:se,useLayoutEffect:se,useMemo:se,useReducer:se,useRef:se,useState:se,useDebugValue:se,useDeferredValue:se,useTransition:se,useMutableSource:se,useSyncExternalStore:se,useId:se,unstable_isNewReconciler:!1},oh={readContext:He,useCallback:function(e,t){return rt().memoizedState=[e,t===void 0?null:t],e},useContext:He,useEffect:Gi,useImperativeHandle:function(e,t,a){return a=a!=null?a.concat([e]):null,rl(4194308,4,Dc.bind(null,t,e),a)},useLayoutEffect:function(e,t){return rl(4194308,4,e,t)},useInsertionEffect:function(e,t){return rl(4,2,e,t)},useMemo:function(e,t){var a=rt();return t=t===void 0?null:t,e=e(),a.memoizedState=[e,t],e},useReducer:function(e,t,a){var r=rt();return t=a!==void 0?a(t):t,r.memoizedState=r.baseState=t,e={pending:null,interleaved:null,lanes:0,dispatch:null,lastRenderedReducer:e,lastRenderedState:t},r.queue=e,e=e.dispatch=ah.bind(null,X,e),[r.memoizedState,e]},useRef:function(e){var t=rt();return e={current:e},t.memoizedState=e},useState:Vi,useDebugValue:Is,useDeferredValue:function(e){return rt().memoizedState=e},useTransition:function(){var e=Vi(!1),t=e[0];return e=th.bind(null,e[1]),rt().memoizedState=e,[t,e]},useMutableSource:function(){},useSyncExternalStore:function(e,t,a){var r=X,o=rt();if(j){if(a===void 0)throw Error(w(407));a=a()}else{if(a=t(),re===null)throw Error(w(349));(da&30)!==0||Ic(r,t,a)}o.memoizedState=a;var l={value:a,getSnapshot:t};return o.queue=l,Gi(Sc.bind(null,r,l,e),[e]),r.flags|=2048,ao(9,yc.bind(null,r,l,a,t),void 0,null),a},useId:function(){var e=rt(),t=re.identifierPrefix;if(j){var a=ft,r=it;a=(r&~(1<<32-Ke(r)-1)).toString(32)+a,t=":"+t+"R"+a,a=eo++,0<a&&(t+="H"+a.toString(32)),t+=":"}else a=eh++,t=":"+t+"r"+a.toString(32)+":";return e.memoizedState=t},unstable_isNewReconciler:!1},lh={readContext:He,useCallback:Tc,useContext:He,useEffect:Ls,useImperativeHandle:Ac,useInsertionEffect:kc,useLayoutEffect:Pc,useMemo:Mc,useReducer:Vn,useRef:wc,useState:function(){return Vn(to)},useDebugValue:Is,useDeferredValue:function(e){var t=Ne();return Fc(t,ee.memoizedState,e)},useTransition:function(){var e=Vn(to)[0],t=Ne().memoizedState;return[e,t]},useMutableSource:xc,useSyncExternalStore:Lc,useId:Bc,unstable_isNewReconciler:!1},nh={readContext:He,useCallback:Tc,useContext:He,useEffect:Ls,useImperativeHandle:Ac,useInsertionEffect:kc,useLayoutEffect:Pc,useMemo:Mc,useReducer:Gn,useRef:wc,useState:function(){return Gn(to)},useDebugValue:Is,useDeferredValue:function(e){var t=Ne();return ee===null?t.memoizedState=e:Fc(t,ee.memoizedState,e)},useTransition:function(){var e=Gn(to)[0],t=Ne().memoizedState;return[e,t]},useMutableSource:xc,useSyncExternalStore:Lc,useId:Bc,unstable_isNewReconciler:!1};function je(e,t){if(e&&e.defaultProps){t=K({},t),e=e.defaultProps;for(var a in e)t[a]===void 0&&(t[a]=e[a]);return t}return t}function Pu(e,t,a,r){t=e.memoizedState,a=a(r,t),a=a==null?t:K({},t,a),e.memoizedState=a,e.lanes===0&&(e.updateQueue.baseState=a)}var Hl={isMounted:function(e){return(e=e._reactInternals)?pa(e)===e:!1},enqueueSetState:function(e,t,a){e=e._reactInternals;var r=he(),o=Ut(e),l=ct(r,o);l.payload=t,a!=null&&(l.callback=a),t=zt(e,l,o),t!==null&&(Qe(t,e,o,r),tl(t,e,o))},enqueueReplaceState:function(e,t,a){e=e._reactInternals;var r=he(),o=Ut(e),l=ct(r,o);l.tag=1,l.payload=t,a!=null&&(l.callback=a),t=zt(e,l,o),t!==null&&(Qe(t,e,o,r),tl(t,e,o))},enqueueForceUpdate:function(e,t){e=e._reactInternals;var a=he(),r=Ut(e),o=ct(a,r);o.tag=2,t!=null&&(o.callback=t),t=zt(e,o,r),t!==null&&(Qe(t,e,r,a),tl(t,e,r))}};function ji(e,t,a,r,o,l,n){return e=e.stateNode,typeof e.shouldComponentUpdate=="function"?e.shouldComponentUpdate(r,l,n):t.prototype&&t.prototype.isPureReactComponent?!Xr(a,r)||!Xr(o,l):!0}function Uc(e,t,a){var r=!1,o=Ht,l=t.contextType;return typeof l=="object"&&l!==null?l=He(l):(o=Se(t)?ua:fe.current,r=t.contextTypes,l=(r=r!=null)?Xa(e,o):Ht),t=new t(a,l),e.memoizedState=t.state!==null&&t.state!==void 0?t.state:null,t.updater=Hl,e.stateNode=t,t._reactInternals=e,r&&(e=e.stateNode,e.__reactInternalMemoizedUnmaskedChildContext=o,e.__reactInternalMemoizedMaskedChildContext=l),t}function $i(e,t,a,r){e=t.state,typeof t.componentWillReceiveProps=="function"&&t.componentWillReceiveProps(a,r),typeof t.UNSAFE_componentWillReceiveProps=="function"&&t.UNSAFE_componentWillReceiveProps(a,r),t.state!==e&&Hl.enqueueReplaceState(t,t.state,null)}function Du(e,t,a,r){var o=e.stateNode;o.props=a,o.state=e.memoizedState,o.refs={},fs(e);var l=t.contextType;typeof l=="object"&&l!==null?o.context=He(l):(l=Se(t)?ua:fe.current,o.context=Xa(e,l)),o.state=e.memoizedState,l=t.getDerivedStateFromProps,typeof l=="function"&&(Pu(e,t,l,a),o.state=e.memoizedState),typeof t.getDerivedStateFromProps=="function"||typeof o.getSnapshotBeforeUpdate=="function"||typeof o.UNSAFE_componentWillMount!="function"&&typeof o.componentWillMount!="function"||(t=o.state,typeof o.componentWillMount=="function"&&o.componentWillMount(),typeof o.UNSAFE_componentWillMount=="function"&&o.UNSAFE_componentWillMount(),t!==o.state&&Hl.enqueueReplaceState(o,o.state,null),vl(e,a,o,r),o.state=e.memoizedState),typeof o.componentDidMount=="function"&&(e.flags|=4194308)}function Ja(e,t){try{var a="",r=t;do a+=Um(r),r=r.return;while(r);var o=a}catch(l){o=`
-Error generating stack: `+l.message+`
-`+l.stack}return{value:e,source:t,stack:o,digest:null}}function jn(e,t,a){return{value:e,source:null,stack:a??null,digest:t??null}}function Au(e,t){try{console.error(t.value)}catch(a){setTimeout(function(){throw a})}}var uh=typeof WeakMap=="function"?WeakMap:Map;function Rc(e,t,a){a=ct(-1,a),a.tag=3,a.payload={element:null};var r=t.value;return a.callback=function(){Al||(Al=!0,qu=r),Au(e,t)},a}function qc(e,t,a){a=ct(-1,a),a.tag=3;var r=e.type.getDerivedStateFromError;if(typeof r=="function"){var o=t.value;a.payload=function(){return r(o)},a.callback=function(){Au(e,t)}}var l=e.stateNode;return l!==null&&typeof l.componentDidCatch=="function"&&(a.callback=function(){Au(e,t),typeof r!="function"&&(Ot===null?Ot=new Set([this]):Ot.add(this));var n=t.stack;this.componentDidCatch(t.value,{componentStack:n!==null?n:""})}),a}function Xi(e,t,a){var r=e.pingCache;if(r===null){r=e.pingCache=new uh;var o=new Set;r.set(t,o)}else o=r.get(t),o===void 0&&(o=new Set,r.set(t,o));o.has(a)||(o.add(a),e=Sh.bind(null,e,t,a),t.then(e,e))}function Ki(e){do{var t;if((t=e.tag===13)&&(t=e.memoizedState,t=t!==null?t.dehydrated!==null:!0),t)return e;e=e.return}while(e!==null);return null}function Qi(e,t,a,r,o){return(e.mode&1)===0?(e===t?e.flags|=65536:(e.flags|=128,a.flags|=131072,a.flags&=-52805,a.tag===1&&(a.alternate===null?a.tag=17:(t=ct(-1,1),t.tag=2,zt(a,t,1))),a.lanes|=1),e):(e.flags|=65536,e.lanes=o,e)}var sh=xt.ReactCurrentOwner,Ie=!1;function ge(e,t,a,r){t.child=e===null?pc(t,null,a,r):Qa(t,e.child,a,r)}function Yi(e,t,a,r,o){a=a.render;var l=t.ref;return Ga(t,o),r=hs(e,t,a,r,l,o),a=xs(),e!==null&&!Ie?(t.updateQueue=e.updateQueue,t.flags&=-2053,e.lanes&=~o,ht(e,t,o)):(j&&a&&os(t),t.flags|=1,ge(e,t,r,o),t.child)}function Ji(e,t,a,r,o){if(e===null){var l=a.type;return typeof l=="function"&&!Ds(l)&&l.defaultProps===void 0&&a.compare===null&&a.defaultProps===void 0?(t.tag=15,t.type=l,Hc(e,t,l,r,o)):(e=ul(a.type,null,r,t,t.mode,o),e.ref=t.ref,e.return=t,t.child=e)}if(l=e.child,(e.lanes&o)===0){var n=l.memoizedProps;if(a=a.compare,a=a!==null?a:Xr,a(n,r)&&e.ref===t.ref)return ht(e,t,o)}return t.flags|=1,e=Rt(l,r),e.ref=t.ref,e.return=t,t.child=e}function Hc(e,t,a,r,o){if(e!==null){var l=e.memoizedProps;if(Xr(l,r)&&e.ref===t.ref)if(Ie=!1,t.pendingProps=r=l,(e.lanes&o)!==0)(e.flags&131072)!==0&&(Ie=!0);else return t.lanes=e.lanes,ht(e,t,o)}return Tu(e,t,a,r,o)}function Nc(e,t,a){var r=t.pendingProps,o=r.children,l=e!==null?e.memoizedState:null;if(r.mode==="hidden")if((t.mode&1)===0)t.memoizedState={baseLanes:0,cachePool:null,transitions:null},_(Na,De),De|=a;else{if((a&1073741824)===0)return e=l!==null?l.baseLanes|a:a,t.lanes=t.childLanes=1073741824,t.memoizedState={baseLanes:e,cachePool:null,transitions:null},t.updateQueue=null,_(Na,De),De|=e,null;t.memoizedState={baseLanes:0,cachePool:null,transitions:null},r=l!==null?l.baseLanes:a,_(Na,De),De|=r}else l!==null?(r=l.baseLanes|a,t.memoizedState=null):r=a,_(Na,De),De|=r;return ge(e,t,o,a),t.child}function bc(e,t){var a=t.ref;(e===null&&a!==null||e!==null&&e.ref!==a)&&(t.flags|=512,t.flags|=2097152)}function Tu(e,t,a,r,o){var l=Se(a)?ua:fe.current;return l=Xa(t,l),Ga(t,o),a=hs(e,t,a,r,l,o),r=xs(),e!==null&&!Ie?(t.updateQueue=e.updateQueue,t.flags&=-2053,e.lanes&=~o,ht(e,t,o)):(j&&r&&os(t),t.flags|=1,ge(e,t,a,o),t.child)}function Zi(e,t,a,r,o){if(Se(a)){var l=!0;Ll(t)}else l=!1;if(Ga(t,o),t.stateNode===null)ol(e,t),Uc(t,a,r),Du(t,a,r,o),r=!0;else if(e===null){var n=t.stateNode,s=t.memoizedProps;n.props=s;var d=n.context,i=a.contextType;typeof i=="object"&&i!==null?i=He(i):(i=Se(a)?ua:fe.current,i=Xa(t,i));var x=a.getDerivedStateFromProps,I=typeof x=="function"||typeof n.getSnapshotBeforeUpdate=="function";I||typeof n.UNSAFE_componentWillReceiveProps!="function"&&typeof n.componentWillReceiveProps!="function"||(s!==r||d!==i)&&$i(t,n,r,i),kt=!1;var h=t.memoizedState;n.state=h,vl(t,r,n,o),d=t.memoizedState,s!==r||h!==d||ye.current||kt?(typeof x=="function"&&(Pu(t,a,x,r),d=t.memoizedState),(s=kt||ji(t,a,s,r,h,d,i))?(I||typeof n.UNSAFE_componentWillMount!="function"&&typeof n.componentWillMount!="function"||(typeof n.componentWillMount=="function"&&n.componentWillMount(),typeof n.UNSAFE_componentWillMount=="function"&&n.UNSAFE_componentWillMount()),typeof n.componentDidMount=="function"&&(t.flags|=4194308)):(typeof n.componentDidMount=="function"&&(t.flags|=4194308),t.memoizedProps=r,t.memoizedState=d),n.props=r,n.state=d,n.context=i,r=s):(typeof n.componentDidMount=="function"&&(t.flags|=4194308),r=!1)}else{n=t.stateNode,gc(e,t),s=t.memoizedProps,i=t.type===t.elementType?s:je(t.type,s),n.props=i,I=t.pendingProps,h=n.context,d=a.contextType,typeof d=="object"&&d!==null?d=He(d):(d=Se(a)?ua:fe.current,d=Xa(t,d));var y=a.getDerivedStateFromProps;(x=typeof y=="function"||typeof n.getSnapshotBeforeUpdate=="function")||typeof n.UNSAFE_componentWillReceiveProps!="function"&&typeof n.componentWillReceiveProps!="function"||(s!==I||h!==d)&&$i(t,n,r,d),kt=!1,h=t.memoizedState,n.state=h,vl(t,r,n,o);var C=t.memoizedState;s!==I||h!==C||ye.current||kt?(typeof y=="function"&&(Pu(t,a,y,r),C=t.memoizedState),(i=kt||ji(t,a,i,r,h,C,d)||!1)?(x||typeof n.UNSAFE_componentWillUpdate!="function"&&typeof n.componentWillUpdate!="function"||(typeof n.componentWillUpdate=="function"&&n.componentWillUpdate(r,C,d),typeof n.UNSAFE_componentWillUpdate=="function"&&n.UNSAFE_componentWillUpdate(r,C,d)),typeof n.componentDidUpdate=="function"&&(t.flags|=4),typeof n.getSnapshotBeforeUpdate=="function"&&(t.flags|=1024)):(typeof n.componentDidUpdate!="function"||s===e.memoizedProps&&h===e.memoizedState||(t.flags|=4),typeof n.getSnapshotBeforeUpdate!="function"||s===e.memoizedProps&&h===e.memoizedState||(t.flags|=1024),t.memoizedProps=r,t.memoizedState=C),n.props=r,n.state=C,n.context=d,r=i):(typeof n.componentDidUpdate!="function"||s===e.memoizedProps&&h===e.memoizedState||(t.flags|=4),typeof n.getSnapshotBeforeUpdate!="function"||s===e.memoizedProps&&h===e.memoizedState||(t.flags|=1024),r=!1)}return Mu(e,t,a,r,l,o)}function Mu(e,t,a,r,o,l){bc(e,t);var n=(t.flags&128)!==0;if(!r&&!n)return o&&qi(t,a,!1),ht(e,t,l);r=t.stateNode,sh.current=t;var s=n&&typeof a.getDerivedStateFromError!="function"?null:r.render();return t.flags|=1,e!==null&&n?(t.child=Qa(t,e.child,null,l),t.child=Qa(t,null,s,l)):ge(e,t,s,l),t.memoizedState=r.state,o&&qi(t,a,!0),t.child}function _c(e){var t=e.stateNode;t.pendingContext?Ri(e,t.pendingContext,t.pendingContext!==t.context):t.context&&Ri(e,t.context,!1),cs(e,t.containerInfo)}function ef(e,t,a,r,o){return Ka(),ns(o),t.flags|=256,ge(e,t,a,r),t.child}var Fu={dehydrated:null,treeContext:null,retryLane:0};function Bu(e){return{baseLanes:e,cachePool:null,transitions:null}}function Wc(e,t,a){var r=t.pendingProps,o=$.current,l=!1,n=(t.flags&128)!==0,s;if((s=n)||(s=e!==null&&e.memoizedState===null?!1:(o&2)!==0),s?(l=!0,t.flags&=-129):(e===null||e.memoizedState!==null)&&(o|=1),_($,o&1),e===null)return wu(t),e=t.memoizedState,e!==null&&(e=e.dehydrated,e!==null)?((t.mode&1)===0?t.lanes=1:e.data==="$!"?t.lanes=8:t.lanes=1073741824,null):(n=r.children,e=r.fallback,l?(r=t.mode,l=t.child,n={mode:"hidden",children:n},(r&1)===0&&l!==null?(l.childLanes=0,l.pendingProps=n):l=_l(n,r,0,null),e=na(e,r,a,null),l.return=t,e.return=t,l.sibling=e,t.child=l,t.child.memoizedState=Bu(a),t.memoizedState=Fu,e):ys(t,n));if(o=e.memoizedState,o!==null&&(s=o.dehydrated,s!==null))return dh(e,t,n,r,s,o,a);if(l){l=r.fallback,n=t.mode,o=e.child,s=o.sibling;var d={mode:"hidden",children:r.children};return(n&1)===0&&t.child!==o?(r=t.child,r.childLanes=0,r.pendingProps=d,t.deletions=null):(r=Rt(o,d),r.subtreeFlags=o.subtreeFlags&14680064),s!==null?l=Rt(s,l):(l=na(l,n,a,null),l.flags|=2),l.return=t,r.return=t,r.sibling=l,t.child=r,r=l,l=t.child,n=e.child.memoizedState,n=n===null?Bu(a):{baseLanes:n.baseLanes|a,cachePool:null,transitions:n.transitions},l.memoizedState=n,l.childLanes=e.childLanes&~a,t.memoizedState=Fu,r}return l=e.child,e=l.sibling,r=Rt(l,{mode:"visible",children:r.children}),(t.mode&1)===0&&(r.lanes=a),r.return=t,r.sibling=null,e!==null&&(a=t.deletions,a===null?(t.deletions=[e],t.flags|=16):a.push(e)),t.child=r,t.memoizedState=null,r}function ys(e,t){return t=_l({mode:"visible",children:t},e.mode,0,null),t.return=e,e.child=t}function Ko(e,t,a,r){return r!==null&&ns(r),Qa(t,e.child,null,a),e=ys(t,t.pendingProps.children),e.flags|=2,t.memoizedState=null,e}function dh(e,t,a,r,o,l,n){if(a)return t.flags&256?(t.flags&=-257,r=jn(Error(w(422))),Ko(e,t,n,r)):t.memoizedState!==null?(t.child=e.child,t.flags|=128,null):(l=r.fallback,o=t.mode,r=_l({mode:"visible",children:r.children},o,0,null),l=na(l,o,n,null),l.flags|=2,r.return=t,l.return=t,r.sibling=l,t.child=r,(t.mode&1)!==0&&Qa(t,e.child,null,n),t.child.memoizedState=Bu(n),t.memoizedState=Fu,l);if((t.mode&1)===0)return Ko(e,t,n,null);if(o.data==="$!"){if(r=o.nextSibling&&o.nextSibling.dataset,r)var s=r.dgst;return r=s,l=Error(w(419)),r=jn(l,r,void 0),Ko(e,t,n,r)}if(s=(n&e.childLanes)!==0,Ie||s){if(r=re,r!==null){switch(n&-n){case 4:o=2;break;case 16:o=8;break;case 64:case 128:case 256:case 512:case 1024:case 2048:case 4096:case 8192:case 16384:case 32768:case 65536:case 131072:case 262144:case 524288:case 1048576:case 2097152:case 4194304:case 8388608:case 16777216:case 33554432:case 67108864:o=32;break;case 536870912:o=268435456;break;default:o=0}o=(o&(r.suspendedLanes|n))!==0?0:o,o!==0&&o!==l.retryLane&&(l.retryLane=o,gt(e,o),Qe(r,e,o,-1))}return Ps(),r=jn(Error(w(421))),Ko(e,t,n,r)}return o.data==="$?"?(t.flags|=128,t.child=e.child,t=Ch.bind(null,e),o._reactRetry=t,null):(e=l.treeContext,Ae=Et(o.nextSibling),Te=t,j=!0,Xe=null,e!==null&&(Oe[Ue++]=it,Oe[Ue++]=ft,Oe[Ue++]=sa,it=e.id,ft=e.overflow,sa=t),t=ys(t,r.children),t.flags|=4096,t)}function tf(e,t,a){e.lanes|=t;var r=e.alternate;r!==null&&(r.lanes|=t),ku(e.return,t,a)}function $n(e,t,a,r,o){var l=e.memoizedState;l===null?e.memoizedState={isBackwards:t,rendering:null,renderingStartTime:0,last:r,tail:a,tailMode:o}:(l.isBackwards=t,l.rendering=null,l.renderingStartTime=0,l.last=r,l.tail=a,l.tailMode=o)}function Vc(e,t,a){var r=t.pendingProps,o=r.revealOrder,l=r.tail;if(ge(e,t,r.children,a),r=$.current,(r&2)!==0)r=r&1|2,t.flags|=128;else{if(e!==null&&(e.flags&128)!==0)e:for(e=t.child;e!==null;){if(e.tag===13)e.memoizedState!==null&&tf(e,a,t);else if(e.tag===19)tf(e,a,t);else if(e.child!==null){e.child.return=e,e=e.child;continue}if(e===t)break e;for(;e.sibling===null;){if(e.return===null||e.return===t)break e;e=e.return}e.sibling.return=e.return,e=e.sibling}r&=1}if(_($,r),(t.mode&1)===0)t.memoizedState=null;else switch(o){case"forwards":for(a=t.child,o=null;a!==null;)e=a.alternate,e!==null&&wl(e)===null&&(o=a),a=a.sibling;a=o,a===null?(o=t.child,t.child=null):(o=a.sibling,a.sibling=null),$n(t,!1,o,a,l);break;case"backwards":for(a=null,o=t.child,t.child=null;o!==null;){if(e=o.alternate,e!==null&&wl(e)===null){t.child=o;break}e=o.sibling,o.sibling=a,a=o,o=e}$n(t,!0,a,null,l);break;case"together":$n(t,!1,null,null,void 0);break;default:t.memoizedState=null}return t.child}function ol(e,t){(t.mode&1)===0&&e!==null&&(e.alternate=null,t.alternate=null,t.flags|=2)}function ht(e,t,a){if(e!==null&&(t.dependencies=e.dependencies),ia|=t.lanes,(a&t.childLanes)===0)return null;if(e!==null&&t.child!==e.child)throw Error(w(153));if(t.child!==null){for(e=t.child,a=Rt(e,e.pendingProps),t.child=a,a.return=t;e.sibling!==null;)e=e.sibling,a=a.sibling=Rt(e,e.pendingProps),a.return=t;a.sibling=null}return t.child}function ih(e,t,a){switch(t.tag){case 3:_c(t),Ka();break;case 5:hc(t);break;case 1:Se(t.type)&&Ll(t);break;case 4:cs(t,t.stateNode.containerInfo);break;case 10:var r=t.type._context,o=t.memoizedProps.value;_(Sl,r._currentValue),r._currentValue=o;break;case 13:if(r=t.memoizedState,r!==null)return r.dehydrated!==null?(_($,$.current&1),t.flags|=128,null):(a&t.child.childLanes)!==0?Wc(e,t,a):(_($,$.current&1),e=ht(e,t,a),e!==null?e.sibling:null);_($,$.current&1);break;case 19:if(r=(a&t.childLanes)!==0,(e.flags&128)!==0){if(r)return Vc(e,t,a);t.flags|=128}if(o=t.memoizedState,o!==null&&(o.rendering=null,o.tail=null,o.lastEffect=null),_($,$.current),r)break;return null;case 22:case 23:return t.lanes=0,Nc(e,t,a)}return ht(e,t,a)}var Gc,Eu,jc,$c;Gc=function(e,t){for(var a=t.child;a!==null;){if(a.tag===5||a.tag===6)e.appendChild(a.stateNode);else if(a.tag!==4&&a.child!==null){a.child.return=a,a=a.child;continue}if(a===t)break;for(;a.sibling===null;){if(a.return===null||a.return===t)return;a=a.return}a.sibling.return=a.return,a=a.sibling}};Eu=function(){};jc=function(e,t,a,r){var o=e.memoizedProps;if(o!==r){e=t.stateNode,oa(nt.current);var l=null;switch(a){case"input":o=tu(e,o),r=tu(e,r),l=[];break;case"select":o=K({},o,{value:void 0}),r=K({},r,{value:void 0}),l=[];break;case"textarea":o=ou(e,o),r=ou(e,r),l=[];break;default:typeof o.onClick!="function"&&typeof r.onClick=="function"&&(e.onclick=hl)}nu(a,r);var n;a=null;for(i in o)if(!r.hasOwnProperty(i)&&o.hasOwnProperty(i)&&o[i]!=null)if(i==="style"){var s=o[i];for(n in s)s.hasOwnProperty(n)&&(a||(a={}),a[n]="")}else i!=="dangerouslySetInnerHTML"&&i!=="children"&&i!=="suppressContentEditableWarning"&&i!=="suppressHydrationWarning"&&i!=="autoFocus"&&(br.hasOwnProperty(i)?l||(l=[]):(l=l||[]).push(i,null));for(i in r){var d=r[i];if(s=o?.[i],r.hasOwnProperty(i)&&d!==s&&(d!=null||s!=null))if(i==="style")if(s){for(n in s)!s.hasOwnProperty(n)||d&&d.hasOwnProperty(n)||(a||(a={}),a[n]="");for(n in d)d.hasOwnProperty(n)&&s[n]!==d[n]&&(a||(a={}),a[n]=d[n])}else a||(l||(l=[]),l.push(i,a)),a=d;else i==="dangerouslySetInnerHTML"?(d=d?d.__html:void 0,s=s?s.__html:void 0,d!=null&&s!==d&&(l=l||[]).push(i,d)):i==="children"?typeof d!="string"&&typeof d!="number"||(l=l||[]).push(i,""+d):i!=="suppressContentEditableWarning"&&i!=="suppressHydrationWarning"&&(br.hasOwnProperty(i)?(d!=null&&i==="onScroll"&&V("scroll",e),l||s===d||(l=[])):(l=l||[]).push(i,d))}a&&(l=l||[]).push("style",a);var i=l;(t.updateQueue=i)&&(t.flags|=4)}};$c=function(e,t,a,r){a!==r&&(t.flags|=4)};function kr(e,t){if(!j)switch(e.tailMode){case"hidden":t=e.tail;for(var a=null;t!==null;)t.alternate!==null&&(a=t),t=t.sibling;a===null?e.tail=null:a.sibling=null;break;case"collapsed":a=e.tail;for(var r=null;a!==null;)a.alternate!==null&&(r=a),a=a.sibling;r===null?t||e.tail===null?e.tail=null:e.tail.sibling=null:r.sibling=null}}function de(e){var t=e.alternate!==null&&e.alternate.child===e.child,a=0,r=0;if(t)for(var o=e.child;o!==null;)a|=o.lanes|o.childLanes,r|=o.subtreeFlags&14680064,r|=o.flags&14680064,o.return=e,o=o.sibling;else for(o=e.child;o!==null;)a|=o.lanes|o.childLanes,r|=o.subtreeFlags,r|=o.flags,o.return=e,o=o.sibling;return e.subtreeFlags|=r,e.childLanes=a,t}function fh(e,t,a){var r=t.pendingProps;switch(ls(t),t.tag){case 2:case 16:case 15:case 0:case 11:case 7:case 8:case 12:case 9:case 14:return de(t),null;case 1:return Se(t.type)&&xl(),de(t),null;case 3:return r=t.stateNode,Ya(),G(ye),G(fe),ms(),r.pendingContext&&(r.context=r.pendingContext,r.pendingContext=null),(e===null||e.child===null)&&($o(t)?t.flags|=4:e===null||e.memoizedState.isDehydrated&&(t.flags&256)===0||(t.flags|=1024,Xe!==null&&(bu(Xe),Xe=null))),Eu(e,t),de(t),null;case 5:ps(t);var o=oa(Zr.current);if(a=t.type,e!==null&&t.stateNode!=null)jc(e,t,a,r,o),e.ref!==t.ref&&(t.flags|=512,t.flags|=2097152);else{if(!r){if(t.stateNode===null)throw Error(w(166));return de(t),null}if(e=oa(nt.current),$o(t)){r=t.stateNode,a=t.type;var l=t.memoizedProps;switch(r[ot]=t,r[Yr]=l,e=(t.mode&1)!==0,a){case"dialog":V("cancel",r),V("close",r);break;case"iframe":case"object":case"embed":V("load",r);break;case"video":case"audio":for(o=0;o<Fr.length;o++)V(Fr[o],r);break;case"source":V("error",r);break;case"img":case"image":case"link":V("error",r),V("load",r);break;case"details":V("toggle",r);break;case"input":di(r,l),V("invalid",r);break;case"select":r._wrapperState={wasMultiple:!!l.multiple},V("invalid",r);break;case"textarea":fi(r,l),V("invalid",r)}nu(a,l),o=null;for(var n in l)if(l.hasOwnProperty(n)){var s=l[n];n==="children"?typeof s=="string"?r.textContent!==s&&(l.suppressHydrationWarning!==!0&&jo(r.textContent,s,e),o=["children",s]):typeof s=="number"&&r.textContent!==""+s&&(l.suppressHydrationWarning!==!0&&jo(r.textContent,s,e),o=["children",""+s]):br.hasOwnProperty(n)&&s!=null&&n==="onScroll"&&V("scroll",r)}switch(a){case"input":zo(r),ii(r,l,!0);break;case"textarea":zo(r),ci(r);break;case"select":case"option":break;default:typeof l.onClick=="function"&&(r.onclick=hl)}r=o,t.updateQueue=r,r!==null&&(t.flags|=4)}else{n=o.nodeType===9?o:o.ownerDocument,e==="http://www.w3.org/1999/xhtml"&&(e=Sf(a)),e==="http://www.w3.org/1999/xhtml"?a==="script"?(e=n.createElement("div"),e.innerHTML="<script><\/script>",e=e.removeChild(e.firstChild)):typeof r.is=="string"?e=n.createElement(a,{is:r.is}):(e=n.createElement(a),a==="select"&&(n=e,r.multiple?n.multiple=!0:r.size&&(n.size=r.size))):e=n.createElementNS(e,a),e[ot]=t,e[Yr]=r,Gc(e,t,!1,!1),t.stateNode=e;e:{switch(n=uu(a,r),a){case"dialog":V("cancel",e),V("close",e),o=r;break;case"iframe":case"object":case"embed":V("load",e),o=r;break;case"video":case"audio":for(o=0;o<Fr.length;o++)V(Fr[o],e);o=r;break;case"source":V("error",e),o=r;break;case"img":case"image":case"link":V("error",e),V("load",e),o=r;break;case"details":V("toggle",e),o=r;break;case"input":di(e,r),o=tu(e,r),V("invalid",e);break;case"option":o=r;break;case"select":e._wrapperState={wasMultiple:!!r.multiple},o=K({},r,{value:void 0}),V("invalid",e);break;case"textarea":fi(e,r),o=ou(e,r),V("invalid",e);break;default:o=r}nu(a,o),s=o;for(l in s)if(s.hasOwnProperty(l)){var d=s[l];l==="style"?wf(e,d):l==="dangerouslySetInnerHTML"?(d=d?d.__html:void 0,d!=null&&Cf(e,d)):l==="children"?typeof d=="string"?(a!=="textarea"||d!=="")&&_r(e,d):typeof d=="number"&&_r(e,""+d):l!=="suppressContentEditableWarning"&&l!=="suppressHydrationWarning"&&l!=="autoFocus"&&(br.hasOwnProperty(l)?d!=null&&l==="onScroll"&&V("scroll",e):d!=null&&Vu(e,l,d,n))}switch(a){case"input":zo(e),ii(e,r,!1);break;case"textarea":zo(e),ci(e);break;case"option":r.value!=null&&e.setAttribute("value",""+qt(r.value));break;case"select":e.multiple=!!r.multiple,l=r.value,l!=null?ba(e,!!r.multiple,l,!1):r.defaultValue!=null&&ba(e,!!r.multiple,r.defaultValue,!0);break;default:typeof o.onClick=="function"&&(e.onclick=hl)}switch(a){case"button":case"input":case"select":case"textarea":r=!!r.autoFocus;break e;case"img":r=!0;break e;default:r=!1}}r&&(t.flags|=4)}t.ref!==null&&(t.flags|=512,t.flags|=2097152)}return de(t),null;case 6:if(e&&t.stateNode!=null)$c(e,t,e.memoizedProps,r);else{if(typeof r!="string"&&t.stateNode===null)throw Error(w(166));if(a=oa(Zr.current),oa(nt.current),$o(t)){if(r=t.stateNode,a=t.memoizedProps,r[ot]=t,(l=r.nodeValue!==a)&&(e=Te,e!==null))switch(e.tag){case 3:jo(r.nodeValue,a,(e.mode&1)!==0);break;case 5:e.memoizedProps.suppressHydrationWarning!==!0&&jo(r.nodeValue,a,(e.mode&1)!==0)}l&&(t.flags|=4)}else r=(a.nodeType===9?a:a.ownerDocument).createTextNode(r),r[ot]=t,t.stateNode=r}return de(t),null;case 13:if(G($),r=t.memoizedState,e===null||e.memoizedState!==null&&e.memoizedState.dehydrated!==null){if(j&&Ae!==null&&(t.mode&1)!==0&&(t.flags&128)===0)fc(),Ka(),t.flags|=98560,l=!1;else if(l=$o(t),r!==null&&r.dehydrated!==null){if(e===null){if(!l)throw Error(w(318));if(l=t.memoizedState,l=l!==null?l.dehydrated:null,!l)throw Error(w(317));l[ot]=t}else Ka(),(t.flags&128)===0&&(t.memoizedState=null),t.flags|=4;de(t),l=!1}else Xe!==null&&(bu(Xe),Xe=null),l=!0;if(!l)return t.flags&65536?t:null}return(t.flags&128)!==0?(t.lanes=a,t):(r=r!==null,r!==(e!==null&&e.memoizedState!==null)&&r&&(t.child.flags|=8192,(t.mode&1)!==0&&(e===null||($.current&1)!==0?te===0&&(te=3):Ps())),t.updateQueue!==null&&(t.flags|=4),de(t),null);case 4:return Ya(),Eu(e,t),e===null&&Kr(t.stateNode.containerInfo),de(t),null;case 10:return ds(t.type._context),de(t),null;case 17:return Se(t.type)&&xl(),de(t),null;case 19:if(G($),l=t.memoizedState,l===null)return de(t),null;if(r=(t.flags&128)!==0,n=l.rendering,n===null)if(r)kr(l,!1);else{if(te!==0||e!==null&&(e.flags&128)!==0)for(e=t.child;e!==null;){if(n=wl(e),n!==null){for(t.flags|=128,kr(l,!1),r=n.updateQueue,r!==null&&(t.updateQueue=r,t.flags|=4),t.subtreeFlags=0,r=a,a=t.child;a!==null;)l=a,e=r,l.flags&=14680066,n=l.alternate,n===null?(l.childLanes=0,l.lanes=e,l.child=null,l.subtreeFlags=0,l.memoizedProps=null,l.memoizedState=null,l.updateQueue=null,l.dependencies=null,l.stateNode=null):(l.childLanes=n.childLanes,l.lanes=n.lanes,l.child=n.child,l.subtreeFlags=0,l.deletions=null,l.memoizedProps=n.memoizedProps,l.memoizedState=n.memoizedState,l.updateQueue=n.updateQueue,l.type=n.type,e=n.dependencies,l.dependencies=e===null?null:{lanes:e.lanes,firstContext:e.firstContext}),a=a.sibling;return _($,$.current&1|2),t.child}e=e.sibling}l.tail!==null&&J()>Za&&(t.flags|=128,r=!0,kr(l,!1),t.lanes=4194304)}else{if(!r)if(e=wl(n),e!==null){if(t.flags|=128,r=!0,a=e.updateQueue,a!==null&&(t.updateQueue=a,t.flags|=4),kr(l,!0),l.tail===null&&l.tailMode==="hidden"&&!n.alternate&&!j)return de(t),null}else 2*J()-l.renderingStartTime>Za&&a!==1073741824&&(t.flags|=128,r=!0,kr(l,!1),t.lanes=4194304);l.isBackwards?(n.sibling=t.child,t.child=n):(a=l.last,a!==null?a.sibling=n:t.child=n,l.last=n)}return l.tail!==null?(t=l.tail,l.rendering=t,l.tail=t.sibling,l.renderingStartTime=J(),t.sibling=null,a=$.current,_($,r?a&1|2:a&1),t):(de(t),null);case 22:case 23:return ks(),r=t.memoizedState!==null,e!==null&&e.memoizedState!==null!==r&&(t.flags|=8192),r&&(t.mode&1)!==0?(De&1073741824)!==0&&(de(t),t.subtreeFlags&6&&(t.flags|=8192)):de(t),null;case 24:return null;case 25:return null}throw Error(w(156,t.tag))}function ch(e,t){switch(ls(t),t.tag){case 1:return Se(t.type)&&xl(),e=t.flags,e&65536?(t.flags=e&-65537|128,t):null;case 3:return Ya(),G(ye),G(fe),ms(),e=t.flags,(e&65536)!==0&&(e&128)===0?(t.flags=e&-65537|128,t):null;case 5:return ps(t),null;case 13:if(G($),e=t.memoizedState,e!==null&&e.dehydrated!==null){if(t.alternate===null)throw Error(w(340));Ka()}return e=t.flags,e&65536?(t.flags=e&-65537|128,t):null;case 19:return G($),null;case 4:return Ya(),null;case 10:return ds(t.type._context),null;case 22:case 23:return ks(),null;case 24:return null;default:return null}}var Qo=!1,ie=!1,ph=typeof WeakSet=="function"?WeakSet:Set,A=null;function Ha(e,t){var a=e.ref;if(a!==null)if(typeof a=="function")try{a(null)}catch(r){Q(e,t,r)}else a.current=null}function zu(e,t,a){try{a()}catch(r){Q(e,t,r)}}var af=!1;function mh(e,t){if(xu=pl,e=Jf(),rs(e)){if("selectionStart"in e)var a={start:e.selectionStart,end:e.selectionEnd};else e:{a=(a=e.ownerDocument)&&a.defaultView||window;var r=a.getSelection&&a.getSelection();if(r&&r.rangeCount!==0){a=r.anchorNode;var o=r.anchorOffset,l=r.focusNode;r=r.focusOffset;try{a.nodeType,l.nodeType}catch{a=null;break e}var n=0,s=-1,d=-1,i=0,x=0,I=e,h=null;t:for(;;){for(var y;I!==a||o!==0&&I.nodeType!==3||(s=n+o),I!==l||r!==0&&I.nodeType!==3||(d=n+r),I.nodeType===3&&(n+=I.nodeValue.length),(y=I.firstChild)!==null;)h=I,I=y;for(;;){if(I===e)break t;if(h===a&&++i===o&&(s=n),h===l&&++x===r&&(d=n),(y=I.nextSibling)!==null)break;I=h,h=I.parentNode}I=y}a=s===-1||d===-1?null:{start:s,end:d}}else a=null}a=a||{start:0,end:0}}else a=null;for(Lu={focusedElem:e,selectionRange:a},pl=!1,A=t;A!==null;)if(t=A,e=t.child,(t.subtreeFlags&1028)!==0&&e!==null)e.return=t,A=e;else for(;A!==null;){t=A;try{var C=t.alternate;if((t.flags&1024)!==0)switch(t.tag){case 0:case 11:case 15:break;case 1:if(C!==null){var L=C.memoizedProps,U=C.memoizedState,p=t.stateNode,f=p.getSnapshotBeforeUpdate(t.elementType===t.type?L:je(t.type,L),U);p.__reactInternalSnapshotBeforeUpdate=f}break;case 3:var m=t.stateNode.containerInfo;m.nodeType===1?m.textContent="":m.nodeType===9&&m.documentElement&&m.removeChild(m.documentElement);break;case 5:case 6:case 4:case 17:break;default:throw Error(w(163))}}catch(v){Q(t,t.return,v)}if(e=t.sibling,e!==null){e.return=t.return,A=e;break}A=t.return}return C=af,af=!1,C}function qr(e,t,a){var r=t.updateQueue;if(r=r!==null?r.lastEffect:null,r!==null){var o=r=r.next;do{if((o.tag&e)===e){var l=o.destroy;o.destroy=void 0,l!==void 0&&zu(t,a,l)}o=o.next}while(o!==r)}}function Nl(e,t){if(t=t.updateQueue,t=t!==null?t.lastEffect:null,t!==null){var a=t=t.next;do{if((a.tag&e)===e){var r=a.create;a.destroy=r()}a=a.next}while(a!==t)}}function Ou(e){var t=e.ref;if(t!==null){var a=e.stateNode;e.tag,e=a,typeof t=="function"?t(e):t.current=e}}function Xc(e){var t=e.alternate;t!==null&&(e.alternate=null,Xc(t)),e.child=null,e.deletions=null,e.sibling=null,e.tag===5&&(t=e.stateNode,t!==null&&(delete t[ot],delete t[Yr],delete t[Su],delete t[Qg],delete t[Yg])),e.stateNode=null,e.return=null,e.dependencies=null,e.memoizedProps=null,e.memoizedState=null,e.pendingProps=null,e.stateNode=null,e.updateQueue=null}function Kc(e){return e.tag===5||e.tag===3||e.tag===4}function rf(e){e:for(;;){for(;e.sibling===null;){if(e.return===null||Kc(e.return))return null;e=e.return}for(e.sibling.return=e.return,e=e.sibling;e.tag!==5&&e.tag!==6&&e.tag!==18;){if(e.flags&2||e.child===null||e.tag===4)continue e;e.child.return=e,e=e.child}if(!(e.flags&2))return e.stateNode}}function Uu(e,t,a){var r=e.tag;if(r===5||r===6)e=e.stateNode,t?a.nodeType===8?a.parentNode.insertBefore(e,t):a.insertBefore(e,t):(a.nodeType===8?(t=a.parentNode,t.insertBefore(e,a)):(t=a,t.appendChild(e)),a=a._reactRootContainer,a!=null||t.onclick!==null||(t.onclick=hl));else if(r!==4&&(e=e.child,e!==null))for(Uu(e,t,a),e=e.sibling;e!==null;)Uu(e,t,a),e=e.sibling}function Ru(e,t,a){var r=e.tag;if(r===5||r===6)e=e.stateNode,t?a.insertBefore(e,t):a.appendChild(e);else if(r!==4&&(e=e.child,e!==null))for(Ru(e,t,a),e=e.sibling;e!==null;)Ru(e,t,a),e=e.sibling}var oe=null,$e=!1;function vt(e,t,a){for(a=a.child;a!==null;)Qc(e,t,a),a=a.sibling}function Qc(e,t,a){if(lt&&typeof lt.onCommitFiberUnmount=="function")try{lt.onCommitFiberUnmount(Bl,a)}catch{}switch(a.tag){case 5:ie||Ha(a,t);case 6:var r=oe,o=$e;oe=null,vt(e,t,a),oe=r,$e=o,oe!==null&&($e?(e=oe,a=a.stateNode,e.nodeType===8?e.parentNode.removeChild(a):e.removeChild(a)):oe.removeChild(a.stateNode));break;case 18:oe!==null&&($e?(e=oe,a=a.stateNode,e.nodeType===8?Nn(e.parentNode,a):e.nodeType===1&&Nn(e,a),jr(e)):Nn(oe,a.stateNode));break;case 4:r=oe,o=$e,oe=a.stateNode.containerInfo,$e=!0,vt(e,t,a),oe=r,$e=o;break;case 0:case 11:case 14:case 15:if(!ie&&(r=a.updateQueue,r!==null&&(r=r.lastEffect,r!==null))){o=r=r.next;do{var l=o,n=l.destroy;l=l.tag,n!==void 0&&((l&2)!==0||(l&4)!==0)&&zu(a,t,n),o=o.next}while(o!==r)}vt(e,t,a);break;case 1:if(!ie&&(Ha(a,t),r=a.stateNode,typeof r.componentWillUnmount=="function"))try{r.props=a.memoizedProps,r.state=a.memoizedState,r.componentWillUnmount()}catch(s){Q(a,t,s)}vt(e,t,a);break;case 21:vt(e,t,a);break;case 22:a.mode&1?(ie=(r=ie)||a.memoizedState!==null,vt(e,t,a),ie=r):vt(e,t,a);break;default:vt(e,t,a)}}function of(e){var t=e.updateQueue;if(t!==null){e.updateQueue=null;var a=e.stateNode;a===null&&(a=e.stateNode=new ph),t.forEach(function(r){var o=vh.bind(null,e,r);a.has(r)||(a.add(r),r.then(o,o))})}}function Ge(e,t){var a=t.deletions;if(a!==null)for(var r=0;r<a.length;r++){var o=a[r];try{var l=e,n=t,s=n;e:for(;s!==null;){switch(s.tag){case 5:oe=s.stateNode,$e=!1;break e;case 3:oe=s.stateNode.containerInfo,$e=!0;break e;case 4:oe=s.stateNode.containerInfo,$e=!0;break e}s=s.return}if(oe===null)throw Error(w(160));Qc(l,n,o),oe=null,$e=!1;var d=o.alternate;d!==null&&(d.return=null),o.return=null}catch(i){Q(o,t,i)}}if(t.subtreeFlags&12854)for(t=t.child;t!==null;)Yc(t,e),t=t.sibling}function Yc(e,t){var a=e.alternate,r=e.flags;switch(e.tag){case 0:case 11:case 14:case 15:if(Ge(t,e),at(e),r&4){try{qr(3,e,e.return),Nl(3,e)}catch(L){Q(e,e.return,L)}try{qr(5,e,e.return)}catch(L){Q(e,e.return,L)}}break;case 1:Ge(t,e),at(e),r&512&&a!==null&&Ha(a,a.return);break;case 5:if(Ge(t,e),at(e),r&512&&a!==null&&Ha(a,a.return),e.flags&32){var o=e.stateNode;try{_r(o,"")}catch(L){Q(e,e.return,L)}}if(r&4&&(o=e.stateNode,o!=null)){var l=e.memoizedProps,n=a!==null?a.memoizedProps:l,s=e.type,d=e.updateQueue;if(e.updateQueue=null,d!==null)try{s==="input"&&l.type==="radio"&&l.name!=null&&If(o,l),uu(s,n);var i=uu(s,l);for(n=0;n<d.length;n+=2){var x=d[n],I=d[n+1];x==="style"?wf(o,I):x==="dangerouslySetInnerHTML"?Cf(o,I):x==="children"?_r(o,I):Vu(o,x,I,i)}switch(s){case"input":au(o,l);break;case"textarea":yf(o,l);break;case"select":var h=o._wrapperState.wasMultiple;o._wrapperState.wasMultiple=!!l.multiple;var y=l.value;y!=null?ba(o,!!l.multiple,y,!1):h!==!!l.multiple&&(l.defaultValue!=null?ba(o,!!l.multiple,l.defaultValue,!0):ba(o,!!l.multiple,l.multiple?[]:"",!1))}o[Yr]=l}catch(L){Q(e,e.return,L)}}break;case 6:if(Ge(t,e),at(e),r&4){if(e.stateNode===null)throw Error(w(162));o=e.stateNode,l=e.memoizedProps;try{o.nodeValue=l}catch(L){Q(e,e.return,L)}}break;case 3:if(Ge(t,e),at(e),r&4&&a!==null&&a.memoizedState.isDehydrated)try{jr(t.containerInfo)}catch(L){Q(e,e.return,L)}break;case 4:Ge(t,e),at(e);break;case 13:Ge(t,e),at(e),o=e.child,o.flags&8192&&(l=o.memoizedState!==null,o.stateNode.isHidden=l,!l||o.alternate!==null&&o.alternate.memoizedState!==null||(vs=J())),r&4&&of(e);break;case 22:if(x=a!==null&&a.memoizedState!==null,e.mode&1?(ie=(i=ie)||x,Ge(t,e),ie=i):Ge(t,e),at(e),r&8192){if(i=e.memoizedState!==null,(e.stateNode.isHidden=i)&&!x&&(e.mode&1)!==0)for(A=e,x=e.child;x!==null;){for(I=A=x;A!==null;){switch(h=A,y=h.child,h.tag){case 0:case 11:case 14:case 15:qr(4,h,h.return);break;case 1:Ha(h,h.return);var C=h.stateNode;if(typeof C.componentWillUnmount=="function"){r=h,a=h.return;try{t=r,C.props=t.memoizedProps,C.state=t.memoizedState,C.componentWillUnmount()}catch(L){Q(r,a,L)}}break;case 5:Ha(h,h.return);break;case 22:if(h.memoizedState!==null){nf(I);continue}}y!==null?(y.return=h,A=y):nf(I)}x=x.sibling}e:for(x=null,I=e;;){if(I.tag===5){if(x===null){x=I;try{o=I.stateNode,i?(l=o.style,typeof l.setProperty=="function"?l.setProperty("display","none","important"):l.display="none"):(s=I.stateNode,d=I.memoizedProps.style,n=d!=null&&d.hasOwnProperty("display")?d.display:null,s.style.display=vf("display",n))}catch(L){Q(e,e.return,L)}}}else if(I.tag===6){if(x===null)try{I.stateNode.nodeValue=i?"":I.memoizedProps}catch(L){Q(e,e.return,L)}}else if((I.tag!==22&&I.tag!==23||I.memoizedState===null||I===e)&&I.child!==null){I.child.return=I,I=I.child;continue}if(I===e)break e;for(;I.sibling===null;){if(I.return===null||I.return===e)break e;x===I&&(x=null),I=I.return}x===I&&(x=null),I.sibling.return=I.return,I=I.sibling}}break;case 19:Ge(t,e),at(e),r&4&&of(e);break;case 21:break;default:Ge(t,e),at(e)}}function at(e){var t=e.flags;if(t&2){try{e:{for(var a=e.return;a!==null;){if(Kc(a)){var r=a;break e}a=a.return}throw Error(w(160))}switch(r.tag){case 5:var o=r.stateNode;r.flags&32&&(_r(o,""),r.flags&=-33);var l=rf(e);Ru(e,l,o);break;case 3:case 4:var n=r.stateNode.containerInfo,s=rf(e);Uu(e,s,n);break;default:throw Error(w(161))}}catch(d){Q(e,e.return,d)}e.flags&=-3}t&4096&&(e.flags&=-4097)}function gh(e,t,a){A=e,Jc(e,t,a)}function Jc(e,t,a){for(var r=(e.mode&1)!==0;A!==null;){var o=A,l=o.child;if(o.tag===22&&r){var n=o.memoizedState!==null||Qo;if(!n){var s=o.alternate,d=s!==null&&s.memoizedState!==null||ie;s=Qo;var i=ie;if(Qo=n,(ie=d)&&!i)for(A=o;A!==null;)n=A,d=n.child,n.tag===22&&n.memoizedState!==null?uf(o):d!==null?(d.return=n,A=d):uf(o);for(;l!==null;)A=l,Jc(l,t,a),l=l.sibling;A=o,Qo=s,ie=i}lf(e,t,a)}else(o.subtreeFlags&8772)!==0&&l!==null?(l.return=o,A=l):lf(e,t,a)}}function lf(e){for(;A!==null;){var t=A;if((t.flags&8772)!==0){var a=t.alternate;try{if((t.flags&8772)!==0)switch(t.tag){case 0:case 11:case 15:ie||Nl(5,t);break;case 1:var r=t.stateNode;if(t.flags&4&&!ie)if(a===null)r.componentDidMount();else{var o=t.elementType===t.type?a.memoizedProps:je(t.type,a.memoizedProps);r.componentDidUpdate(o,a.memoizedState,r.__reactInternalSnapshotBeforeUpdate)}var l=t.updateQueue;l!==null&&Wi(t,l,r);break;case 3:var n=t.updateQueue;if(n!==null){if(a=null,t.child!==null)switch(t.child.tag){case 5:a=t.child.stateNode;break;case 1:a=t.child.stateNode}Wi(t,n,a)}break;case 5:var s=t.stateNode;if(a===null&&t.flags&4){a=s;var d=t.memoizedProps;switch(t.type){case"button":case"input":case"select":case"textarea":d.autoFocus&&a.focus();break;case"img":d.src&&(a.src=d.src)}}break;case 6:break;case 4:break;case 12:break;case 13:if(t.memoizedState===null){var i=t.alternate;if(i!==null){var x=i.memoizedState;if(x!==null){var I=x.dehydrated;I!==null&&jr(I)}}}break;case 19:case 17:case 21:case 22:case 23:case 25:break;default:throw Error(w(163))}ie||t.flags&512&&Ou(t)}catch(h){Q(t,t.return,h)}}if(t===e){A=null;break}if(a=t.sibling,a!==null){a.return=t.return,A=a;break}A=t.return}}function nf(e){for(;A!==null;){var t=A;if(t===e){A=null;break}var a=t.sibling;if(a!==null){a.return=t.return,A=a;break}A=t.return}}function uf(e){for(;A!==null;){var t=A;try{switch(t.tag){case 0:case 11:case 15:var a=t.return;try{Nl(4,t)}catch(d){Q(t,a,d)}break;case 1:var r=t.stateNode;if(typeof r.componentDidMount=="function"){var o=t.return;try{r.componentDidMount()}catch(d){Q(t,o,d)}}var l=t.return;try{Ou(t)}catch(d){Q(t,l,d)}break;case 5:var n=t.return;try{Ou(t)}catch(d){Q(t,n,d)}}}catch(d){Q(t,t.return,d)}if(t===e){A=null;break}var s=t.sibling;if(s!==null){s.return=t.return,A=s;break}A=t.return}}var hh=Math.ceil,Dl=xt.ReactCurrentDispatcher,Ss=xt.ReactCurrentOwner,qe=xt.ReactCurrentBatchConfig,H=0,re=null,Z=null,le=0,De=0,Na=bt(0),te=0,ro=null,ia=0,bl=0,Cs=0,Hr=null,Le=null,vs=0,Za=1/0,st=null,Al=!1,qu=null,Ot=null,Yo=!1,Tt=null,Tl=0,Nr=0,Hu=null,ll=-1,nl=0;function he(){return(H&6)!==0?J():ll!==-1?ll:ll=J()}function Ut(e){return(e.mode&1)===0?1:(H&2)!==0&&le!==0?le&-le:Zg.transition!==null?(nl===0&&(nl=Uf()),nl):(e=N,e!==0||(e=window.event,e=e===void 0?16:Wf(e.type)),e)}function Qe(e,t,a,r){if(50<Nr)throw Nr=0,Hu=null,Error(w(185));oo(e,a,r),((H&2)===0||e!==re)&&(e===re&&((H&2)===0&&(bl|=a),te===4&&Dt(e,le)),Ce(e,r),a===1&&H===0&&(t.mode&1)===0&&(Za=J()+500,Rl&&_t()))}function Ce(e,t){var a=e.callbackNode;tg(e,t);var r=cl(e,e===re?le:0);if(r===0)a!==null&&gi(a),e.callbackNode=null,e.callbackPriority=0;else if(t=r&-r,e.callbackPriority!==t){if(a!=null&&gi(a),t===1)e.tag===0?Jg(sf.bind(null,e)):sc(sf.bind(null,e)),Xg(function(){(H&6)===0&&_t()}),a=null;else{switch(Rf(r)){case 1:a=Ku;break;case 4:a=zf;break;case 16:a=fl;break;case 536870912:a=Of;break;default:a=fl}a=np(a,Zc.bind(null,e))}e.callbackPriority=t,e.callbackNode=a}}function Zc(e,t){if(ll=-1,nl=0,(H&6)!==0)throw Error(w(327));var a=e.callbackNode;if(ja()&&e.callbackNode!==a)return null;var r=cl(e,e===re?le:0);if(r===0)return null;if((r&30)!==0||(r&e.expiredLanes)!==0||t)t=Ml(e,r);else{t=r;var o=H;H|=2;var l=tp();(re!==e||le!==t)&&(st=null,Za=J()+500,la(e,t));do try{Ih();break}catch(s){ep(e,s)}while(!0);ss(),Dl.current=l,H=o,Z!==null?t=0:(re=null,le=0,t=te)}if(t!==0){if(t===2&&(o=cu(e),o!==0&&(r=o,t=Nu(e,o))),t===1)throw a=ro,la(e,0),Dt(e,r),Ce(e,J()),a;if(t===6)Dt(e,r);else{if(o=e.current.alternate,(r&30)===0&&!xh(o)&&(t=Ml(e,r),t===2&&(l=cu(e),l!==0&&(r=l,t=Nu(e,l))),t===1))throw a=ro,la(e,0),Dt(e,r),Ce(e,J()),a;switch(e.finishedWork=o,e.finishedLanes=r,t){case 0:case 1:throw Error(w(345));case 2:ta(e,Le,st);break;case 3:if(Dt(e,r),(r&130023424)===r&&(t=vs+500-J(),10<t)){if(cl(e,0)!==0)break;if(o=e.suspendedLanes,(o&r)!==r){he(),e.pingedLanes|=e.suspendedLanes&o;break}e.timeoutHandle=yu(ta.bind(null,e,Le,st),t);break}ta(e,Le,st);break;case 4:if(Dt(e,r),(r&4194240)===r)break;for(t=e.eventTimes,o=-1;0<r;){var n=31-Ke(r);l=1<<n,n=t[n],n>o&&(o=n),r&=~l}if(r=o,r=J()-r,r=(120>r?120:480>r?480:1080>r?1080:1920>r?1920:3e3>r?3e3:4320>r?4320:1960*hh(r/1960))-r,10<r){e.timeoutHandle=yu(ta.bind(null,e,Le,st),r);break}ta(e,Le,st);break;case 5:ta(e,Le,st);break;default:throw Error(w(329))}}}return Ce(e,J()),e.callbackNode===a?Zc.bind(null,e):null}function Nu(e,t){var a=Hr;return e.current.memoizedState.isDehydrated&&(la(e,t).flags|=256),e=Ml(e,t),e!==2&&(t=Le,Le=a,t!==null&&bu(t)),e}function bu(e){Le===null?Le=e:Le.push.apply(Le,e)}function xh(e){for(var t=e;;){if(t.flags&16384){var a=t.updateQueue;if(a!==null&&(a=a.stores,a!==null))for(var r=0;r<a.length;r++){var o=a[r],l=o.getSnapshot;o=o.value;try{if(!Ye(l(),o))return!1}catch{return!1}}}if(a=t.child,t.subtreeFlags&16384&&a!==null)a.return=t,t=a;else{if(t===e)break;for(;t.sibling===null;){if(t.return===null||t.return===e)return!0;t=t.return}t.sibling.return=t.return,t=t.sibling}}return!0}function Dt(e,t){for(t&=~Cs,t&=~bl,e.suspendedLanes|=t,e.pingedLanes&=~t,e=e.expirationTimes;0<t;){var a=31-Ke(t),r=1<<a;e[a]=-1,t&=~r}}function sf(e){if((H&6)!==0)throw Error(w(327));ja();var t=cl(e,0);if((t&1)===0)return Ce(e,J()),null;var a=Ml(e,t);if(e.tag!==0&&a===2){var r=cu(e);r!==0&&(t=r,a=Nu(e,r))}if(a===1)throw a=ro,la(e,0),Dt(e,t),Ce(e,J()),a;if(a===6)throw Error(w(345));return e.finishedWork=e.current.alternate,e.finishedLanes=t,ta(e,Le,st),Ce(e,J()),null}function ws(e,t){var a=H;H|=1;try{return e(t)}finally{H=a,H===0&&(Za=J()+500,Rl&&_t())}}function fa(e){Tt!==null&&Tt.tag===0&&(H&6)===0&&ja();var t=H;H|=1;var a=qe.transition,r=N;try{if(qe.transition=null,N=1,e)return e()}finally{N=r,qe.transition=a,H=t,(H&6)===0&&_t()}}function ks(){De=Na.current,G(Na)}function la(e,t){e.finishedWork=null,e.finishedLanes=0;var a=e.timeoutHandle;if(a!==-1&&(e.timeoutHandle=-1,$g(a)),Z!==null)for(a=Z.return;a!==null;){var r=a;switch(ls(r),r.tag){case 1:r=r.type.childContextTypes,r!=null&&xl();break;case 3:Ya(),G(ye),G(fe),ms();break;case 5:ps(r);break;case 4:Ya();break;case 13:G($);break;case 19:G($);break;case 10:ds(r.type._context);break;case 22:case 23:ks()}a=a.return}if(re=e,Z=e=Rt(e.current,null),le=De=t,te=0,ro=null,Cs=bl=ia=0,Le=Hr=null,ra!==null){for(t=0;t<ra.length;t++)if(a=ra[t],r=a.interleaved,r!==null){a.interleaved=null;var o=r.next,l=a.pending;if(l!==null){var n=l.next;l.next=o,r.next=n}a.pending=r}ra=null}return e}function ep(e,t){do{var a=Z;try{if(ss(),al.current=Pl,kl){for(var r=X.memoizedState;r!==null;){var o=r.queue;o!==null&&(o.pending=null),r=r.next}kl=!1}if(da=0,ae=ee=X=null,Rr=!1,eo=0,Ss.current=null,a===null||a.return===null){te=1,ro=t,Z=null;break}e:{var l=e,n=a.return,s=a,d=t;if(t=le,s.flags|=32768,d!==null&&typeof d=="object"&&typeof d.then=="function"){var i=d,x=s,I=x.tag;if((x.mode&1)===0&&(I===0||I===11||I===15)){var h=x.alternate;h?(x.updateQueue=h.updateQueue,x.memoizedState=h.memoizedState,x.lanes=h.lanes):(x.updateQueue=null,x.memoizedState=null)}var y=Ki(n);if(y!==null){y.flags&=-257,Qi(y,n,s,l,t),y.mode&1&&Xi(l,i,t),t=y,d=i;var C=t.updateQueue;if(C===null){var L=new Set;L.add(d),t.updateQueue=L}else C.add(d);break e}else{if((t&1)===0){Xi(l,i,t),Ps();break e}d=Error(w(426))}}else if(j&&s.mode&1){var U=Ki(n);if(U!==null){(U.flags&65536)===0&&(U.flags|=256),Qi(U,n,s,l,t),ns(Ja(d,s));break e}}l=d=Ja(d,s),te!==4&&(te=2),Hr===null?Hr=[l]:Hr.push(l),l=n;do{switch(l.tag){case 3:l.flags|=65536,t&=-t,l.lanes|=t;var p=Rc(l,d,t);_i(l,p);break e;case 1:s=d;var f=l.type,m=l.stateNode;if((l.flags&128)===0&&(typeof f.getDerivedStateFromError=="function"||m!==null&&typeof m.componentDidCatch=="function"&&(Ot===null||!Ot.has(m)))){l.flags|=65536,t&=-t,l.lanes|=t;var v=qc(l,s,t);_i(l,v);break e}}l=l.return}while(l!==null)}rp(a)}catch(k){t=k,Z===a&&a!==null&&(Z=a=a.return);continue}break}while(!0)}function tp(){var e=Dl.current;return Dl.current=Pl,e===null?Pl:e}function Ps(){(te===0||te===3||te===2)&&(te=4),re===null||(ia&268435455)===0&&(bl&268435455)===0||Dt(re,le)}function Ml(e,t){var a=H;H|=2;var r=tp();(re!==e||le!==t)&&(st=null,la(e,t));do try{Lh();break}catch(o){ep(e,o)}while(!0);if(ss(),H=a,Dl.current=r,Z!==null)throw Error(w(261));return re=null,le=0,te}function Lh(){for(;Z!==null;)ap(Z)}function Ih(){for(;Z!==null&&!jm();)ap(Z)}function ap(e){var t=lp(e.alternate,e,De);e.memoizedProps=e.pendingProps,t===null?rp(e):Z=t,Ss.current=null}function rp(e){var t=e;do{var a=t.alternate;if(e=t.return,(t.flags&32768)===0){if(a=fh(a,t,De),a!==null){Z=a;return}}else{if(a=ch(a,t),a!==null){a.flags&=32767,Z=a;return}if(e!==null)e.flags|=32768,e.subtreeFlags=0,e.deletions=null;else{te=6,Z=null;return}}if(t=t.sibling,t!==null){Z=t;return}Z=t=e}while(t!==null);te===0&&(te=5)}function ta(e,t,a){var r=N,o=qe.transition;try{qe.transition=null,N=1,yh(e,t,a,r)}finally{qe.transition=o,N=r}return null}function yh(e,t,a,r){do ja();while(Tt!==null);if((H&6)!==0)throw Error(w(327));a=e.finishedWork;var o=e.finishedLanes;if(a===null)return null;if(e.finishedWork=null,e.finishedLanes=0,a===e.current)throw Error(w(177));e.callbackNode=null,e.callbackPriority=0;var l=a.lanes|a.childLanes;if(ag(e,l),e===re&&(Z=re=null,le=0),(a.subtreeFlags&2064)===0&&(a.flags&2064)===0||Yo||(Yo=!0,np(fl,function(){return ja(),null})),l=(a.flags&15990)!==0,(a.subtreeFlags&15990)!==0||l){l=qe.transition,qe.transition=null;var n=N;N=1;var s=H;H|=4,Ss.current=null,mh(e,a),Yc(a,e),_g(Lu),pl=!!xu,Lu=xu=null,e.current=a,gh(a,e,o),$m(),H=s,N=n,qe.transition=l}else e.current=a;if(Yo&&(Yo=!1,Tt=e,Tl=o),l=e.pendingLanes,l===0&&(Ot=null),Qm(a.stateNode,r),Ce(e,J()),t!==null)for(r=e.onRecoverableError,a=0;a<t.length;a++)o=t[a],r(o.value,{componentStack:o.stack,digest:o.digest});if(Al)throw Al=!1,e=qu,qu=null,e;return(Tl&1)!==0&&e.tag!==0&&ja(),l=e.pendingLanes,(l&1)!==0?e===Hu?Nr++:(Nr=0,Hu=e):Nr=0,_t(),null}function ja(){if(Tt!==null){var e=Rf(Tl),t=qe.transition,a=N;try{if(qe.transition=null,N=16>e?16:e,Tt===null)var r=!1;else{if(e=Tt,Tt=null,Tl=0,(H&6)!==0)throw Error(w(331));var o=H;for(H|=4,A=e.current;A!==null;){var l=A,n=l.child;if((A.flags&16)!==0){var s=l.deletions;if(s!==null){for(var d=0;d<s.length;d++){var i=s[d];for(A=i;A!==null;){var x=A;switch(x.tag){case 0:case 11:case 15:qr(8,x,l)}var I=x.child;if(I!==null)I.return=x,A=I;else for(;A!==null;){x=A;var h=x.sibling,y=x.return;if(Xc(x),x===i){A=null;break}if(h!==null){h.return=y,A=h;break}A=y}}}var C=l.alternate;if(C!==null){var L=C.child;if(L!==null){C.child=null;do{var U=L.sibling;L.sibling=null,L=U}while(L!==null)}}A=l}}if((l.subtreeFlags&2064)!==0&&n!==null)n.return=l,A=n;else e:for(;A!==null;){if(l=A,(l.flags&2048)!==0)switch(l.tag){case 0:case 11:case 15:qr(9,l,l.return)}var p=l.sibling;if(p!==null){p.return=l.return,A=p;break e}A=l.return}}var f=e.current;for(A=f;A!==null;){n=A;var m=n.child;if((n.subtreeFlags&2064)!==0&&m!==null)m.return=n,A=m;else e:for(n=f;A!==null;){if(s=A,(s.flags&2048)!==0)try{switch(s.tag){case 0:case 11:case 15:Nl(9,s)}}catch(k){Q(s,s.return,k)}if(s===n){A=null;break e}var v=s.sibling;if(v!==null){v.return=s.return,A=v;break e}A=s.return}}if(H=o,_t(),lt&&typeof lt.onPostCommitFiberRoot=="function")try{lt.onPostCommitFiberRoot(Bl,e)}catch{}r=!0}return r}finally{N=a,qe.transition=t}}return!1}function df(e,t,a){t=Ja(a,t),t=Rc(e,t,1),e=zt(e,t,1),t=he(),e!==null&&(oo(e,1,t),Ce(e,t))}function Q(e,t,a){if(e.tag===3)df(e,e,a);else for(;t!==null;){if(t.tag===3){df(t,e,a);break}else if(t.tag===1){var r=t.stateNode;if(typeof t.type.getDerivedStateFromError=="function"||typeof r.componentDidCatch=="function"&&(Ot===null||!Ot.has(r))){e=Ja(a,e),e=qc(t,e,1),t=zt(t,e,1),e=he(),t!==null&&(oo(t,1,e),Ce(t,e));break}}t=t.return}}function Sh(e,t,a){var r=e.pingCache;r!==null&&r.delete(t),t=he(),e.pingedLanes|=e.suspendedLanes&a,re===e&&(le&a)===a&&(te===4||te===3&&(le&130023424)===le&&500>J()-vs?la(e,0):Cs|=a),Ce(e,t)}function op(e,t){t===0&&((e.mode&1)===0?t=1:(t=Ro,Ro<<=1,(Ro&130023424)===0&&(Ro=4194304)));var a=he();e=gt(e,t),e!==null&&(oo(e,t,a),Ce(e,a))}function Ch(e){var t=e.memoizedState,a=0;t!==null&&(a=t.retryLane),op(e,a)}function vh(e,t){var a=0;switch(e.tag){case 13:var r=e.stateNode,o=e.memoizedState;o!==null&&(a=o.retryLane);break;case 19:r=e.stateNode;break;default:throw Error(w(314))}r!==null&&r.delete(t),op(e,a)}var lp;lp=function(e,t,a){if(e!==null)if(e.memoizedProps!==t.pendingProps||ye.current)Ie=!0;else{if((e.lanes&a)===0&&(t.flags&128)===0)return Ie=!1,ih(e,t,a);Ie=(e.flags&131072)!==0}else Ie=!1,j&&(t.flags&1048576)!==0&&dc(t,yl,t.index);switch(t.lanes=0,t.tag){case 2:var r=t.type;ol(e,t),e=t.pendingProps;var o=Xa(t,fe.current);Ga(t,a),o=hs(null,t,r,e,o,a);var l=xs();return t.flags|=1,typeof o=="object"&&o!==null&&typeof o.render=="function"&&o.$$typeof===void 0?(t.tag=1,t.memoizedState=null,t.updateQueue=null,Se(r)?(l=!0,Ll(t)):l=!1,t.memoizedState=o.state!==null&&o.state!==void 0?o.state:null,fs(t),o.updater=Hl,t.stateNode=o,o._reactInternals=t,Du(t,r,e,a),t=Mu(null,t,r,!0,l,a)):(t.tag=0,j&&l&&os(t),ge(null,t,o,a),t=t.child),t;case 16:r=t.elementType;e:{switch(ol(e,t),e=t.pendingProps,o=r._init,r=o(r._payload),t.type=r,o=t.tag=kh(r),e=je(r,e),o){case 0:t=Tu(null,t,r,e,a);break e;case 1:t=Zi(null,t,r,e,a);break e;case 11:t=Yi(null,t,r,e,a);break e;case 14:t=Ji(null,t,r,je(r.type,e),a);break e}throw Error(w(306,r,""))}return t;case 0:return r=t.type,o=t.pendingProps,o=t.elementType===r?o:je(r,o),Tu(e,t,r,o,a);case 1:return r=t.type,o=t.pendingProps,o=t.elementType===r?o:je(r,o),Zi(e,t,r,o,a);case 3:e:{if(_c(t),e===null)throw Error(w(387));r=t.pendingProps,l=t.memoizedState,o=l.element,gc(e,t),vl(t,r,null,a);var n=t.memoizedState;if(r=n.element,l.isDehydrated)if(l={element:r,isDehydrated:!1,cache:n.cache,pendingSuspenseBoundaries:n.pendingSuspenseBoundaries,transitions:n.transitions},t.updateQueue.baseState=l,t.memoizedState=l,t.flags&256){o=Ja(Error(w(423)),t),t=ef(e,t,r,a,o);break e}else if(r!==o){o=Ja(Error(w(424)),t),t=ef(e,t,r,a,o);break e}else for(Ae=Et(t.stateNode.containerInfo.firstChild),Te=t,j=!0,Xe=null,a=pc(t,null,r,a),t.child=a;a;)a.flags=a.flags&-3|4096,a=a.sibling;else{if(Ka(),r===o){t=ht(e,t,a);break e}ge(e,t,r,a)}t=t.child}return t;case 5:return hc(t),e===null&&wu(t),r=t.type,o=t.pendingProps,l=e!==null?e.memoizedProps:null,n=o.children,Iu(r,o)?n=null:l!==null&&Iu(r,l)&&(t.flags|=32),bc(e,t),ge(e,t,n,a),t.child;case 6:return e===null&&wu(t),null;case 13:return Wc(e,t,a);case 4:return cs(t,t.stateNode.containerInfo),r=t.pendingProps,e===null?t.child=Qa(t,null,r,a):ge(e,t,r,a),t.child;case 11:return r=t.type,o=t.pendingProps,o=t.elementType===r?o:je(r,o),Yi(e,t,r,o,a);case 7:return ge(e,t,t.pendingProps,a),t.child;case 8:return ge(e,t,t.pendingProps.children,a),t.child;case 12:return ge(e,t,t.pendingProps.children,a),t.child;case 10:e:{if(r=t.type._context,o=t.pendingProps,l=t.memoizedProps,n=o.value,_(Sl,r._currentValue),r._currentValue=n,l!==null)if(Ye(l.value,n)){if(l.children===o.children&&!ye.current){t=ht(e,t,a);break e}}else for(l=t.child,l!==null&&(l.return=t);l!==null;){var s=l.dependencies;if(s!==null){n=l.child;for(var d=s.firstContext;d!==null;){if(d.context===r){if(l.tag===1){d=ct(-1,a&-a),d.tag=2;var i=l.updateQueue;if(i!==null){i=i.shared;var x=i.pending;x===null?d.next=d:(d.next=x.next,x.next=d),i.pending=d}}l.lanes|=a,d=l.alternate,d!==null&&(d.lanes|=a),ku(l.return,a,t),s.lanes|=a;break}d=d.next}}else if(l.tag===10)n=l.type===t.type?null:l.child;else if(l.tag===18){if(n=l.return,n===null)throw Error(w(341));n.lanes|=a,s=n.alternate,s!==null&&(s.lanes|=a),ku(n,a,t),n=l.sibling}else n=l.child;if(n!==null)n.return=l;else for(n=l;n!==null;){if(n===t){n=null;break}if(l=n.sibling,l!==null){l.return=n.return,n=l;break}n=n.return}l=n}ge(e,t,o.children,a),t=t.child}return t;case 9:return o=t.type,r=t.pendingProps.children,Ga(t,a),o=He(o),r=r(o),t.flags|=1,ge(e,t,r,a),t.child;case 14:return r=t.type,o=je(r,t.pendingProps),o=je(r.type,o),Ji(e,t,r,o,a);case 15:return Hc(e,t,t.type,t.pendingProps,a);case 17:return r=t.type,o=t.pendingProps,o=t.elementType===r?o:je(r,o),ol(e,t),t.tag=1,Se(r)?(e=!0,Ll(t)):e=!1,Ga(t,a),Uc(t,r,o),Du(t,r,o,a),Mu(null,t,r,!0,e,a);case 19:return Vc(e,t,a);case 22:return Nc(e,t,a)}throw Error(w(156,t.tag))};function np(e,t){return Ef(e,t)}function wh(e,t,a,r){this.tag=e,this.key=a,this.sibling=this.child=this.return=this.stateNode=this.type=this.elementType=null,this.index=0,this.ref=null,this.pendingProps=t,this.dependencies=this.memoizedState=this.updateQueue=this.memoizedProps=null,this.mode=r,this.subtreeFlags=this.flags=0,this.deletions=null,this.childLanes=this.lanes=0,this.alternate=null}function Re(e,t,a,r){return new wh(e,t,a,r)}function Ds(e){return e=e.prototype,!(!e||!e.isReactComponent)}function kh(e){if(typeof e=="function")return Ds(e)?1:0;if(e!=null){if(e=e.$$typeof,e===ju)return 11;if(e===$u)return 14}return 2}function Rt(e,t){var a=e.alternate;return a===null?(a=Re(e.tag,t,e.key,e.mode),a.elementType=e.elementType,a.type=e.type,a.stateNode=e.stateNode,a.alternate=e,e.alternate=a):(a.pendingProps=t,a.type=e.type,a.flags=0,a.subtreeFlags=0,a.deletions=null),a.flags=e.flags&14680064,a.childLanes=e.childLanes,a.lanes=e.lanes,a.child=e.child,a.memoizedProps=e.memoizedProps,a.memoizedState=e.memoizedState,a.updateQueue=e.updateQueue,t=e.dependencies,a.dependencies=t===null?null:{lanes:t.lanes,firstContext:t.firstContext},a.sibling=e.sibling,a.index=e.index,a.ref=e.ref,a}function ul(e,t,a,r,o,l){var n=2;if(r=e,typeof e=="function")Ds(e)&&(n=1);else if(typeof e=="string")n=5;else e:switch(e){case Ma:return na(a.children,o,l,t);case Gu:n=8,o|=8;break;case Yn:return e=Re(12,a,t,o|2),e.elementType=Yn,e.lanes=l,e;case Jn:return e=Re(13,a,t,o),e.elementType=Jn,e.lanes=l,e;case Zn:return e=Re(19,a,t,o),e.elementType=Zn,e.lanes=l,e;case hf:return _l(a,o,l,t);default:if(typeof e=="object"&&e!==null)switch(e.$$typeof){case mf:n=10;break e;case gf:n=9;break e;case ju:n=11;break e;case $u:n=14;break e;case wt:n=16,r=null;break e}throw Error(w(130,e==null?e:typeof e,""))}return t=Re(n,a,t,o),t.elementType=e,t.type=r,t.lanes=l,t}function na(e,t,a,r){return e=Re(7,e,r,t),e.lanes=a,e}function _l(e,t,a,r){return e=Re(22,e,r,t),e.elementType=hf,e.lanes=a,e.stateNode={isHidden:!1},e}function Xn(e,t,a){return e=Re(6,e,null,t),e.lanes=a,e}function Kn(e,t,a){return t=Re(4,e.children!==null?e.children:[],e.key,t),t.lanes=a,t.stateNode={containerInfo:e.containerInfo,pendingChildren:null,implementation:e.implementation},t}function Ph(e,t,a,r,o){this.tag=t,this.containerInfo=e,this.finishedWork=this.pingCache=this.current=this.pendingChildren=null,this.timeoutHandle=-1,this.callbackNode=this.pendingContext=this.context=null,this.callbackPriority=0,this.eventTimes=Bn(0),this.expirationTimes=Bn(-1),this.entangledLanes=this.finishedLanes=this.mutableReadLanes=this.expiredLanes=this.pingedLanes=this.suspendedLanes=this.pendingLanes=0,this.entanglements=Bn(0),this.identifierPrefix=r,this.onRecoverableError=o,this.mutableSourceEagerHydrationData=null}function As(e,t,a,r,o,l,n,s,d){return e=new Ph(e,t,a,s,d),t===1?(t=1,l===!0&&(t|=8)):t=0,l=Re(3,null,null,t),e.current=l,l.stateNode=e,l.memoizedState={element:r,isDehydrated:a,cache:null,transitions:null,pendingSuspenseBoundaries:null},fs(l),e}function Dh(e,t,a){var r=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:Ta,key:r==null?null:""+r,children:e,containerInfo:t,implementation:a}}function up(e){if(!e)return Ht;e=e._reactInternals;e:{if(pa(e)!==e||e.tag!==1)throw Error(w(170));var t=e;do{switch(t.tag){case 3:t=t.stateNode.context;break e;case 1:if(Se(t.type)){t=t.stateNode.__reactInternalMemoizedMergedChildContext;break e}}t=t.return}while(t!==null);throw Error(w(171))}if(e.tag===1){var a=e.type;if(Se(a))return uc(e,a,t)}return t}function sp(e,t,a,r,o,l,n,s,d){return e=As(a,r,!0,e,o,l,n,s,d),e.context=up(null),a=e.current,r=he(),o=Ut(a),l=ct(r,o),l.callback=t??null,zt(a,l,o),e.current.lanes=o,oo(e,o,r),Ce(e,r),e}function Wl(e,t,a,r){var o=t.current,l=he(),n=Ut(o);return a=up(a),t.context===null?t.context=a:t.pendingContext=a,t=ct(l,n),t.payload={element:e},r=r===void 0?null:r,r!==null&&(t.callback=r),e=zt(o,t,n),e!==null&&(Qe(e,o,n,l),tl(e,o,n)),n}function Fl(e){return e=e.current,e.child?(e.child.tag===5,e.child.stateNode):null}function ff(e,t){if(e=e.memoizedState,e!==null&&e.dehydrated!==null){var a=e.retryLane;e.retryLane=a!==0&&a<t?a:t}}function Ts(e,t){ff(e,t),(e=e.alternate)&&ff(e,t)}function Ah(){return null}var dp=typeof reportError=="function"?reportError:function(e){console.error(e)};function Ms(e){this._internalRoot=e}Vl.prototype.render=Ms.prototype.render=function(e){var t=this._internalRoot;if(t===null)throw Error(w(409));Wl(e,t,null,null)};Vl.prototype.unmount=Ms.prototype.unmount=function(){var e=this._internalRoot;if(e!==null){this._internalRoot=null;var t=e.containerInfo;fa(function(){Wl(null,e,null,null)}),t[mt]=null}};function Vl(e){this._internalRoot=e}Vl.prototype.unstable_scheduleHydration=function(e){if(e){var t=Nf();e={blockedOn:null,target:e,priority:t};for(var a=0;a<Pt.length&&t!==0&&t<Pt[a].priority;a++);Pt.splice(a,0,e),a===0&&_f(e)}};function Fs(e){return!(!e||e.nodeType!==1&&e.nodeType!==9&&e.nodeType!==11)}function Gl(e){return!(!e||e.nodeType!==1&&e.nodeType!==9&&e.nodeType!==11&&(e.nodeType!==8||e.nodeValue!==" react-mount-point-unstable "))}function cf(){}function Th(e,t,a,r,o){if(o){if(typeof r=="function"){var l=r;r=function(){var i=Fl(n);l.call(i)}}var n=sp(t,r,e,0,null,!1,!1,"",cf);return e._reactRootContainer=n,e[mt]=n.current,Kr(e.nodeType===8?e.parentNode:e),fa(),n}for(;o=e.lastChild;)e.removeChild(o);if(typeof r=="function"){var s=r;r=function(){var i=Fl(d);s.call(i)}}var d=As(e,0,!1,null,null,!1,!1,"",cf);return e._reactRootContainer=d,e[mt]=d.current,Kr(e.nodeType===8?e.parentNode:e),fa(function(){Wl(t,d,a,r)}),d}function jl(e,t,a,r,o){var l=a._reactRootContainer;if(l){var n=l;if(typeof o=="function"){var s=o;o=function(){var d=Fl(n);s.call(d)}}Wl(t,n,e,o)}else n=Th(a,t,e,o,r);return Fl(n)}qf=function(e){switch(e.tag){case 3:var t=e.stateNode;if(t.current.memoizedState.isDehydrated){var a=Mr(t.pendingLanes);a!==0&&(Qu(t,a|1),Ce(t,J()),(H&6)===0&&(Za=J()+500,_t()))}break;case 13:fa(function(){var r=gt(e,1);if(r!==null){var o=he();Qe(r,e,1,o)}}),Ts(e,1)}};Yu=function(e){if(e.tag===13){var t=gt(e,134217728);if(t!==null){var a=he();Qe(t,e,134217728,a)}Ts(e,134217728)}};Hf=function(e){if(e.tag===13){var t=Ut(e),a=gt(e,t);if(a!==null){var r=he();Qe(a,e,t,r)}Ts(e,t)}};Nf=function(){return N};bf=function(e,t){var a=N;try{return N=e,t()}finally{N=a}};du=function(e,t,a){switch(t){case"input":if(au(e,a),t=a.name,a.type==="radio"&&t!=null){for(a=e;a.parentNode;)a=a.parentNode;for(a=a.querySelectorAll("input[name="+JSON.stringify(""+t)+'][type="radio"]'),t=0;t<a.length;t++){var r=a[t];if(r!==e&&r.form===e.form){var o=Ul(r);if(!o)throw Error(w(90));Lf(r),au(r,o)}}}break;case"textarea":yf(e,a);break;case"select":t=a.value,t!=null&&ba(e,!!a.multiple,t,!1)}};Df=ws;Af=fa;var Mh={usingClientEntryPoint:!1,Events:[no,za,Ul,kf,Pf,ws]},Pr={findFiberByHostInstance:aa,bundleType:0,version:"18.3.1",rendererPackageName:"react-dom"},Fh={bundleType:Pr.bundleType,version:Pr.version,rendererPackageName:Pr.rendererPackageName,rendererConfig:Pr.rendererConfig,overrideHookState:null,overrideHookStateDeletePath:null,overrideHookStateRenamePath:null,overrideProps:null,overridePropsDeletePath:null,overridePropsRenamePath:null,setErrorHandler:null,setSuspenseHandler:null,scheduleUpdate:null,currentDispatcherRef:xt.ReactCurrentDispatcher,findHostInstanceByFiber:function(e){return e=Ff(e),e===null?null:e.stateNode},findFiberByHostInstance:Pr.findFiberByHostInstance||Ah,findHostInstancesForRefresh:null,scheduleRefresh:null,scheduleRoot:null,setRefreshHandler:null,getCurrentFiber:null,reconcilerVersion:"18.3.1-next-f1338f8080-20240426"};if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<"u"&&(Dr=__REACT_DEVTOOLS_GLOBAL_HOOK__,!Dr.isDisabled&&Dr.supportsFiber))try{Bl=Dr.inject(Fh),lt=Dr}catch{}var Dr;Be.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED=Mh;Be.createPortal=function(e,t){var a=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!Fs(t))throw Error(w(200));return Dh(e,t,null,a)};Be.createRoot=function(e,t){if(!Fs(e))throw Error(w(299));var a=!1,r="",o=dp;return t!=null&&(t.unstable_strictMode===!0&&(a=!0),t.identifierPrefix!==void 0&&(r=t.identifierPrefix),t.onRecoverableError!==void 0&&(o=t.onRecoverableError)),t=As(e,1,!1,null,null,a,!1,r,o),e[mt]=t.current,Kr(e.nodeType===8?e.parentNode:e),new Ms(t)};Be.findDOMNode=function(e){if(e==null)return null;if(e.nodeType===1)return e;var t=e._reactInternals;if(t===void 0)throw typeof e.render=="function"?Error(w(188)):(e=Object.keys(e).join(","),Error(w(268,e)));return e=Ff(t),e=e===null?null:e.stateNode,e};Be.flushSync=function(e){return fa(e)};Be.hydrate=function(e,t,a){if(!Gl(t))throw Error(w(200));return jl(null,e,t,!0,a)};Be.hydrateRoot=function(e,t,a){if(!Fs(e))throw Error(w(405));var r=a!=null&&a.hydratedSources||null,o=!1,l="",n=dp;if(a!=null&&(a.unstable_strictMode===!0&&(o=!0),a.identifierPrefix!==void 0&&(l=a.identifierPrefix),a.onRecoverableError!==void 0&&(n=a.onRecoverableError)),t=sp(t,null,e,1,a??null,o,!1,l,n),e[mt]=t.current,Kr(e),r)for(e=0;e<r.length;e++)a=r[e],o=a._getVersion,o=o(a._source),t.mutableSourceEagerHydrationData==null?t.mutableSourceEagerHydrationData=[a,o]:t.mutableSourceEagerHydrationData.push(a,o);return new Vl(t)};Be.render=function(e,t,a){if(!Gl(t))throw Error(w(200));return jl(null,e,t,!1,a)};Be.unmountComponentAtNode=function(e){if(!Gl(e))throw Error(w(40));return e._reactRootContainer?(fa(function(){jl(null,null,e,!1,function(){e._reactRootContainer=null,e[mt]=null})}),!0):!1};Be.unstable_batchedUpdates=ws;Be.unstable_renderSubtreeIntoContainer=function(e,t,a,r){if(!Gl(a))throw Error(w(200));if(e==null||e._reactInternals===void 0)throw Error(w(38));return jl(e,t,a,!1,r)};Be.version="18.3.1-next-f1338f8080-20240426"});var pp=Jt((Lx,cp)=>{"use strict";function fp(){if(!(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__>"u"||typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE!="function"))try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(fp)}catch(e){console.error(e)}}fp(),cp.exports=ip()});var gp=Jt(Bs=>{"use strict";var mp=pp();Bs.createRoot=mp.createRoot,Bs.hydrateRoot=mp.hydrateRoot;var Ix});var _p=gr(Pa()),Wp=gr(gp());var u=gr(Pa());var Xl=gr(Pa());var hp=e=>e.replace(/([a-z0-9])([A-Z])/g,"$1-$2").toLowerCase(),$l=(...e)=>e.filter((t,a,r)=>!!t&&r.indexOf(t)===a).join(" ");var so=gr(Pa());var xp={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,strokeLinecap:"round",strokeLinejoin:"round"};var Lp=(0,so.forwardRef)(({color:e="currentColor",size:t=24,strokeWidth:a=2,absoluteStrokeWidth:r,className:o="",children:l,iconNode:n,...s},d)=>(0,so.createElement)("svg",{ref:d,...xp,width:t,height:t,stroke:e,strokeWidth:r?Number(a)*24/Number(t):a,className:$l("lucide",o),...s},[...n.map(([i,x])=>(0,so.createElement)(i,x)),...Array.isArray(l)?l:[l]]));var E=(e,t)=>{let a=(0,Xl.forwardRef)(({className:r,...o},l)=>(0,Xl.createElement)(Lp,{ref:l,iconNode:t,className:$l(`lucide-${hp(e)}`,r),...o}));return a.displayName=`${e}`,a};var io=E("ArrowLeft",[["path",{d:"m12 19-7-7 7-7",key:"1l729n"}],["path",{d:"M19 12H5",key:"x3x0zl"}]]);var ar=E("Calendar",[["path",{d:"M8 2v4",key:"1cmpym"}],["path",{d:"M16 2v4",key:"4m81vk"}],["rect",{width:"18",height:"18",x:"3",y:"4",rx:"2",key:"1hopcy"}],["path",{d:"M3 10h18",key:"8toen8"}]]);var ma=E("Check",[["path",{d:"M20 6 9 17l-5-5",key:"1gmf2c"}]]);var ga=E("ChevronRight",[["path",{d:"m9 18 6-6-6-6",key:"mthhwq"}]]);var Lt=E("CircleCheck",[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m9 12 2 2 4-4",key:"dzmm74"}]]);var fo=E("CloudOff",[["path",{d:"m2 2 20 20",key:"1ooewy"}],["path",{d:"M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193",key:"yfwify"}],["path",{d:"M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07",key:"jlfiyv"}]]);var rr=E("Cloud",[["path",{d:"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z",key:"p7xjir"}]]);var ha=E("Download",[["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["polyline",{points:"7 10 12 15 17 10",key:"2ggqvy"}],["line",{x1:"12",x2:"12",y1:"15",y2:"3",key:"1vk2je"}]]);var or=E("FileText",[["path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",key:"1rqfz7"}],["path",{d:"M14 2v4a2 2 0 0 0 2 2h4",key:"tnqrlb"}],["path",{d:"M10 9H8",key:"b1mrlr"}],["path",{d:"M16 13H8",key:"t4e002"}],["path",{d:"M16 17H8",key:"z1uh3a"}]]);var co=E("Filter",[["polygon",{points:"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3",key:"1yg77f"}]]);var po=E("KeyRound",[["path",{d:"M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z",key:"167ctg"}],["circle",{cx:"16.5",cy:"7.5",r:".5",fill:"currentColor",key:"w0ekpg"}]]);var mo=E("LogOut",[["path",{d:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",key:"1uf3rs"}],["polyline",{points:"16 17 21 12 16 7",key:"1gabdz"}],["line",{x1:"21",x2:"9",y1:"12",y2:"12",key:"1uyos4"}]]);var go=E("Pencil",[["path",{d:"M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z",key:"5qss01"}],["path",{d:"m15 5 4 4",key:"1mk7zo"}]]);var Wt=E("Plus",[["path",{d:"M5 12h14",key:"1ays0h"}],["path",{d:"M12 5v14",key:"s699le"}]]);var xa=E("RefreshCw",[["path",{d:"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",key:"v9h5vc"}],["path",{d:"M21 3v5h-5",key:"1q7to0"}],["path",{d:"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",key:"3uifl3"}],["path",{d:"M8 16H3v5",key:"1cv678"}]]);var ho=E("RotateCcw",[["path",{d:"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8",key:"1357e3"}],["path",{d:"M3 3v5h5",key:"1xhq8a"}]]);var lr=E("Search",[["circle",{cx:"11",cy:"11",r:"8",key:"4ej97u"}],["path",{d:"m21 21-4.3-4.3",key:"1qie3q"}]]);var La=E("Settings2",[["path",{d:"M20 7h-9",key:"3s1dr2"}],["path",{d:"M14 17H5",key:"gfn3mx"}],["circle",{cx:"17",cy:"17",r:"3",key:"18b49y"}],["circle",{cx:"7",cy:"7",r:"3",key:"dfmy0x"}]]);var Vt=E("Trash2",[["path",{d:"M3 6h18",key:"d0wm0j"}],["path",{d:"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6",key:"4alrt4"}],["path",{d:"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2",key:"v07s0e"}],["line",{x1:"10",x2:"10",y1:"11",y2:"17",key:"1uufr5"}],["line",{x1:"14",x2:"14",y1:"11",y2:"17",key:"xtxkd"}]]);var ve=E("TriangleAlert",[["path",{d:"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",key:"wmoenq"}],["path",{d:"M12 9v4",key:"juzpu7"}],["path",{d:"M12 17h.01",key:"p32p05"}]]);var xo=E("Upload",[["path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",key:"ih7n3h"}],["polyline",{points:"17 8 12 3 7 8",key:"t8dd8p"}],["line",{x1:"12",x2:"12",y1:"3",y2:"15",key:"widbto"}]]);var be=E("X",[["path",{d:"M18 6 6 18",key:"1bl5f8"}],["path",{d:"m6 6 12 12",key:"d8bk6v"}]]);var Bh="matrix";var Ip="state",Es="config";function yp(){return new Promise((e,t)=>{let a=indexedDB.open(Bh,1);a.onupgradeneeded=()=>{a.result.objectStoreNames.contains("kv")||a.result.createObjectStore("kv")},a.onsuccess=()=>e(a.result),a.onerror=()=>t(a.error||new Error("could not open local database"))})}async function Sp(e){let t=await yp();return new Promise((a,r)=>{let o=t.transaction("kv","readonly").objectStore("kv").get(e);o.onsuccess=()=>a(o.result===void 0?null:o.result),o.onerror=()=>r(o.error)})}async function zs(e,t){let a=await yp();return new Promise((r,o)=>{let l=a.transaction("kv","readwrite").objectStore("kv").put(t,e);l.onsuccess=()=>r(!0),l.onerror=()=>o(l.error)})}async function Cp(){try{let e=await Sp(Ip);return{ok:!0,data:e?JSON.parse(e):null}}catch(e){return{ok:!1,error:String(e&&e.message||e),data:null}}}async function Os(e){try{return await zs(Ip,JSON.stringify(e)),{ok:!0}}catch(t){return{ok:!1,error:String(t&&t.message||t)}}}async function vp(){try{let e=await Sp(Es);return e?JSON.parse(e):null}catch{return null}}async function wp(e){try{return await zs(Es,JSON.stringify(e)),{ok:!0}}catch(t){return{ok:!1,error:String(t&&t.message||t)}}}async function kp(){try{return await zs(Es,""),{ok:!0}}catch(e){return{ok:!1,error:String(e&&e.message||e)}}}var Pp="https://api.github.com",Us="matrix-data.json";function Dp(e){return{Authorization:"Bearer "+e,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}}function Eh(e){let t=new TextEncoder().encode(e),a="";return t.forEach(r=>{a+=String.fromCharCode(r)}),btoa(a)}function zh(e){let t=atob(String(e).replace(/\s/g,"")),a=Uint8Array.from(t,r=>r.charCodeAt(0));return new TextDecoder().decode(a)}function Ap(e,t){return e===401?{kind:"auth",message:"token rejected \u2014 it may be expired or revoked"}:e===403?{kind:"auth",message:"access denied \u2014 check the token has Contents read and write on this repo"}:e===404?{kind:"missing",message:"repository or matrix-data.json not found \u2014 check the owner and repo names"}:e===409?{kind:"conflict",message:"another device wrote first"}:e===422?{kind:"conflict",message:"file changed since it was read"}:e>=500?{kind:"network",message:"GitHub is having trouble \u2014 will retry"}:{kind:"network",message:t&&t.message||"request failed ("+e+")"}}async function Kl(e){let t;try{t=await fetch(`${Pp}/repos/${e.owner}/${e.repo}/contents/${Us}?ref=${e.branch||"main"}`,{headers:Dp(e.token),cache:"no-store"})}catch{return{ok:!1,kind:"network",message:"no connection"}}if(t.status===404)return{ok:!0,data:null,sha:null};if(!t.ok){let r=null;try{r=await t.json()}catch{}return{ok:!1,...Ap(t.status,r)}}let a=await t.json();try{return{ok:!0,data:JSON.parse(zh(a.content)),sha:a.sha}}catch{return{ok:!1,kind:"corrupt",message:"the file in the repo isn't valid JSON"}}}async function Rs(e,t,a,r){let o;try{o=await fetch(`${Pp}/repos/${e.owner}/${e.repo}/contents/${Us}`,{method:"PUT",headers:{...Dp(e.token),"Content-Type":"application/json"},body:JSON.stringify({message:r||"Update tasks",content:Eh(JSON.stringify(t,null,2)),branch:e.branch||"main",...a?{sha:a}:{}})})}catch{return{ok:!1,kind:"network",message:"no connection"}}if(!o.ok){let n=null;try{n=await o.json()}catch{}return{ok:!1,...Ap(o.status,n)}}let l=await o.json();return{ok:!0,sha:l.content&&l.content.sha}}async function Tp(e){let t=await Kl(e);return t.ok?t.sha===null?{ok:!1,kind:"missing",message:`connected, but ${Us} isn't in that repo yet \u2014 create it with {"version":1,"tasks":[],"tags":[],"conflicts":[]}`}:{ok:!0}:t}var Mp=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],Fp={sun:0,sunday:0,mon:1,monday:1,tue:2,tues:2,tuesday:2,wed:3,weds:3,wednesday:3,thu:4,thur:4,thurs:4,thursday:4,fri:5,friday:5,sat:6,saturday:6},Oh=/!([A-Za-z0-9/]+)/;var Bp=e=>String(e).padStart(2,"0"),Je=e=>e.getFullYear()+"-"+Bp(e.getMonth()+1)+"-"+Bp(e.getDate());function Uh(e){let t=e?new Date(e):new Date;return t.setHours(0,0,0,0),t}function Lo(e,t){let a=new Date(e);return a.setDate(a.getDate()+t),a}function Rh(e){let t=e.toLowerCase(),a=Mp.indexOf(t.slice(0,3));if(a===-1)return-1;let r=["january","february","march","april","may","june","july","august","september","october","november","december"][a];return t===Mp[a]||t===r?a:-1}function qh(e,t){if(!e)return null;let a=String(e).toLowerCase().trim(),r=Uh(t);if(a==="today"||a==="tod")return Je(r);if(a==="tomorrow"||a==="tmr"||a==="tom")return Je(Lo(r,1));if(a==="nextweek")return Je(Lo(r,7));if(a==="nextmonth"){let l=new Date(r),n=l.getDate();l.setDate(1),l.setMonth(l.getMonth()+1);let s=new Date(l.getFullYear(),l.getMonth()+1,0).getDate();return l.setDate(Math.min(n,s)),Je(l)}if(Object.prototype.hasOwnProperty.call(Fp,a)){let n=(Fp[a]-r.getDay()+7)%7;return n===0&&(n=7),Je(Lo(r,n))}let o=/^(?:in)?(\d{1,3})(d|day|days|w|week|weeks|m|month|months)$/.exec(a);if(o){let l=parseInt(o[1],10),n=o[2][0];if(n==="d")return Je(Lo(r,l));if(n==="w")return Je(Lo(r,l*7));let s=new Date(r),d=s.getDate();s.setDate(1),s.setMonth(s.getMonth()+l);let i=new Date(s.getFullYear(),s.getMonth()+1,0).getDate();return s.setDate(Math.min(d,i)),Je(s)}if(o=/^([a-z]{3,9})(\d{1,2})$/.exec(a)||(()=>{let l=/^(\d{1,2})([a-z]{3,9})$/.exec(a);return l?[l[0],l[2],l[1]]:null})(),o){let l=Rh(o[1]),n=parseInt(o[2],10);if(l>=0&&n>=1&&n<=31){let s=r.getFullYear(),d=new Date(s,l,n);return d.getMonth()!==l?null:(d<r&&(d=new Date(s+1,l,n)),Je(d))}}if(o=/^(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?$/.exec(a),o){let l=parseInt(o[1],10)-1,n=parseInt(o[2],10);if(l<0||l>11||n<1||n>31)return null;if(o[3]){let d=parseInt(o[3],10);d<100&&(d+=2e3);let i=new Date(d,l,n);return i.getMonth()===l?Je(i):null}let s=new Date(r.getFullYear(),l,n);return s.getMonth()!==l?null:(s<r&&(s=new Date(r.getFullYear()+1,l,n)),Je(s))}return null}function qs(e,t){let a=Oh.exec(String(e||""));if(!a)return{date:null,token:null,rest:e,unknown:null};let r=qh(a[1],t);if(!r)return{date:null,token:a[1],rest:e,unknown:a[1]};let o=String(e).replace(a[0],"").replace(/\s+/g," ").trim();return{date:r,token:a[1],rest:o,unknown:null}}var Gt=1,Vs=730,yo=60,Gs=30,Ql=1e4,Hh=500,Nh=3e4,bh=6e4,Op=/^[\w-]+$/,c={bg:"#131313",panel:"#1e1e1e",panelEdge:"#2c2c2c",row:"#262626",field:"#2a2a2a",pop:"#2e2e2e",text:"#e9e9e9",dim:"#8b8b8b",dimmer:"#6a6a6a",overdue:"#e4574c",soon:"#e08a3c",later:"#4a9eda"},Ia=[{id:"q1",numeral:"I",label:"Urgent & Important",color:"#e4574c"},{id:"q2",numeral:"II",label:"Not Urgent & Important",color:"#e0a92e"},{id:"q3",numeral:"III",label:"Urgent & Unimportant",color:"#4a7fda"},{id:"q4",numeral:"IV",label:"Not Urgent & Unimportant",color:"#45b06d"}],So=Object.fromEntries(Ia.map(e=>[e.id,e])),Io=["#7d3b3b","#6b6a3a","#5b3f75","#7a5230","#3f5f52","#2f5578","#6d3a5e","#4a4a4a","#7a4a22","#3d6b43"],Hs={version:Gt,tasks:[],tags:[],conflicts:[]},_h=()=>typeof crypto<"u"&&crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random().toString(36).slice(2,10),ce=()=>new Date().toISOString();function Wh(){let[e,t]=(0,u.useState)(()=>new Date().toDateString());return(0,u.useEffect)(()=>{let a=()=>{let o=new Date().toDateString();t(l=>l===o?l:o)},r=setInterval(a,3e4);return document.addEventListener("visibilitychange",a),window.addEventListener("focus",a),()=>{clearInterval(r),document.removeEventListener("visibilitychange",a),window.removeEventListener("focus",a)}},[]),e}var jt=e=>e?(Date.now()-new Date(e).getTime())/864e5:0,Vh=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],js=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function Gh(){let e=new Date;return e.setHours(0,0,0,0),e}function Up(e){if(!e)return null;let[t,a,r]=e.split("-").map(Number);return new Date(t,a-1,r)}function $s(e){let t=Up(e);return t?Math.round((t-Gh())/864e5):null}function jh(e){if(!e.due)return"No Date";let t=$s(e.due);return t<0?"Overdue":t===0?"Today":t<=7?"Next 7 Days":"Later"}var $h=["Overdue","Today","Next 7 Days","Later","No Date"];function Xs(e,t){if(!e)return"";let a=$s(e),r=Up(e);return a===0?"Today":a===1?"Tomorrow":a>1&&a<=7?Vh[r.getDay()]:r.getFullYear()!==new Date().getFullYear()?r.getMonth()+1+"/"+r.getDate()+"/"+r.getFullYear():js[r.getMonth()]+" "+r.getDate()}function nr(e){if(!e)return c.dimmer;let t=$s(e);return t<0?c.overdue:t<=7?c.soon:c.later}function Xh(e){if(!e)return"never";let t=Math.round((Date.now()-e)/1e3);if(t<15)return"just now";if(t<60)return t+"s ago";let a=Math.round(t/60);if(a<60)return a+" min ago";let r=new Date(e),o=String(r.getHours()).padStart(2,"0"),l=String(r.getMinutes()).padStart(2,"0");return r.toDateString()===new Date().toDateString()?"at "+o+":"+l:js[r.getMonth()]+" "+r.getDate()+" "+o+":"+l}function Kh(e){if(!e)return"";let t=new Date(e);return js[t.getMonth()]+" "+t.getDate()+", "+t.getFullYear()}function Rp(e){return[...e].sort((t,a)=>!t.due&&!a.due?0:t.due?a.due?t.due.localeCompare(a.due):-1:1)}var O=e=>String(e||"").toLowerCase();function Ws(e){return{...e,tasks:e.tasks.filter(t=>t.deletedAt?jt(t.deletedAt)<yo:t.done&&t.completedAt?jt(t.completedAt)<Vs:!0),tags:(e.tags||[]).filter(t=>!t.deletedAt||jt(t.deletedAt)<yo),conflicts:(e.conflicts||[]).filter(t=>jt(t.capturedAt)<Gs)}}function Qh(e,t){if(!e)return t;if(!t)return e;let a=e.deletedAt||e.updatedAt||"";return(t.deletedAt||t.updatedAt||"")>a?t:e}function Ns(e,t,a){let r=new Map;return(e||[]).forEach(o=>r.set(a(o),o)),(t||[]).forEach(o=>{let l=a(o);r.set(l,Qh(r.get(l),o))}),[...r.values()]}function Yh(e,t){return{version:Gt,tasks:Ns(e.tasks,t.tasks,a=>a.id),tags:Ns(e.tags,t.tags,a=>O(a.name)),conflicts:Ns([...e.conflicts||[],...t.conflicts||[]],[],a=>a.id)}}function bs(e,t){return Ws(Yh(e,t))}function Jh(e){let t=e.tasks.filter(o=>o.deletedAt&&jt(o.deletedAt)>=yo||o.done&&o.completedAt&&jt(o.completedAt)>=Vs).length,a=(e.conflicts||[]).filter(o=>jt(o.capturedAt)>=Gs).length,r=(e.tags||[]).filter(o=>o.deletedAt&&jt(o.deletedAt)>=yo).length;return{tasks:t+r,conflicts:a}}function Ep(e,t,a){let r=new Blob([t],{type:a}),o=URL.createObjectURL(r),l=document.createElement("a");l.href=o,l.download=e,document.body.appendChild(l),l.click(),document.body.removeChild(l),setTimeout(()=>URL.revokeObjectURL(o),1e3)}var Zh=e=>{let t=String(e??"");return/[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};function ex(e){let t=[["Title","Description","Quadrant","Tags","Due","Completed"]];return e.filter(a=>a.done&&!a.deletedAt).sort((a,r)=>String(r.completedAt).localeCompare(String(a.completedAt))).forEach(a=>t.push([a.title,a.desc||"",(So[a.quad]||{}).label||a.quad,(a.tags||[]).join(" "),a.due||"",a.completedAt||""])),t.map(a=>a.map(Zh).join(",")).join(`
-`)}function ut({tag:e,onClick:t,active:a,dim:r,onRemove:o,size:l=11,maxWidth:n=118}){return e?u.default.createElement("span",{onClick:t,title:e.name,style:{background:e.color,color:"#e9e9e9",fontSize:l,lineHeight:l+5+"px",padding:"1px 7px",borderRadius:9,whiteSpace:"nowrap",opacity:r?.35:1,cursor:t?"pointer":"default",border:a?"1px solid #ddd":"1px solid transparent",maxWidth:n,overflow:"hidden",textOverflow:"ellipsis",display:"inline-flex",alignItems:"center",gap:4,flexShrink:1,minWidth:0}},u.default.createElement("span",{style:{overflow:"hidden",textOverflow:"ellipsis"}},e.name),o&&u.default.createElement(be,{size:9,style:{cursor:"pointer",opacity:.75,flexShrink:0},onClick:s=>{s.stopPropagation(),o()}})):null}function Ks({done:e,color:t,onToggle:a,big:r}){let o=r?18:17;return u.default.createElement("button",{onClick:l=>{l.stopPropagation(),a()},"aria-label":"Complete task",style:{width:44,height:44,margin:-(44-o)/2,padding:0,flexShrink:0,background:"none",border:"none",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",position:"relative",zIndex:1}},u.default.createElement("span",{style:{width:o,height:o,borderRadius:4,border:`1.6px solid ${t}`,background:e?t:"transparent",display:"flex",alignItems:"center",justifyContent:"center"}},e&&u.default.createElement(ma,{size:10,color:"#1a1a1a",strokeWidth:3.5})))}function tx({text:e}){let t=String(e||"").split(/(https?:\/\/[^\s]+)/g);return u.default.createElement(u.default.Fragment,null,t.map((a,r)=>/^https?:\/\//.test(a)?u.default.createElement("a",{key:r,href:a,target:"_blank",rel:"noopener noreferrer",onClick:o=>o.stopPropagation(),style:{color:c.later,wordBreak:"break-all"}},a):u.default.createElement("span",{key:r},a)))}function Yl({children:e,onClose:t,isMobile:a,width:r=520}){return(0,u.useEffect)(()=>{let o=l=>l.key==="Escape"&&t();return window.addEventListener("keydown",o),()=>window.removeEventListener("keydown",o)},[t]),u.default.createElement("div",{onClick:t,style:{position:"fixed",inset:0,background:"rgba(0,0,0,.6)",zIndex:100,display:"flex",alignItems:a?"flex-end":"center",justifyContent:"center",padding:a?0:20}},u.default.createElement("div",{onClick:o=>o.stopPropagation(),style:{background:c.pop,border:`1px solid ${c.panelEdge}`,borderRadius:a?"14px 14px 0 0":11,width:a?"100%":r,maxHeight:"88vh",display:"flex",flexDirection:"column",boxShadow:"0 18px 50px rgba(0,0,0,.6)"}},e))}function ax({title:e,message:t,confirmLabel:a,onConfirm:r,onCancel:o,isMobile:l}){return u.default.createElement("div",{onClick:o,style:{position:"fixed",inset:0,background:"rgba(0,0,0,.65)",zIndex:130,display:"flex",alignItems:"center",justifyContent:"center",padding:20}},u.default.createElement("div",{onClick:n=>n.stopPropagation(),style:{background:c.pop,border:`1px solid ${c.panelEdge}`,borderRadius:11,width:l?"100%":400,padding:20,boxShadow:"0 18px 50px rgba(0,0,0,.6)"}},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:9,marginBottom:9}},u.default.createElement(ve,{size:17,color:c.overdue}),u.default.createElement("span",{style:{color:c.text,fontSize:15.5,fontWeight:600}},e)),u.default.createElement("div",{style:{color:c.dim,fontSize:13.5,lineHeight:1.5}},t),u.default.createElement("div",{style:{display:"flex",gap:9,marginTop:18,justifyContent:"flex-end"}},u.default.createElement("button",{onClick:o,style:{background:"none",border:"none",color:c.dim,fontSize:14,padding:"9px 15px",cursor:"pointer"}},"Cancel"),u.default.createElement("button",{onClick:r,style:{background:c.overdue,border:"none",color:"#fff",fontSize:14,fontWeight:600,padding:"9px 18px",borderRadius:7,cursor:"pointer"}},a))))}function qp(e,t){let a=(0,u.useRef)(null),r=(0,u.useMemo)(()=>qs(e),[e]);return(0,u.useEffect)(()=>{r.date&&r.token!==a.current&&(a.current=r.token,t(r.date)),r.token||(a.current=null)},[r.date,r.token,t]),r}function Hp({parsed:e}){return e.unknown?u.default.createElement("div",{style:{color:c.soon,fontSize:11.5,marginTop:8,display:"flex",alignItems:"center",gap:6}},u.default.createElement(ve,{size:12}),'"!',e.unknown,`" isn't a date \u2014 try !today, !tmr, !fri, !nextweek, !in3days, !dec25 or !12/25.`):e.date?u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,marginTop:8}},u.default.createElement(ar,{size:11,color:nr(e.date)}),u.default.createElement("span",{style:{fontSize:11.5,color:c.dimmer}},"Due"),u.default.createElement("span",{style:{fontSize:11.5,color:nr(e.date),fontWeight:600}},Xs(e.date))):null}function Np(e,t){let a=(0,u.useMemo)(()=>{let l=/#([\w-]*)$/.exec(e);return l?l[1]:null},[e]),r=(0,u.useMemo)(()=>{if(a===null)return[];let l=a.toLowerCase();return t.filter(n=>n.name.toLowerCase().startsWith(l)).slice(0,6)},[a,t]),o=(0,u.useMemo)(()=>(e.match(/#([^\s#]+)/g)||[]).map(n=>n.slice(1)).filter(n=>!Op.test(n)),[e]);return{partial:a,suggestions:r,invalid:o}}function bp({suggestions:e,index:t,onPick:a,above:r}){return e.length?u.default.createElement("div",{style:{position:"absolute",left:0,zIndex:40,...r?{bottom:"calc(100% + 5px)"}:{top:"calc(100% + 5px)"},background:c.pop,border:`1px solid ${c.panelEdge}`,borderRadius:7,padding:5,minWidth:190,boxShadow:"0 8px 22px rgba(0,0,0,.5)"}},e.map((l,n)=>u.default.createElement("div",{key:l.name,onMouseDown:s=>{s.preventDefault(),a(l)},style:{display:"flex",alignItems:"center",gap:8,padding:"6px 7px",borderRadius:5,cursor:"pointer",background:n===t?"#3a3a3a":"transparent"}},u.default.createElement(ut,{tag:l})))):null}function Qs({value:e,onChange:t,above:a,disabled:r,style:o}){let[l,n]=(0,u.useState)(!1),[s,d]=(0,u.useState)(!!a),i=(0,u.useRef)(null),x=So[e]||Ia[0],I=160,h=()=>{if(!r){if(!l&&i.current){let y=i.current.getBoundingClientRect(),C=window.innerHeight-y.bottom,L=y.top;d(C<I&&L>C)}n(!l)}};return u.default.createElement("div",{style:{position:"relative",...o}},u.default.createElement("button",{ref:i,onClick:h,disabled:r,"aria-label":"Quadrant",title:x.label,style:{width:"100%",background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:12.5,padding:"9px 10px",borderRadius:6,cursor:r?"default":"pointer",display:"flex",alignItems:"center",gap:8,textAlign:"left",boxSizing:"border-box"}},u.default.createElement("span",{style:{width:10,height:10,minWidth:10,borderRadius:"50%",background:x.color}}),u.default.createElement("span",{style:{flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},x.label),u.default.createElement(ga,{size:12,color:c.dimmer,style:{transform:l?"rotate(-90deg)":"rotate(90deg)",transition:"transform .12s",flexShrink:0}})),l&&u.default.createElement(u.default.Fragment,null,u.default.createElement("div",{onClick:()=>n(!1),style:{position:"fixed",inset:0,zIndex:60}}),u.default.createElement("div",{style:{position:"absolute",left:0,right:0,zIndex:61,[s?"bottom":"top"]:"calc(100% + 5px)",background:c.pop,border:`1px solid ${c.panelEdge}`,borderRadius:8,padding:5,boxShadow:"0 8px 24px rgba(0,0,0,.55)",minWidth:190,maxHeight:"min(60vh, 320px)",overflowY:"auto"}},Ia.map(y=>u.default.createElement("button",{key:y.id,onClick:()=>{t(y.id),n(!1)},style:{display:"flex",alignItems:"center",gap:9,width:"100%",background:y.id===e?c.row:"transparent",border:"none",color:c.text,fontSize:12.5,padding:"8px 9px",borderRadius:5,cursor:"pointer",textAlign:"left"}},u.default.createElement("span",{style:{width:16,height:16,minWidth:16,borderRadius:"50%",background:y.color,color:"#1a1a1a",fontSize:9,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center"}},y.numeral),u.default.createElement("span",{style:{flex:1}},y.label),y.id===e&&u.default.createElement(ma,{size:12,color:c.dim}))))))}function rx({task:e,tags:t,tagMap:a,onClose:r,onPatch:o,onDelete:l,onToggle:n,isMobile:s,readOnly:d}){let[i,x]=(0,u.useState)(!1),[I,h]=(0,u.useState)(!e.desc),y=So[e.quad]||Ia[0],C=t.filter(L=>!e.tags.includes(L.name));return u.default.createElement(Yl,{onClose:r,isMobile:s},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:11,padding:"13px 16px",borderBottom:`1px solid ${c.panelEdge}`,flexShrink:0}},u.default.createElement(Ks,{done:e.done,color:y.color,big:!0,onToggle:()=>n(e.id)}),u.default.createElement(ar,{size:14,color:nr(e.due)}),u.default.createElement("input",{type:"date",value:e.due||"",disabled:d,onChange:L=>o(e.id,{due:L.target.value||null}),style:{background:"transparent",border:"none",color:nr(e.due),fontSize:14,outline:"none",cursor:"pointer",flex:1,minWidth:0}}),u.default.createElement("button",{onClick:r,"aria-label":"Close",style:{background:"none",border:"none",color:c.dim,cursor:"pointer",padding:6}},u.default.createElement(be,{size:17}))),u.default.createElement("div",{style:{padding:16,overflowY:"auto"}},u.default.createElement("input",{value:e.title,disabled:d,onChange:L=>o(e.id,{title:L.target.value}),placeholder:"Task title",style:{width:"100%",background:"transparent",border:"none",color:c.text,fontSize:17,fontWeight:600,outline:"none",padding:"0 0 10px",boxSizing:"border-box",textDecoration:e.done?"line-through":"none"}}),I&&!d?u.default.createElement("textarea",{autoFocus:!!e.desc,value:e.desc||"",onChange:L=>o(e.id,{desc:L.target.value}),onBlur:()=>e.desc&&h(!1),placeholder:"Description \u2014 paste URLs, notes, anything",style:{width:"100%",minHeight:110,background:c.field,border:`1px solid ${c.panelEdge}`,borderRadius:7,color:c.text,fontSize:14,lineHeight:1.55,padding:"9px 11px",outline:"none",resize:"vertical",fontFamily:"inherit",boxSizing:"border-box"}}):u.default.createElement("div",{onClick:()=>!d&&h(!0),style:{minHeight:44,color:c.dim,fontSize:14,lineHeight:1.6,whiteSpace:"pre-wrap",cursor:"text",padding:"7px 2px"}},u.default.createElement(tx,{text:e.desc})),u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,flexWrap:"wrap",marginTop:14}},e.tags.map(L=>u.default.createElement(ut,{key:L,tag:a[O(L)]||{name:L,color:"#4a4a4a"},size:12,onRemove:d?null:()=>o(e.id,{tags:e.tags.filter(U=>U!==L)})})),!d&&u.default.createElement("button",{onClick:()=>x(!i),"aria-label":i?"Close tag picker":"Add tag",style:{width:22,height:22,borderRadius:"50%",background:i?c.later:"transparent",border:`1.5px solid ${c.later}`,color:i?"#fff":c.later,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",padding:0,flexShrink:0,transform:i?"rotate(45deg)":"none",transition:"transform .12s"}},u.default.createElement(Wt,{size:12}))),i&&!d&&u.default.createElement("div",{style:{marginTop:10,background:c.panel,border:`1px solid ${c.panelEdge}`,borderRadius:8,padding:10}},C.length===0?u.default.createElement("div",{style:{fontSize:12,color:c.dimmer}},t.length?"All tags already applied.":"No tags yet \u2014 add some in Settings."):u.default.createElement("div",{style:{display:"flex",flexWrap:"wrap",gap:6}},C.map(L=>u.default.createElement(ut,{key:L.name,tag:L,size:12,onClick:()=>{o(e.id,{tags:[...e.tags,L.name]}),x(!1)}}))))),u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:9,padding:"11px 16px",borderTop:`1px solid ${c.panelEdge}`,flexShrink:0}},u.default.createElement(Qs,{value:e.quad,disabled:d,above:!0,onChange:L=>o(e.id,{quad:L}),style:{flex:1}}),u.default.createElement("button",{onClick:()=>l(e.id),disabled:d,style:{background:"none",border:"none",color:c.overdue,cursor:"pointer",display:"flex",alignItems:"center",gap:5,fontSize:13,padding:8}},u.default.createElement(Vt,{size:13})," Delete")))}function ox({tags:e,tagMap:t,defaultQuad:a,onClose:r,onAdd:o,isMobile:l}){let[n,s]=(0,u.useState)(""),[d,i]=(0,u.useState)(""),[x,I]=(0,u.useState)(a),[h,y]=(0,u.useState)(0),C=(0,u.useRef)(null),{suggestions:L,invalid:U}=Np(n,e),p=qp(n,i);(0,u.useEffect)(()=>{C.current&&C.current.focus()},[]),(0,u.useEffect)(()=>y(0),[L.length]);let f=k=>{s(D=>D.replace(/#([\w-]*)$/,"#"+k.name+" ")),C.current&&C.current.focus()},m=(n.match(/#([\w-]+)/g)||[]).map(k=>k.slice(1)),v=()=>{o(n,d,x)&&r()};return u.default.createElement(Yl,{onClose:r,isMobile:l,width:480},u.default.createElement("div",{style:{padding:16}},u.default.createElement("div",{style:{position:"relative"}},u.default.createElement("input",{ref:C,value:n,onChange:k=>s(k.target.value),onKeyDown:k=>{if(L.length){if(k.key==="ArrowDown"){k.preventDefault(),y(D=>(D+1)%L.length);return}if(k.key==="ArrowUp"){k.preventDefault(),y(D=>(D-1+L.length)%L.length);return}if(k.key==="Enter"||k.key==="Tab"){k.preventDefault(),f(L[h]);return}}k.key==="Enter"&&v()},placeholder:"What needs doing? # to tag, ! for a date",style:{width:"100%",background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:15,padding:"10px 12px",borderRadius:7,outline:"none",boxSizing:"border-box"}}),u.default.createElement(bp,{suggestions:L,index:h,onPick:f})),U.length>0&&u.default.createElement("div",{style:{color:c.soon,fontSize:11.5,marginTop:8,display:"flex",alignItems:"center",gap:6}},u.default.createElement(ve,{size:12}),'"',U[0],`" isn't a valid tag \u2014 letters, numbers and hyphens only.`),u.default.createElement(Hp,{parsed:p}),m.length>0&&u.default.createElement("div",{style:{display:"flex",gap:6,marginTop:10,flexWrap:"wrap",alignItems:"center"}},m.map((k,D)=>u.default.createElement(ut,{key:k+D,tag:t[O(k)]||{name:k,color:"#4a4a4a"}})),m.some(k=>!t[O(k)])&&u.default.createElement("span",{style:{fontSize:11,color:c.dimmer}},"grey = new tag")),u.default.createElement("div",{style:{display:"flex",gap:8,marginTop:12,flexWrap:"wrap"}},u.default.createElement("input",{type:"date",value:d,onChange:k=>i(k.target.value),style:{background:c.field,border:`1px solid ${c.panelEdge}`,color:c.dim,fontSize:13,padding:"9px 10px",borderRadius:6,outline:"none",flex:1,minWidth:120}}),u.default.createElement(Qs,{value:x,onChange:I,above:!0,style:{flex:2,minWidth:150}})),u.default.createElement("div",{style:{display:"flex",gap:8,marginTop:14,justifyContent:"flex-end"}},u.default.createElement("button",{onClick:r,style:{background:"none",border:"none",color:c.dim,fontSize:14,padding:"9px 15px",cursor:"pointer"}},"Cancel"),u.default.createElement("button",{onClick:v,style:{background:"#3a3a3a",border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:14,padding:"9px 22px",borderRadius:7,cursor:"pointer"}},"Add"))))}function lx({task:e,tagMap:t,quadColor:a,onToggle:r,onOpen:o}){let l=e.tags||[],n=l.length-1,s=l[0];return u.default.createElement("div",{style:{display:"flex",gap:9,padding:"6px 2px",alignItems:"flex-start"}},u.default.createElement("div",{style:{marginTop:1}},u.default.createElement(Ks,{done:e.done,color:a,onToggle:()=>r(e.id)})),u.default.createElement("div",{onClick:()=>o(e.id),style:{flex:1,minWidth:0,cursor:"pointer"}},u.default.createElement("div",{style:{fontSize:13.5,lineHeight:1.32,color:e.done?c.dimmer:c.text,textDecoration:e.done?"line-through":"none",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",wordBreak:"break-word"}},e.title),u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:5,marginTop:3,minWidth:0}},e.due&&u.default.createElement("span",{style:{fontSize:12,color:nr(e.due),flexShrink:0}},Xs(e.due,!0)),s&&u.default.createElement(ut,{tag:t[O(s)]||{name:s,color:"#4a4a4a"},size:10,maxWidth:70}),n>0&&u.default.createElement("span",{style:{fontSize:10,color:c.dimmer,flexShrink:0}},"+",n),e.desc?u.default.createElement(or,{size:10,color:c.dimmer,style:{flexShrink:0}}):null)))}function nx({task:e,tagMap:t,quadColor:a,onToggle:r,onRename:o,onOpen:l,isMobile:n,readOnly:s}){let[d,i]=(0,u.useState)(!1),[x,I]=(0,u.useState)(e.title),h=(0,u.useRef)(null),y=(0,u.useRef)(null);(0,u.useEffect)(()=>I(e.title),[e.title]),(0,u.useEffect)(()=>{d&&h.current&&(h.current.focus(),h.current.select())},[d]),(0,u.useEffect)(()=>()=>clearTimeout(y.current),[]);let C=()=>{let L=x.trim();L?o(e.id,L):I(e.title),i(!1)};return u.default.createElement("div",{draggable:!n&&!d&&!s,onDragStart:L=>L.dataTransfer.setData("text/plain",e.id),style:{display:"flex",alignItems:"center",gap:10,padding:"7px 10px",borderRadius:6,cursor:n||d?"default":"grab"},onMouseEnter:L=>L.currentTarget.style.background=c.row,onMouseLeave:L=>L.currentTarget.style.background="transparent"},u.default.createElement(Ks,{done:e.done,color:a,onToggle:()=>r(e.id)}),d?u.default.createElement("input",{ref:h,value:x,onChange:L=>I(L.target.value),onBlur:C,onKeyDown:L=>{L.key==="Enter"&&C(),L.key==="Escape"&&(I(e.title),i(!1))},style:{flex:1,background:c.field,border:`1px solid ${a}`,color:c.text,fontSize:13.5,padding:"3px 7px",borderRadius:4,outline:"none",minWidth:0}}):u.default.createElement("span",{onClick:()=>{clearTimeout(y.current),y.current=setTimeout(()=>l(e.id),190)},onDoubleClick:()=>{clearTimeout(y.current),n||s?l(e.id):i(!0)},style:{flex:1,fontSize:13.5,color:e.done?c.dimmer:c.text,textDecoration:e.done?"line-through":"none",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",cursor:"pointer"}},e.title),!d&&u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,flexShrink:0}},e.desc?u.default.createElement(or,{size:12,color:c.dimmer}):null,(e.tags||[]).map(L=>u.default.createElement(ut,{key:L,tag:t[O(L)]||{name:L,color:"#4a4a4a"}})),e.due&&u.default.createElement("span",{style:{fontSize:12,color:nr(e.due),minWidth:54,textAlign:"right"}},Xs(e.due)),u.default.createElement("button",{onClick:()=>l(e.id),"aria-label":"Open task",style:{background:"none",border:"none",color:c.dimmer,cursor:"pointer",padding:6,lineHeight:0}},u.default.createElement(ga,{size:13}))))}function ux({q:e,tasks:t,tagMap:a,onToggle:r,onOpen:o,onFocus:l}){let n=Rp(t);return u.default.createElement("div",{style:{background:c.panel,borderRadius:14,padding:"10px 9px 8px",display:"flex",flexDirection:"column",minHeight:0,overflow:"hidden"}},u.default.createElement("div",{onClick:()=>l(e.id),style:{display:"flex",alignItems:"center",gap:6,marginBottom:6,cursor:"pointer",flexShrink:0}},u.default.createElement("span",{style:{width:18,height:18,minWidth:18,borderRadius:"50%",background:e.color,color:"#1a1a1a",fontSize:9.5,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center"}},e.numeral),u.default.createElement("span",{style:{color:e.color,fontSize:13,fontWeight:600,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},e.label),u.default.createElement("span",{style:{color:c.dimmer,fontSize:11,flexShrink:0}},n.length)),u.default.createElement("div",{style:{flex:1,overflowY:"auto",minHeight:0,WebkitOverflowScrolling:"touch"}},n.length===0?u.default.createElement("div",{style:{color:c.dimmer,fontSize:12,padding:"6px 2px"}},"Empty"):n.map(s=>u.default.createElement(lx,{key:s.id,task:s,tagMap:a,quadColor:e.color,onToggle:r,onOpen:o}))))}function zp(e){let{q:t,tasks:a,collapsed:r,toggleGroup:o,onDrop:l,isMobile:n,readOnly:s,fill:d}=e,[i,x]=(0,u.useState)(!1),I=(0,u.useMemo)(()=>{let h={};return a.forEach(y=>{let C=jh(y);(h[C]=h[C]||[]).push(y)}),Object.keys(h).forEach(y=>{h[y]=Rp(h[y])}),$h.filter(y=>h[y]).map(y=>[y,h[y]])},[a]);return u.default.createElement("div",{onDragOver:h=>{s||(h.preventDefault(),x(!0))},onDragLeave:()=>x(!1),onDrop:h=>{h.preventDefault(),x(!1);let y=h.dataTransfer.getData("text/plain");y&&!s&&l(y,t.id)},style:{background:c.panel,border:`1px solid ${i?t.color:c.panelEdge}`,borderRadius:10,padding:"13px 11px 10px",minHeight:0,height:d?"100%":"auto",display:"flex",flexDirection:"column",overflow:"hidden",boxSizing:"border-box"}},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:8,padding:"0 5px 10px",flexShrink:0}},u.default.createElement("span",{style:{width:17,height:17,borderRadius:"50%",background:t.color,color:"#1a1a1a",fontSize:9.5,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center"}},t.numeral),u.default.createElement("span",{style:{color:t.color,fontSize:13.5,fontWeight:600}},t.label),u.default.createElement("span",{style:{color:c.dimmer,fontSize:11.5,marginLeft:"auto"}},a.length)),u.default.createElement("div",{style:{flex:1,minHeight:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}},I.length===0&&u.default.createElement("div",{style:{color:c.dimmer,fontSize:12.5,padding:"14px 6px"}},"Nothing here."),I.map(([h,y])=>{let C=t.id+":"+h,L=!r[C];return u.default.createElement("div",{key:h,style:{marginBottom:3}},u.default.createElement("button",{onClick:()=>o(C),style:{display:"flex",alignItems:"center",gap:6,background:"none",border:"none",color:c.dim,fontSize:12,fontWeight:600,padding:"6px 5px",cursor:"pointer",width:"100%"}},u.default.createElement(ga,{size:12,style:{transform:L?"rotate(90deg)":"none",transition:"transform .12s"}}),h,u.default.createElement("span",{style:{color:c.dimmer,fontWeight:400}},y.length)),L&&y.map(U=>u.default.createElement(nx,{key:U.id,task:U,quadColor:t.color,...e})))})))}function sx({tasks:e,tagMap:t,onRestore:a,onDelete:r,onClose:o,isMobile:l}){let[n,s]=(0,u.useState)(""),d=(0,u.useMemo)(()=>e.filter(x=>x.done&&!x.deletedAt).sort((x,I)=>String(I.completedAt).localeCompare(String(x.completedAt))),[e]),i=(0,u.useMemo)(()=>{let x=n.trim().toLowerCase();return x?d.filter(I=>(I.title+" "+(I.desc||"")+" "+(I.tags||[]).join(" ")).toLowerCase().includes(x)):d},[d,n]);return u.default.createElement(Yl,{onClose:o,isMobile:l,width:560},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:9,padding:"13px 16px",borderBottom:`1px solid ${c.panelEdge}`,flexShrink:0}},u.default.createElement(Lt,{size:16,color:c.dim}),u.default.createElement("span",{style:{color:c.text,fontSize:15,fontWeight:600,flex:1}},"Completed"," ",u.default.createElement("span",{style:{color:c.dimmer,fontWeight:400}},n.trim()?i.length+" of "+d.length:d.length)),u.default.createElement("button",{onClick:o,"aria-label":"Close",style:{background:"none",border:"none",color:c.dim,cursor:"pointer",padding:6}},u.default.createElement(be,{size:17}))),u.default.createElement("div",{style:{padding:"10px 14px 4px",flexShrink:0,position:"relative"}},u.default.createElement(lr,{size:13,color:c.dimmer,style:{position:"absolute",left:24,top:20,pointerEvents:"none"}}),u.default.createElement("input",{value:n,onChange:x=>s(x.target.value),onKeyDown:x=>{x.key==="Escape"&&s("")},placeholder:"Search completed tasks",style:{width:"100%",background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:13,padding:"8px 30px 8px 32px",borderRadius:7,outline:"none",boxSizing:"border-box"}}),n&&u.default.createElement("button",{onClick:()=>s(""),"aria-label":"Clear search",style:{position:"absolute",right:20,top:15,background:"none",border:"none",color:c.dimmer,cursor:"pointer",padding:4}},u.default.createElement(be,{size:13}))),u.default.createElement("div",{style:{overflowY:"auto",padding:"6px 10px 14px",flex:1}},i.length===0&&u.default.createElement("div",{style:{color:c.dimmer,fontSize:13,padding:"22px 8px",textAlign:"center"}},n.trim()?"Nothing matches that.":"Nothing completed yet."),i.map(x=>{let I=So[x.quad]||Ia[0];return u.default.createElement("div",{key:x.id,style:{display:"flex",alignItems:"center",gap:10,padding:"9px 8px",borderRadius:7},onMouseEnter:h=>h.currentTarget.style.background=c.row,onMouseLeave:h=>h.currentTarget.style.background="transparent"},u.default.createElement("span",{style:{width:8,height:8,minWidth:8,borderRadius:2,background:I.color}}),u.default.createElement("div",{style:{flex:1,minWidth:0}},u.default.createElement("div",{style:{fontSize:13.5,color:c.dim,textDecoration:"line-through",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},x.title),u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,marginTop:2}},u.default.createElement("span",{style:{fontSize:11.5,color:c.dimmer}},Kh(x.completedAt)),(x.tags||[]).slice(0,2).map(h=>u.default.createElement(ut,{key:h,tag:t[O(h)]||{name:h,color:"#4a4a4a"},size:10})))),u.default.createElement("button",{onClick:()=>a(x.id),title:"Restore to its quadrant","aria-label":"Restore task",style:{background:"none",border:"none",color:c.later,cursor:"pointer",display:"flex",alignItems:"center",gap:5,fontSize:12.5,padding:8}},u.default.createElement(ho,{size:14})," ",l?"":"Restore"),u.default.createElement("button",{onClick:()=>r(x.id),"aria-label":"Delete task",style:{background:"none",border:"none",color:c.dimmer,cursor:"pointer",padding:8}},u.default.createElement(Vt,{size:14})))})),u.default.createElement("div",{style:{borderTop:`1px solid ${c.panelEdge}`,padding:"9px 16px",color:c.dimmer,fontSize:11.5,flexShrink:0}},"Completed tasks are kept for 2 years, then removed automatically."))}function dx({tags:e,tasks:t,conflicts:a,onClose:r,isMobile:o,onAddTag:l,onRenameTag:n,onRecolour:s,onDeleteTag:d,onExportJson:i,onExportCsv:x,onImport:I,onForcePurge:h,purgeInfo:y,cfg:C,onDisconnect:L}){let[U,p]=(0,u.useState)(""),[f,m]=(0,u.useState)(""),[v,k]=(0,u.useState)(null),[D,T]=(0,u.useState)(""),[M,W]=(0,u.useState)(!1),z=(0,u.useRef)(null),we=()=>{let q=l(U);q.ok?(p(""),m("")):m(q.error)},It=q=>{let Y=n(q,D);Y.ok?(k(null),m("")):m(Y.error)},ur=(0,u.useMemo)(()=>{let q={};return t.forEach(Y=>(Y.tags||[]).forEach(sr=>{q[O(sr)]=(q[O(sr)]||0)+1})),q},[t]),Ze={color:c.dim,fontSize:12,fontWeight:600,letterSpacing:.4};return u.default.createElement(Yl,{onClose:r,isMobile:o,width:560},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:9,padding:"13px 16px",borderBottom:`1px solid ${c.panelEdge}`,flexShrink:0}},u.default.createElement(La,{size:16,color:c.dim}),u.default.createElement("span",{style:{color:c.text,fontSize:15,fontWeight:600,flex:1}},"Settings"),u.default.createElement("button",{onClick:r,"aria-label":"Close",style:{background:"none",border:"none",color:c.dim,cursor:"pointer",padding:6}},u.default.createElement(be,{size:17}))),u.default.createElement("div",{style:{overflowY:"auto",padding:16,flex:1}},u.default.createElement("div",{style:{...Ze,marginBottom:9}},"TAGS"),u.default.createElement("div",{style:{display:"flex",gap:7,marginBottom:6}},u.default.createElement("input",{value:U,onChange:q=>p(q.target.value),onKeyDown:q=>q.key==="Enter"&&we(),placeholder:"New tag name",style:{flex:1,background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:13,padding:"8px 10px",borderRadius:6,outline:"none",boxSizing:"border-box",minWidth:0}}),u.default.createElement("button",{onClick:we,style:{background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,padding:"8px 12px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:5,fontSize:13,flexShrink:0}},u.default.createElement(Wt,{size:13})," Add")),f&&u.default.createElement("div",{style:{color:c.overdue,fontSize:11.5,marginBottom:8,display:"flex",alignItems:"center",gap:6}},u.default.createElement(ve,{size:12})," ",f),e.length===0&&u.default.createElement("div",{style:{color:c.dimmer,fontSize:12.5,padding:"6px 0 12px",lineHeight:1.5}},"No tags yet. Add one above, or type #name when creating a task."),e.map(q=>u.default.createElement("div",{key:q.name,style:{display:"flex",alignItems:"center",gap:9,padding:"6px 0",flexWrap:"wrap"}},v===q.name?u.default.createElement("input",{value:D,autoFocus:!0,onChange:Y=>T(Y.target.value),onKeyDown:Y=>{Y.key==="Enter"&&It(q.name),Y.key==="Escape"&&(k(null),m(""))},style:{width:140,background:c.field,border:`1px solid ${c.later}`,color:c.text,fontSize:12.5,padding:"4px 8px",borderRadius:6,outline:"none"}}):u.default.createElement("div",{style:{width:140,display:"flex",alignItems:"center",gap:6,minWidth:0}},u.default.createElement(ut,{tag:q,size:12,maxWidth:104}),u.default.createElement("button",{onClick:()=>{k(q.name),T(q.name),m("")},"aria-label":"Rename "+q.name,style:{background:"none",border:"none",color:c.dimmer,cursor:"pointer",padding:4,lineHeight:0,flexShrink:0}},u.default.createElement(go,{size:11}))),u.default.createElement("div",{style:{display:"flex",gap:3}},Io.map(Y=>u.default.createElement("button",{key:Y,onClick:()=>s(q.name,Y),"aria-label":"Set colour",style:{width:15,height:15,borderRadius:4,background:Y,cursor:"pointer",border:q.color===Y?"1.5px solid #ddd":"1.5px solid transparent"}}))),u.default.createElement("span",{style:{color:c.dimmer,fontSize:11,marginLeft:"auto"}},ur[O(q.name)]||0),u.default.createElement("button",{onClick:()=>d(q.name),"aria-label":"Delete "+q.name,style:{background:"none",border:"none",color:c.dimmer,cursor:"pointer",padding:6}},u.default.createElement(Vt,{size:13})))),u.default.createElement("div",{style:{...Ze,margin:"22px 0 9px"}},"DATA"),u.default.createElement("div",{style:{display:"flex",gap:8,flexWrap:"wrap"}},u.default.createElement("button",{onClick:i,style:{background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:12.5,padding:"8px 12px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:6}},u.default.createElement(ha,{size:13})," Export JSON"),u.default.createElement("button",{onClick:x,style:{background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:12.5,padding:"8px 12px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:6}},u.default.createElement(ha,{size:13})," Completed CSV"),u.default.createElement("button",{onClick:()=>z.current&&z.current.click(),style:{background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:12.5,padding:"8px 12px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:6}},u.default.createElement(xo,{size:13})," Import JSON"),u.default.createElement("input",{ref:z,type:"file",accept:"application/json,.json",style:{display:"none"},onChange:q=>{let Y=q.target.files&&q.target.files[0];Y&&I(Y),q.target.value=""}})),u.default.createElement("div",{style:{color:c.dimmer,fontSize:11.5,marginTop:9,lineHeight:1.5}},"Export is the escape hatch. Keep a copy somewhere other than this browser."),u.default.createElement("div",{style:{...Ze,margin:"22px 0 9px"}},"SYNC"),u.default.createElement("div",{style:{color:c.dim,fontSize:12.5,lineHeight:1.6,marginBottom:10}},C?u.default.createElement(u.default.Fragment,null,"Connected to ",u.default.createElement("span",{style:{color:c.text}},C.owner,"/",C.repo)):"Not connected."),C&&u.default.createElement("button",{onClick:L,style:{background:"none",border:`1px solid ${c.panelEdge}`,color:c.dim,fontSize:12.5,padding:"8px 12px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:6}},u.default.createElement(mo,{size:13})," Disconnect this device"),u.default.createElement("div",{onClick:()=>W(!M),style:{color:c.dimmer,fontSize:11,marginTop:22,cursor:"pointer",userSelect:"none"}},"Schema v",Gt," \xB7 ",t.length," records \xB7 ",a.length," conflicts"),M&&u.default.createElement("div",{style:{marginTop:10,padding:11,background:c.panel,border:`1px solid ${c.panelEdge}`,borderRadius:7}},u.default.createElement("div",{style:{color:c.dim,fontSize:11.5,marginBottom:9,lineHeight:1.55}},"A purge right now would remove ",y.tasks," task",y.tasks===1?"":"s"," and"," ",y.conflicts," conflict record",y.conflicts===1?"":"s",". Retention: completed ",Vs,"d \xB7 tombstones ",yo,"d \xB7 conflicts ",Gs,"d."),u.default.createElement("button",{onClick:h,style:{background:"none",border:`1px solid ${c.overdue}`,color:c.overdue,fontSize:12,padding:"6px 12px",borderRadius:6,cursor:"pointer"}},"Run purge now"))))}function ix({undo:e,onUndo:t,onExpire:a,isMobile:r}){let[o,l]=(0,u.useState)(Ql);if((0,u.useEffect)(()=>{if(!e)return;l(Ql);let d=setInterval(()=>{let i=Ql-(Date.now()-e.at);i<=0?(clearInterval(d),a()):l(i)},100);return()=>clearInterval(d)},[e,a]),!e)return null;let n=Math.max(0,o/Ql*100),s=e.kind==="complete"?ma:Vt;return u.default.createElement("div",{style:{position:"fixed",left:r?12:"50%",right:r?86:"auto",bottom:r?34:26,transform:r?"none":"translateX(-50%)",background:c.pop,border:`1px solid ${c.panelEdge}`,borderRadius:9,boxShadow:"0 8px 26px rgba(0,0,0,.55)",zIndex:120,minWidth:r?0:280,maxWidth:r?"none":"calc(100vw - 32px)",overflow:"hidden"}},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:11,padding:"10px 13px"}},u.default.createElement(s,{size:14,color:c.dim,style:{flexShrink:0}}),u.default.createElement("span",{style:{flex:1,fontSize:13,color:c.text,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},e.title),u.default.createElement("button",{onClick:()=>t(e),style:{background:"none",border:"none",color:c.later,fontSize:13,fontWeight:600,cursor:"pointer",padding:"4px 6px",flexShrink:0}},"Undo")),u.default.createElement("div",{style:{height:2,background:c.panelEdge}},u.default.createElement("div",{style:{height:"100%",width:n+"%",background:c.later,transition:"width .1s linear"}})))}function _s({message:e,onDownload:t,onDismiss:a}){return u.default.createElement("div",{style:{background:"#4a1f1c",border:`1px solid ${c.overdue}`,borderRadius:8,padding:"10px 13px",marginBottom:11,display:"flex",alignItems:"center",gap:11,flexWrap:"wrap"}},u.default.createElement(ve,{size:16,color:c.overdue,style:{flexShrink:0}}),u.default.createElement("span",{style:{color:"#f3d5d2",fontSize:12.5,flex:1,minWidth:170,lineHeight:1.45}},e),t&&u.default.createElement("button",{onClick:t,style:{background:"none",border:`1px solid ${c.overdue}`,color:"#f3d5d2",fontSize:12,padding:"5px 11px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:5,flexShrink:0}},u.default.createElement(ha,{size:12})," Download a copy"),a&&u.default.createElement("button",{onClick:a,"aria-label":"Dismiss",style:{background:"none",border:"none",color:"#f3d5d2",cursor:"pointer",padding:4,flexShrink:0}},u.default.createElement(be,{size:14})))}function fx({initial:e,onDone:t}){let[a,r]=(0,u.useState)(e&&e.owner||""),[o,l]=(0,u.useState)(e&&e.repo||"matrix-data"),[n,s]=(0,u.useState)(""),[d,i]=(0,u.useState)(!1),[x,I]=(0,u.useState)(""),h=async()=>{i(!0),I("");let L={owner:a.trim(),repo:o.trim(),token:n.trim(),branch:"main"};if(!L.owner||!L.repo||!L.token){I("All three fields are needed."),i(!1);return}let U=await Tp(L);if(i(!1),!U.ok){I(U.message);return}await wp(L),t(L)},y={color:c.dim,fontSize:12,display:"block",marginBottom:5},C={width:"100%",background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:14,padding:"10px 12px",borderRadius:7,outline:"none",boxSizing:"border-box",marginBottom:14};return u.default.createElement("div",{style:{background:c.bg,minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",padding:20,fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"}},u.default.createElement("div",{style:{width:"100%",maxWidth:420}},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:10,marginBottom:6}},u.default.createElement(po,{size:20,color:c.later}),u.default.createElement("h1",{style:{color:c.text,fontSize:20,fontWeight:600,margin:0}},"Connect your data")),u.default.createElement("p",{style:{color:c.dim,fontSize:13,lineHeight:1.55,marginTop:0,marginBottom:20}},"Your tasks live in a private GitHub repository. These details stay in this browser and are never sent anywhere except GitHub."),u.default.createElement("label",{style:y},"GitHub username"),u.default.createElement("input",{value:a,onChange:L=>r(L.target.value),placeholder:"your-username",autoCapitalize:"off",autoCorrect:"off",style:C}),u.default.createElement("label",{style:y},"Private repository name"),u.default.createElement("input",{value:o,onChange:L=>l(L.target.value),placeholder:"matrix-data",autoCapitalize:"off",autoCorrect:"off",style:C}),u.default.createElement("label",{style:y},"Access token"),u.default.createElement("input",{value:n,onChange:L=>s(L.target.value),onKeyDown:L=>L.key==="Enter"&&h(),placeholder:"github_pat_...",type:"password",autoCapitalize:"off",autoCorrect:"off",spellCheck:!1,style:C}),x&&u.default.createElement("div",{style:{display:"flex",gap:8,alignItems:"flex-start",marginBottom:14}},u.default.createElement(ve,{size:14,color:c.overdue,style:{flexShrink:0,marginTop:2}}),u.default.createElement("span",{style:{color:c.overdue,fontSize:12.5,lineHeight:1.5}},x)),u.default.createElement("button",{onClick:h,disabled:d,style:{width:"100%",background:d?c.field:"#3a6ea5",border:"none",color:"#fff",fontSize:15,fontWeight:600,padding:"12px",borderRadius:8,cursor:d?"default":"pointer"}},d?"Checking\u2026":"Connect"),u.default.createElement("p",{style:{color:c.dimmer,fontSize:11.5,lineHeight:1.55,marginTop:16}},"The token needs Contents read and write access on this one repository, and nothing else. You can revoke it at any time in GitHub settings.")))}function Ys(){let[e,t]=(0,u.useState)(Hs),[a,r]=(0,u.useState)(!1),[o,l]=(0,u.useState)(!1),[n,s]=(0,u.useState)(null),[d,i]=(0,u.useState)(!1),[x,I]=(0,u.useState)(!1),[h,y]=(0,u.useState)(null),[C,L]=(0,u.useState)(null),[U,p]=(0,u.useState)(null),[f,m]=(0,u.useState)(!1),[v,k]=(0,u.useState)(0),[D,T]=(0,u.useState)({}),[M,W]=(0,u.useState)([]),[z,we]=(0,u.useState)("or"),[It,ur]=(0,u.useState)(""),[Ze,q]=(0,u.useState)(!1),[Y,sr]=(0,u.useState)(null),[_e,Vp]=(0,u.useState)(!1),[Js,dr]=(0,u.useState)(null),[Zs,ed]=(0,u.useState)(!1),[Gp,td]=(0,u.useState)(!1),[ad,Co]=(0,u.useState)(!1),[jp,ya]=(0,u.useState)(null),[Sa,ir]=(0,u.useState)(null),[rd,$t]=(0,u.useState)(null),[Ca,Jl]=(0,u.useState)(""),[od,$p]=(0,u.useState)("q1"),[ld,Zl]=(0,u.useState)(""),[nd,en]=(0,u.useState)(0);Wh();let yt=(0,u.useRef)(e),tn=(0,u.useRef)(null),ud=(0,u.useRef)(null),sd=(0,u.useRef)(!1),an=(0,u.useRef)(null),vo=(0,u.useRef)(null),rn=(0,u.useRef)(null),fr=(0,u.useRef)(!1),on=(0,u.useRef)(!1),cr=(0,u.useRef)(null);(0,u.useEffect)(()=>{rn.current=n},[n]),(0,u.useEffect)(()=>{yt.current=e},[e]),(0,u.useEffect)(()=>{let g=()=>Vp(window.innerWidth<820);return g(),window.addEventListener("resize",g),()=>window.removeEventListener("resize",g)},[]);let ln=g=>({version:Gt,tags:g.tags||[],conflicts:g.conflicts||[],tasks:(g.tasks||[]).map(S=>({desc:"",updatedAt:ce(),...S}))});(0,u.useEffect)(()=>{(async()=>{let g=await Cp();g.ok||$t(g.error),g.data&&((g.data.version||1)>Gt?(t({...Hs,...g.data}),l(!0)):t(bs(Hs,ln(g.data))));let S=await vp();S&&S.token?s(S):i(!0),r(!0)})()},[]);let Xt=(0,u.useCallback)(async()=>{if(clearTimeout(tn.current),o)return;let g=await Os(yt.current);$t(g.ok?null:g.error||"unknown storage error")},[o]),Kt=(0,u.useCallback)(g=>{if(clearTimeout(tn.current),g){Xt();return}tn.current=setTimeout(Xt,Hh)},[Xt]);(0,u.useEffect)(()=>{if(a){if(!sd.current){sd.current=!0;return}Kt(!1)}},[e,a,Kt]),(0,u.useEffect)(()=>{let g=()=>{document.visibilityState==="hidden"&&Xt()};return document.addEventListener("visibilitychange",g),window.addEventListener("pagehide",Xt),()=>{document.removeEventListener("visibilitychange",g),window.removeEventListener("pagehide",Xt)}},[Xt]);let nn=!!(Js||Zs||Sa||ad),dd=(0,u.useRef)(nn);(0,u.useEffect)(()=>{dd.current=nn},[nn]);let id=g=>{if(g.kind==="auth"||g.kind==="missing"||g.kind==="corrupt"){y({hard:!0,message:g.message}),cr.current=null;return}cr.current||(cr.current=Date.now()),y({hard:Date.now()-cr.current>12e4,message:g.message})},fd=()=>{cr.current=null,y(null)},St=(0,u.useCallback)(async g=>{let S=rn.current;if(!S||o)return;I(!0);let P=await Kl(S);if(I(!1),!P.ok){id(P);return}if(fd(),vo.current=P.sha,p(Date.now()),!P.data){fr.current=!0;return}if((P.data.version||1)>Gt){l(!0);return}let F=bs(yt.current,ln(P.data));if(JSON.stringify(F)!==JSON.stringify(yt.current)){if(dd.current&&!(g&&g.force)){L(F);return}t(F),L(null),fr.current=!0,Kt(!0)}},[o,Kt]),va=(0,u.useCallback)(async()=>{let g=rn.current;if(!g||o||on.current||!fr.current)return;on.current=!0,I(!0);let S=await Rs(g,yt.current,vo.current,"Update tasks");if(!S.ok&&S.kind==="conflict"){let P=await Kl(g);if(P.ok&&P.data){let F=bs(yt.current,ln(P.data));t(F),yt.current=F,vo.current=P.sha,await Os(F),S=await Rs(g,F,P.sha,"Update tasks (merged)")}}if(on.current=!1,I(!1),!S.ok){id(S);return}fd(),vo.current=S.sha,fr.current=!1,m(!1),p(Date.now())},[o]),Xp=(0,u.useCallback)(g=>{fr.current=!0,m(!0),clearTimeout(ud.current),ud.current=setTimeout(va,g?400:Nh)},[va]);(0,u.useEffect)(()=>{let g=setInterval(()=>k(S=>S+1),2e4);return()=>clearInterval(g)},[]),(0,u.useEffect)(()=>{n&&a&&St()},[n,a,St]),(0,u.useEffect)(()=>{if(!n)return;let S=setInterval(()=>{document.visibilityState==="visible"&&St()},bh);return()=>clearInterval(S)},[n,St]),(0,u.useEffect)(()=>{let g=()=>{document.visibilityState==="hidden"&&va()},S=()=>{document.visibilityState==="visible"&&St()};return document.addEventListener("visibilitychange",g),document.addEventListener("visibilitychange",S),window.addEventListener("pagehide",va),()=>{document.removeEventListener("visibilitychange",g),document.removeEventListener("visibilitychange",S),window.removeEventListener("pagehide",va)}},[va,St]);let Kp=()=>{C&&(t(C),L(null),Kt(!0))},Qp=async()=>{await kp(),s(null),i(!0)},Ee=e.tasks,ke=(0,u.useMemo)(()=>e.tags.filter(g=>!g.deletedAt),[e.tags]),We=(0,u.useMemo)(()=>Object.fromEntries(ke.map(g=>[O(g.name),g])),[ke]),un=(0,u.useMemo)(()=>{let g=It.trim().toLowerCase(),S=M.map(O);return Ee.filter(P=>{if(P.deletedAt||P.done)return!1;if(S.length){let F=(P.tags||[]).map(O);if(!(z==="and"?S.every(pe=>F.includes(pe)):S.some(pe=>F.includes(pe))))return!1}return!(g&&!(P.title+" "+(P.desc||"")).toLowerCase().includes(g))})},[Ee,M,z,It]),{suggestions:Qt,invalid:cd}=Np(Ca,ke),Yp=qp(Ca,Zl);(0,u.useEffect)(()=>en(0),[Qt.length]);let sn=(0,u.useMemo)(()=>(Ca.match(/#([\w-]+)/g)||[]).map(g=>g.slice(1)),[Ca]),et=(g,S)=>{t(P=>g(P)),Kt(S),Xp(S)},dn=g=>S=>({...S,tasks:g(S.tasks)}),pr=(g,S,P)=>et(dn(F=>F.map(B=>B.id===g?{...B,...S,updatedAt:ce()}:B)),P),pd=(g,S)=>pr(g,{quad:S},!0),md=(g,S)=>pr(g,{title:S},!0),wo=g=>{let S=Ee.find(F=>F.id===g);if(!S)return;let P=!S.done;pr(g,{done:P,completedAt:P?ce():null},!0),ya(P?{kind:"complete",id:g,title:S.title,at:Date.now()}:null)},gd=g=>{pr(g,{done:!1,completedAt:null},!0),ya(null)},Jp=g=>{let S=Ee.find(P=>P.id===g);S&&(et(dn(P=>P.map(F=>F.id===g?{id:F.id,deletedAt:ce(),updatedAt:ce()}:F)),!0),ya({kind:"delete",id:g,title:S.title,at:Date.now(),snapshot:S}),dr(null))},hd=g=>{let S=Ee.find(P=>P.id===g);S&&ir({title:"Delete this task?",message:`"${S.title}" will be removed. You'll have ten seconds to undo.`,confirmLabel:"Delete",run:()=>Jp(g)})},Zp=g=>{g.kind==="delete"?et(dn(S=>S.map(P=>P.id===g.id?{...g.snapshot,updatedAt:ce()}:P)),!0):g.kind==="tag"?et(S=>({...S,tags:g.snapshot.tags,tasks:g.snapshot.tasks}),!0):gd(g.id),ya(null)},xd=g=>T(S=>({...S,[g]:!S[g]})),Ld=(g,S)=>{let P=String(g||"").trim().replace(/^#/,"");if(!P)return{ok:!1,error:"Tag name can't be empty."};if(!Op.test(P))return{ok:!1,error:"Letters, numbers and hyphens only."};let F=ke.find(B=>!B.deletedAt&&O(B.name)===O(P)&&O(B.name)!==S);return F?{ok:!1,error:`"${F.name}" already exists.`}:{ok:!0,name:P}},em=g=>{let S=Ld(g);return S.ok?(et(P=>{let F=P.tags.find(B=>B.deletedAt&&O(B.name)===O(S.name));return F?{...P,tags:P.tags.map(B=>B===F?{name:S.name,color:B.color,updatedAt:ce()}:B)}:{...P,tags:[...P.tags,{name:S.name,color:Io[P.tags.length%Io.length],updatedAt:ce()}]}},!0),{ok:!0}):S},tm=(g,S)=>{let P=Ld(S,O(g));return P.ok?P.name===g?{ok:!0}:(et(F=>({...F,tags:F.tags.map(B=>B.name===g?{...B,name:P.name,updatedAt:ce()}:B),tasks:F.tasks.map(B=>B.tags?{...B,tags:B.tags.map(pe=>O(pe)===O(g)?P.name:pe)}:B)}),!0),W(F=>F.map(B=>O(B)===O(g)?P.name:B)),{ok:!0}):P},am=(g,S)=>et(P=>({...P,tags:P.tags.map(F=>F.name===g?{...F,color:S,updatedAt:ce()}:F)}),!0),rm=g=>{let S=Ee.filter(F=>!F.deletedAt&&(F.tags||[]).some(B=>O(B)===O(g))).length,P={tags:e.tags,tasks:e.tasks};ir({title:`Delete the "${g}" tag?`,message:S===0?"No tasks are using it.":`${S} task${S===1?"":"s"} will lose this tag. You'll have ten seconds to undo.`,confirmLabel:"Delete tag",run:()=>{et(F=>({...F,tags:F.tags.map(B=>O(B.name)===O(g)?{name:B.name,color:B.color,deletedAt:ce(),updatedAt:ce()}:B),tasks:F.tasks.map(B=>B.tags?{...B,tags:B.tags.filter(pe=>O(pe)!==O(g)),updatedAt:(B.tags||[]).some(pe=>O(pe)===O(g))?ce():B.updatedAt}:B)}),!0),W(F=>F.filter(B=>O(B)!==O(g))),ya({kind:"tag",title:`Tag "${g}" deleted`,at:Date.now(),snapshot:P})}})},Id=(g,S,P)=>{let F=(g||"").trim();if(!F)return!1;let B=[],pe=qs(F),Bd=String(pe.date?pe.rest:F).replace(/#([\w-]+)/g,(Pe,mr)=>(B.push(mr),"")).replace(/\s+/g," ").trim();if(!Bd)return!1;!S&&pe.date&&(S=pe.date);let Ed=B.map(Pe=>We[O(Pe)]?We[O(Pe)].name:Pe),pn=[];return Ed.forEach(Pe=>{!We[O(Pe)]&&!pn.some(mr=>O(mr)===O(Pe))&&pn.push(Pe)}),et(Pe=>({...Pe,tags:[...Pe.tags,...pn.map((mr,sm)=>({name:mr,color:Io[(Pe.tags.length+sm)%Io.length],updatedAt:ce()}))],tasks:[...Pe.tasks,{id:_h(),title:Bd,quad:P,tags:Ed,due:S||null,desc:"",done:!1,completedAt:null,updatedAt:ce()}]}),!0),!0},yd=()=>{Id(Ca,ld,od)&&(Jl(""),Zl(""))},Sd=g=>{Jl(S=>S.replace(/#([\w-]*)$/,"#"+g.name+" ")),an.current&&an.current.focus()},Cd=new Date().toISOString().slice(0,10),vd=()=>Ep(`matrix-${Cd}.json`,JSON.stringify(yt.current,null,2),"application/json"),om=()=>Ep(`matrix-completed-${Cd}.csv`,ex(Ee),"text/csv"),lm=g=>{let S=new FileReader;S.onload=()=>{let P;try{P=JSON.parse(String(S.result))}catch{$t("that file isn't valid JSON");return}if(!P||!Array.isArray(P.tasks)){$t("that file doesn't look like a matrix export");return}if((P.version||1)>Gt){$t("that file was written by a newer version of the app");return}ir({title:"Replace everything?",message:`This replaces your ${Ee.length} current record${Ee.length===1?"":"s"} with ${P.tasks.length} from the file. Export first if you want a copy.`,confirmLabel:"Replace",run:()=>{t(Ws({version:Gt,tags:P.tags||[],conflicts:P.conflicts||[],tasks:P.tasks.map(F=>({desc:"",updatedAt:ce(),...F}))})),Kt(!0),Co(!1)}})},S.onerror=()=>$t("couldn't read that file"),S.readAsText(g)},nm=()=>et(g=>Ws(g),!0),wd=Ee.find(g=>g.id===Js&&!g.deletedAt)||null,um=(0,u.useMemo)(()=>Jh(e),[e]),fn={background:c.field,border:`1px solid ${c.panelEdge}`,color:c.dim,fontSize:12,padding:"7px 11px",borderRadius:6,cursor:"pointer",display:"flex",alignItems:"center",gap:5},cn={background:c.field,border:`1px solid ${c.panelEdge}`,color:c.text,fontSize:13,padding:"9px 11px",borderRadius:6,outline:"none"},Yt={background:c.field,border:"none",color:c.dim,borderRadius:"50%",width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",position:"relative",flexShrink:0},wa=Y?So[Y]:null;if(a&&d&&!n)return u.default.createElement(fx,{initial:n,onDone:g=>{s(g),i(!1)}});let kd=u.default.createElement(u.default.Fragment,null,o&&u.default.createElement(_s,{message:"This data was written by a newer version of the app. Editing is disabled \u2014 refresh the page to update."}),rd&&u.default.createElement(_s,{message:`Couldn't save your changes (${rd}). Anything you do now may be lost when this tab closes.`,onDownload:vd,onDismiss:()=>$t(null)}),h&&h.hard&&u.default.createElement(_s,{message:`Not syncing with GitHub \u2014 ${h.message}. Your changes are saved on this device only.`,onDismiss:()=>y(null)}),C&&u.default.createElement("div",{style:{background:"#1c3348",border:`1px solid ${c.later}`,borderRadius:8,padding:"9px 13px",marginBottom:11,display:"flex",alignItems:"center",gap:11,flexWrap:"wrap"}},u.default.createElement(xa,{size:15,color:c.later,style:{flexShrink:0}}),u.default.createElement("span",{style:{color:"#cfe4f5",fontSize:12.5,flex:1,minWidth:150}},"Changes from another device are ready."),u.default.createElement("button",{onClick:Kp,style:{background:c.later,border:"none",color:"#fff",fontSize:12,fontWeight:600,padding:"6px 13px",borderRadius:6,cursor:"pointer"}},"Apply"))),Pd=u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,flexWrap:_e?"nowrap":"wrap",overflowX:_e?"auto":"visible",paddingBottom:_e?3:0}},u.default.createElement(co,{size:12,color:c.dimmer,style:{flexShrink:0}}),ke.map(g=>{let S=M.includes(g.name);return u.default.createElement(ut,{key:g.name,tag:g,active:S,dim:M.length>0&&!S,onClick:()=>W(P=>S?P.filter(F=>F!==g.name):[...P,g.name])})}),M.length>1&&u.default.createElement("button",{onClick:()=>we(g=>g==="or"?"and":"or"),title:z==="or"?"Matching any selected tag":"Matching every selected tag",style:{...fn,padding:"2px 9px",fontSize:11,flexShrink:0,color:c.later,borderColor:c.later}},z==="or"?"ANY":"ALL"),M.length>0&&u.default.createElement("button",{onClick:()=>W([]),"aria-label":"Clear filters",style:{...fn,padding:"3px 8px",flexShrink:0}},u.default.createElement(be,{size:11}))),Dd=Ze?u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:6,flex:_e?1:"0 1 260px"}},u.default.createElement("input",{value:It,autoFocus:!0,onChange:g=>ur(g.target.value),onKeyDown:g=>{g.key==="Escape"&&(ur(""),q(!1))},placeholder:"Search titles and descriptions",style:{...cn,flex:1,minWidth:0,fontSize:13,padding:"7px 10px"}}),u.default.createElement("button",{onClick:()=>{ur(""),q(!1)},"aria-label":"Close search",style:{...Yt,width:30,height:30}},u.default.createElement(be,{size:14}))):u.default.createElement("button",{onClick:()=>q(!0),"aria-label":"Search",style:Yt},u.default.createElement(lr,{size:15}),It&&u.default.createElement("span",{style:{position:"absolute",top:4,right:4,width:6,height:6,borderRadius:"50%",background:c.later}})),Ad=(()=>{let g,S;return n?x?(g="Syncing\u2026",S=c.later):h?(g="Not synced \u2014 "+h.message,S=h.hard?c.overdue:c.soon):f?(g="Not saved yet\u2026",S=c.soon):(g="Synced "+Xh(U),S=c.dimmer):(g="Not connected",S=c.dimmer),u.default.createElement("span",{onClick:()=>St({force:!0}),title:"Tap to sync now",style:{color:S,fontSize:11.5,cursor:"pointer",whiteSpace:"nowrap",display:"inline-flex",alignItems:"center",gap:5}},f&&!x?u.default.createElement(rr,{size:11}):x?u.default.createElement(xa,{size:11}):null,g)})(),Td=u.default.createElement("button",{onClick:()=>St({force:!0}),style:Yt,title:h?h.message:U?"Last synced "+new Date(U).toLocaleTimeString():"Not synced yet","aria-label":"Sync now"},x?u.default.createElement(xa,{size:15,color:c.later}):h?u.default.createElement(fo,{size:15,color:h.hard?c.overdue:c.soon}):u.default.createElement(rr,{size:15})),Md=u.default.createElement("button",{onClick:()=>td(!0),"aria-label":"Completed tasks",title:"Completed tasks",style:Yt},u.default.createElement(Lt,{size:15})),Fd=u.default.createElement(u.default.Fragment,null,wd&&u.default.createElement(rx,{task:wd,tags:ke,tagMap:We,isMobile:_e,readOnly:o,onClose:()=>dr(null),onPatch:pr,onDelete:hd,onToggle:wo}),Gp&&u.default.createElement(sx,{tasks:Ee,tagMap:We,isMobile:_e,onRestore:gd,onDelete:hd,onClose:()=>td(!1)}),ad&&u.default.createElement(dx,{tags:ke,tasks:Ee,conflicts:e.conflicts||[],isMobile:_e,onClose:()=>Co(!1),onAddTag:em,onRenameTag:tm,onRecolour:am,onDeleteTag:rm,onExportJson:vd,onExportCsv:om,onImport:lm,onForcePurge:nm,purgeInfo:um,cfg:n,onDisconnect:Qp}),Zs&&u.default.createElement(ox,{tags:ke,tagMap:We,defaultQuad:Y||"q1",isMobile:_e,onClose:()=>ed(!1),onAdd:Id}),Sa&&u.default.createElement(ax,{title:Sa.title,message:Sa.message,confirmLabel:Sa.confirmLabel,isMobile:_e,onCancel:()=>ir(null),onConfirm:()=>{Sa.run(),ir(null)}}),u.default.createElement(ix,{undo:jp,onUndo:Zp,onExpire:()=>ya(null),isMobile:_e}));return _e?u.default.createElement("div",{style:{background:c.bg,height:"100dvh",display:"flex",flexDirection:"column",padding:10,boxSizing:"border-box",overflow:"hidden",fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"}},u.default.createElement("div",{style:{display:"flex",alignItems:"center",gap:7,paddingBottom:10,flexShrink:0}},wa&&!Ze&&u.default.createElement("button",{onClick:()=>sr(null),"aria-label":"Back to grid",style:{...Yt,background:"none"}},u.default.createElement(io,{size:19})),!Ze&&u.default.createElement("h1",{style:{color:c.text,fontSize:17,fontWeight:600,margin:0,flex:1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},wa?wa.label:"Eisenhower Matrix"),Dd,!Ze&&Td,!Ze&&Md,!Ze&&u.default.createElement("button",{onClick:()=>Co(!0),"aria-label":"Settings",style:Yt},u.default.createElement(La,{size:15}))),u.default.createElement("div",{style:{flexShrink:0}},kd),u.default.createElement("div",{style:{flexShrink:0,display:"flex",alignItems:"center",gap:10,paddingBottom:9,minWidth:0}},ke.length>0&&u.default.createElement("div",{style:{flex:1,minWidth:0}},Pd),u.default.createElement("div",{style:{flexShrink:0,marginLeft:ke.length?0:"auto"}},Ad)),wa?u.default.createElement("div",{style:{flex:1,minHeight:0,display:"flex"}},u.default.createElement(zp,{q:wa,tasks:un.filter(g=>g.quad===wa.id),tags:ke,tagMap:We,collapsed:D,toggleGroup:xd,onToggle:wo,onDrop:pd,onRename:md,onOpen:dr,isMobile:!0,readOnly:o,fill:!0})):u.default.createElement("div",{style:{flex:1,minHeight:0,display:"grid",gridTemplateColumns:"1fr 1fr",gridTemplateRows:"1fr 1fr",gap:8}},Ia.map(g=>u.default.createElement(ux,{key:g.id,q:g,tasks:un.filter(S=>S.quad===g.id),tagMap:We,onToggle:wo,onOpen:dr,onFocus:sr}))),!o&&u.default.createElement("button",{onClick:()=>ed(!0),"aria-label":"Add task",style:{position:"fixed",right:18,bottom:22,width:56,height:56,borderRadius:"50%",background:"#e07b39",border:"none",color:"#fff",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"0 6px 20px rgba(0,0,0,.5)",zIndex:50}},u.default.createElement(Wt,{size:27,strokeWidth:2.5})),Fd):u.default.createElement("div",{style:{background:c.bg,height:"100dvh",padding:20,boxSizing:"border-box",display:"flex",flexDirection:"column",overflow:"hidden",fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"}},u.default.createElement("div",{style:{maxWidth:1500,margin:"0 auto",width:"100%",flex:1,minHeight:0,display:"flex",flexDirection:"column"}},u.default.createElement("div",{style:{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14,flexWrap:"wrap",gap:10,flexShrink:0}},u.default.createElement("h1",{style:{color:c.text,fontSize:23,fontWeight:600,margin:0}},"Eisenhower Matrix"),u.default.createElement("div",{style:{display:"flex",gap:8,alignItems:"center"}},Dd,Td,Md,u.default.createElement("button",{onClick:()=>Co(!0),"aria-label":"Settings",style:Yt},u.default.createElement(La,{size:15})))),kd,ke.length>0&&u.default.createElement("div",{style:{marginBottom:13,flexShrink:0}},Pd),u.default.createElement("div",{style:{flex:1,minHeight:0,display:"grid",gridTemplateColumns:"1fr 1fr",gridTemplateRows:"1fr 1fr",gap:13}},Ia.map(g=>u.default.createElement(zp,{key:g.id,q:g,tasks:un.filter(S=>S.quad===g.id),tags:ke,tagMap:We,collapsed:D,toggleGroup:xd,onToggle:wo,onDrop:pd,onRename:md,onOpen:dr,isMobile:!1,readOnly:o,fill:!0}))),!o&&u.default.createElement("div",{style:{marginTop:13,background:c.panel,border:`1px solid ${c.panelEdge}`,borderRadius:9,padding:10,flexShrink:0}},u.default.createElement("div",{style:{display:"flex",gap:7,flexWrap:"wrap"}},u.default.createElement("div",{style:{position:"relative",flex:1,minWidth:200}},u.default.createElement("input",{ref:an,value:Ca,onChange:g=>Jl(g.target.value),onKeyDown:g=>{if(Qt.length){if(g.key==="ArrowDown"){g.preventDefault(),en(S=>(S+1)%Qt.length);return}if(g.key==="ArrowUp"){g.preventDefault(),en(S=>(S-1+Qt.length)%Qt.length);return}if(g.key==="Enter"||g.key==="Tab"){g.preventDefault(),Sd(Qt[nd]);return}}g.key==="Enter"&&yd()},placeholder:"Add a task \u2014 # to tag, ! for a date",style:{...cn,width:"100%",fontSize:13.5,boxSizing:"border-box"}}),u.default.createElement(bp,{suggestions:Qt,index:nd,onPick:Sd,above:!0})),u.default.createElement("input",{type:"date",value:ld,onChange:g=>Zl(g.target.value),style:{...cn,color:c.dim,fontSize:12.5}}),u.default.createElement(Qs,{value:od,onChange:$p,above:!0,style:{width:210}}),u.default.createElement("button",{onClick:yd,style:{...fn,background:"#3a3a3a",color:c.text,padding:"9px 15px"}},u.default.createElement(Wt,{size:13})," Add")),cd.length>0&&u.default.createElement("div",{style:{color:c.soon,fontSize:11.5,marginTop:8,display:"flex",alignItems:"center",gap:6}},u.default.createElement(ve,{size:12}),'"',cd[0],`" isn't a valid tag \u2014 letters, numbers and hyphens only.`),u.default.createElement(Hp,{parsed:Yp}),sn.length>0&&u.default.createElement("div",{style:{display:"flex",gap:6,marginTop:9,alignItems:"center",flexWrap:"wrap"}},u.default.createElement("span",{style:{fontSize:11,color:c.dimmer}},"Tags on this task"),sn.map((g,S)=>u.default.createElement(ut,{key:g+S,tag:We[O(g)]||{name:g,color:"#4a4a4a"}})),sn.some(g=>!We[O(g)])&&u.default.createElement("span",{style:{fontSize:11,color:c.dimmer}},"\xB7 grey ones are new"))),u.default.createElement("div",{style:{marginTop:7,flexShrink:0,display:"flex",alignItems:"center",justifyContent:"center",gap:10,flexWrap:"wrap"}},u.default.createElement("span",{style:{color:c.dimmer,fontSize:11}},"Click a task to open it \xB7 double-click to rename \xB7 drag between quadrants"),u.default.createElement("span",{style:{color:c.panelEdge}},"|"),Ad)),Fd)}(0,Wp.createRoot)(document.getElementById("root")).render(_p.default.createElement(Ys,null));})();
-/*! Bundled license information:
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    try {
+      return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+    } catch (e) {
+      throw mod = 0, e;
+    }
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
 
-react/cjs/react.production.min.js:
-  (**
-   * @license React
-   * react.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
+  // node_modules/react/cjs/react.production.min.js
+  var require_react_production_min = __commonJS({
+    "node_modules/react/cjs/react.production.min.js"(exports) {
+      "use strict";
+      var l = /* @__PURE__ */ Symbol.for("react.element");
+      var n = /* @__PURE__ */ Symbol.for("react.portal");
+      var p = /* @__PURE__ */ Symbol.for("react.fragment");
+      var q = /* @__PURE__ */ Symbol.for("react.strict_mode");
+      var r = /* @__PURE__ */ Symbol.for("react.profiler");
+      var t = /* @__PURE__ */ Symbol.for("react.provider");
+      var u = /* @__PURE__ */ Symbol.for("react.context");
+      var v = /* @__PURE__ */ Symbol.for("react.forward_ref");
+      var w = /* @__PURE__ */ Symbol.for("react.suspense");
+      var x = /* @__PURE__ */ Symbol.for("react.memo");
+      var y = /* @__PURE__ */ Symbol.for("react.lazy");
+      var z = Symbol.iterator;
+      function A(a) {
+        if (null === a || "object" !== typeof a) return null;
+        a = z && a[z] || a["@@iterator"];
+        return "function" === typeof a ? a : null;
+      }
+      var B = { isMounted: function() {
+        return false;
+      }, enqueueForceUpdate: function() {
+      }, enqueueReplaceState: function() {
+      }, enqueueSetState: function() {
+      } };
+      var C2 = Object.assign;
+      var D = {};
+      function E(a, b, e) {
+        this.props = a;
+        this.context = b;
+        this.refs = D;
+        this.updater = e || B;
+      }
+      E.prototype.isReactComponent = {};
+      E.prototype.setState = function(a, b) {
+        if ("object" !== typeof a && "function" !== typeof a && null != a) throw Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");
+        this.updater.enqueueSetState(this, a, b, "setState");
+      };
+      E.prototype.forceUpdate = function(a) {
+        this.updater.enqueueForceUpdate(this, a, "forceUpdate");
+      };
+      function F() {
+      }
+      F.prototype = E.prototype;
+      function G(a, b, e) {
+        this.props = a;
+        this.context = b;
+        this.refs = D;
+        this.updater = e || B;
+      }
+      var H = G.prototype = new F();
+      H.constructor = G;
+      C2(H, E.prototype);
+      H.isPureReactComponent = true;
+      var I = Array.isArray;
+      var J = Object.prototype.hasOwnProperty;
+      var K = { current: null };
+      var L = { key: true, ref: true, __self: true, __source: true };
+      function M(a, b, e) {
+        var d, c = {}, k = null, h = null;
+        if (null != b) for (d in void 0 !== b.ref && (h = b.ref), void 0 !== b.key && (k = "" + b.key), b) J.call(b, d) && !L.hasOwnProperty(d) && (c[d] = b[d]);
+        var g = arguments.length - 2;
+        if (1 === g) c.children = e;
+        else if (1 < g) {
+          for (var f = Array(g), m = 0; m < g; m++) f[m] = arguments[m + 2];
+          c.children = f;
+        }
+        if (a && a.defaultProps) for (d in g = a.defaultProps, g) void 0 === c[d] && (c[d] = g[d]);
+        return { $$typeof: l, type: a, key: k, ref: h, props: c, _owner: K.current };
+      }
+      function N(a, b) {
+        return { $$typeof: l, type: a.type, key: b, ref: a.ref, props: a.props, _owner: a._owner };
+      }
+      function O(a) {
+        return "object" === typeof a && null !== a && a.$$typeof === l;
+      }
+      function escape(a) {
+        var b = { "=": "=0", ":": "=2" };
+        return "$" + a.replace(/[=:]/g, function(a2) {
+          return b[a2];
+        });
+      }
+      var P = /\/+/g;
+      function Q(a, b) {
+        return "object" === typeof a && null !== a && null != a.key ? escape("" + a.key) : b.toString(36);
+      }
+      function R(a, b, e, d, c) {
+        var k = typeof a;
+        if ("undefined" === k || "boolean" === k) a = null;
+        var h = false;
+        if (null === a) h = true;
+        else switch (k) {
+          case "string":
+          case "number":
+            h = true;
+            break;
+          case "object":
+            switch (a.$$typeof) {
+              case l:
+              case n:
+                h = true;
+            }
+        }
+        if (h) return h = a, c = c(h), a = "" === d ? "." + Q(h, 0) : d, I(c) ? (e = "", null != a && (e = a.replace(P, "$&/") + "/"), R(c, b, e, "", function(a2) {
+          return a2;
+        })) : null != c && (O(c) && (c = N(c, e + (!c.key || h && h.key === c.key ? "" : ("" + c.key).replace(P, "$&/") + "/") + a)), b.push(c)), 1;
+        h = 0;
+        d = "" === d ? "." : d + ":";
+        if (I(a)) for (var g = 0; g < a.length; g++) {
+          k = a[g];
+          var f = d + Q(k, g);
+          h += R(k, b, e, f, c);
+        }
+        else if (f = A(a), "function" === typeof f) for (a = f.call(a), g = 0; !(k = a.next()).done; ) k = k.value, f = d + Q(k, g++), h += R(k, b, e, f, c);
+        else if ("object" === k) throw b = String(a), Error("Objects are not valid as a React child (found: " + ("[object Object]" === b ? "object with keys {" + Object.keys(a).join(", ") + "}" : b) + "). If you meant to render a collection of children, use an array instead.");
+        return h;
+      }
+      function S(a, b, e) {
+        if (null == a) return a;
+        var d = [], c = 0;
+        R(a, d, "", "", function(a2) {
+          return b.call(e, a2, c++);
+        });
+        return d;
+      }
+      function T(a) {
+        if (-1 === a._status) {
+          var b = a._result;
+          b = b();
+          b.then(function(b2) {
+            if (0 === a._status || -1 === a._status) a._status = 1, a._result = b2;
+          }, function(b2) {
+            if (0 === a._status || -1 === a._status) a._status = 2, a._result = b2;
+          });
+          -1 === a._status && (a._status = 0, a._result = b);
+        }
+        if (1 === a._status) return a._result.default;
+        throw a._result;
+      }
+      var U = { current: null };
+      var V = { transition: null };
+      var W = { ReactCurrentDispatcher: U, ReactCurrentBatchConfig: V, ReactCurrentOwner: K };
+      function X2() {
+        throw Error("act(...) is not supported in production builds of React.");
+      }
+      exports.Children = { map: S, forEach: function(a, b, e) {
+        S(a, function() {
+          b.apply(this, arguments);
+        }, e);
+      }, count: function(a) {
+        var b = 0;
+        S(a, function() {
+          b++;
+        });
+        return b;
+      }, toArray: function(a) {
+        return S(a, function(a2) {
+          return a2;
+        }) || [];
+      }, only: function(a) {
+        if (!O(a)) throw Error("React.Children.only expected to receive a single React element child.");
+        return a;
+      } };
+      exports.Component = E;
+      exports.Fragment = p;
+      exports.Profiler = r;
+      exports.PureComponent = G;
+      exports.StrictMode = q;
+      exports.Suspense = w;
+      exports.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = W;
+      exports.act = X2;
+      exports.cloneElement = function(a, b, e) {
+        if (null === a || void 0 === a) throw Error("React.cloneElement(...): The argument must be a React element, but you passed " + a + ".");
+        var d = C2({}, a.props), c = a.key, k = a.ref, h = a._owner;
+        if (null != b) {
+          void 0 !== b.ref && (k = b.ref, h = K.current);
+          void 0 !== b.key && (c = "" + b.key);
+          if (a.type && a.type.defaultProps) var g = a.type.defaultProps;
+          for (f in b) J.call(b, f) && !L.hasOwnProperty(f) && (d[f] = void 0 === b[f] && void 0 !== g ? g[f] : b[f]);
+        }
+        var f = arguments.length - 2;
+        if (1 === f) d.children = e;
+        else if (1 < f) {
+          g = Array(f);
+          for (var m = 0; m < f; m++) g[m] = arguments[m + 2];
+          d.children = g;
+        }
+        return { $$typeof: l, type: a.type, key: c, ref: k, props: d, _owner: h };
+      };
+      exports.createContext = function(a) {
+        a = { $$typeof: u, _currentValue: a, _currentValue2: a, _threadCount: 0, Provider: null, Consumer: null, _defaultValue: null, _globalName: null };
+        a.Provider = { $$typeof: t, _context: a };
+        return a.Consumer = a;
+      };
+      exports.createElement = M;
+      exports.createFactory = function(a) {
+        var b = M.bind(null, a);
+        b.type = a;
+        return b;
+      };
+      exports.createRef = function() {
+        return { current: null };
+      };
+      exports.forwardRef = function(a) {
+        return { $$typeof: v, render: a };
+      };
+      exports.isValidElement = O;
+      exports.lazy = function(a) {
+        return { $$typeof: y, _payload: { _status: -1, _result: a }, _init: T };
+      };
+      exports.memo = function(a, b) {
+        return { $$typeof: x, type: a, compare: void 0 === b ? null : b };
+      };
+      exports.startTransition = function(a) {
+        var b = V.transition;
+        V.transition = {};
+        try {
+          a();
+        } finally {
+          V.transition = b;
+        }
+      };
+      exports.unstable_act = X2;
+      exports.useCallback = function(a, b) {
+        return U.current.useCallback(a, b);
+      };
+      exports.useContext = function(a) {
+        return U.current.useContext(a);
+      };
+      exports.useDebugValue = function() {
+      };
+      exports.useDeferredValue = function(a) {
+        return U.current.useDeferredValue(a);
+      };
+      exports.useEffect = function(a, b) {
+        return U.current.useEffect(a, b);
+      };
+      exports.useId = function() {
+        return U.current.useId();
+      };
+      exports.useImperativeHandle = function(a, b, e) {
+        return U.current.useImperativeHandle(a, b, e);
+      };
+      exports.useInsertionEffect = function(a, b) {
+        return U.current.useInsertionEffect(a, b);
+      };
+      exports.useLayoutEffect = function(a, b) {
+        return U.current.useLayoutEffect(a, b);
+      };
+      exports.useMemo = function(a, b) {
+        return U.current.useMemo(a, b);
+      };
+      exports.useReducer = function(a, b, e) {
+        return U.current.useReducer(a, b, e);
+      };
+      exports.useRef = function(a) {
+        return U.current.useRef(a);
+      };
+      exports.useState = function(a) {
+        return U.current.useState(a);
+      };
+      exports.useSyncExternalStore = function(a, b, e) {
+        return U.current.useSyncExternalStore(a, b, e);
+      };
+      exports.useTransition = function() {
+        return U.current.useTransition();
+      };
+      exports.version = "18.3.1";
+    }
+  });
 
-scheduler/cjs/scheduler.production.min.js:
-  (**
-   * @license React
-   * scheduler.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
+  // node_modules/react/index.js
+  var require_react = __commonJS({
+    "node_modules/react/index.js"(exports, module) {
+      "use strict";
+      if (true) {
+        module.exports = require_react_production_min();
+      } else {
+        module.exports = null;
+      }
+    }
+  });
 
-react-dom/cjs/react-dom.production.min.js:
-  (**
-   * @license React
-   * react-dom.production.min.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
+  // node_modules/scheduler/cjs/scheduler.production.min.js
+  var require_scheduler_production_min = __commonJS({
+    "node_modules/scheduler/cjs/scheduler.production.min.js"(exports) {
+      "use strict";
+      function f(a, b) {
+        var c = a.length;
+        a.push(b);
+        a: for (; 0 < c; ) {
+          var d = c - 1 >>> 1, e = a[d];
+          if (0 < g(e, b)) a[d] = b, a[c] = e, c = d;
+          else break a;
+        }
+      }
+      function h(a) {
+        return 0 === a.length ? null : a[0];
+      }
+      function k(a) {
+        if (0 === a.length) return null;
+        var b = a[0], c = a.pop();
+        if (c !== b) {
+          a[0] = c;
+          a: for (var d = 0, e = a.length, w = e >>> 1; d < w; ) {
+            var m = 2 * (d + 1) - 1, C2 = a[m], n = m + 1, x = a[n];
+            if (0 > g(C2, c)) n < e && 0 > g(x, C2) ? (a[d] = x, a[n] = c, d = n) : (a[d] = C2, a[m] = c, d = m);
+            else if (n < e && 0 > g(x, c)) a[d] = x, a[n] = c, d = n;
+            else break a;
+          }
+        }
+        return b;
+      }
+      function g(a, b) {
+        var c = a.sortIndex - b.sortIndex;
+        return 0 !== c ? c : a.id - b.id;
+      }
+      if ("object" === typeof performance && "function" === typeof performance.now) {
+        l = performance;
+        exports.unstable_now = function() {
+          return l.now();
+        };
+      } else {
+        p = Date, q = p.now();
+        exports.unstable_now = function() {
+          return p.now() - q;
+        };
+      }
+      var l;
+      var p;
+      var q;
+      var r = [];
+      var t = [];
+      var u = 1;
+      var v = null;
+      var y = 3;
+      var z = false;
+      var A = false;
+      var B = false;
+      var D = "function" === typeof setTimeout ? setTimeout : null;
+      var E = "function" === typeof clearTimeout ? clearTimeout : null;
+      var F = "undefined" !== typeof setImmediate ? setImmediate : null;
+      "undefined" !== typeof navigator && void 0 !== navigator.scheduling && void 0 !== navigator.scheduling.isInputPending && navigator.scheduling.isInputPending.bind(navigator.scheduling);
+      function G(a) {
+        for (var b = h(t); null !== b; ) {
+          if (null === b.callback) k(t);
+          else if (b.startTime <= a) k(t), b.sortIndex = b.expirationTime, f(r, b);
+          else break;
+          b = h(t);
+        }
+      }
+      function H(a) {
+        B = false;
+        G(a);
+        if (!A) if (null !== h(r)) A = true, I(J);
+        else {
+          var b = h(t);
+          null !== b && K(H, b.startTime - a);
+        }
+      }
+      function J(a, b) {
+        A = false;
+        B && (B = false, E(L), L = -1);
+        z = true;
+        var c = y;
+        try {
+          G(b);
+          for (v = h(r); null !== v && (!(v.expirationTime > b) || a && !M()); ) {
+            var d = v.callback;
+            if ("function" === typeof d) {
+              v.callback = null;
+              y = v.priorityLevel;
+              var e = d(v.expirationTime <= b);
+              b = exports.unstable_now();
+              "function" === typeof e ? v.callback = e : v === h(r) && k(r);
+              G(b);
+            } else k(r);
+            v = h(r);
+          }
+          if (null !== v) var w = true;
+          else {
+            var m = h(t);
+            null !== m && K(H, m.startTime - b);
+            w = false;
+          }
+          return w;
+        } finally {
+          v = null, y = c, z = false;
+        }
+      }
+      var N = false;
+      var O = null;
+      var L = -1;
+      var P = 5;
+      var Q = -1;
+      function M() {
+        return exports.unstable_now() - Q < P ? false : true;
+      }
+      function R() {
+        if (null !== O) {
+          var a = exports.unstable_now();
+          Q = a;
+          var b = true;
+          try {
+            b = O(true, a);
+          } finally {
+            b ? S() : (N = false, O = null);
+          }
+        } else N = false;
+      }
+      var S;
+      if ("function" === typeof F) S = function() {
+        F(R);
+      };
+      else if ("undefined" !== typeof MessageChannel) {
+        T = new MessageChannel(), U = T.port2;
+        T.port1.onmessage = R;
+        S = function() {
+          U.postMessage(null);
+        };
+      } else S = function() {
+        D(R, 0);
+      };
+      var T;
+      var U;
+      function I(a) {
+        O = a;
+        N || (N = true, S());
+      }
+      function K(a, b) {
+        L = D(function() {
+          a(exports.unstable_now());
+        }, b);
+      }
+      exports.unstable_IdlePriority = 5;
+      exports.unstable_ImmediatePriority = 1;
+      exports.unstable_LowPriority = 4;
+      exports.unstable_NormalPriority = 3;
+      exports.unstable_Profiling = null;
+      exports.unstable_UserBlockingPriority = 2;
+      exports.unstable_cancelCallback = function(a) {
+        a.callback = null;
+      };
+      exports.unstable_continueExecution = function() {
+        A || z || (A = true, I(J));
+      };
+      exports.unstable_forceFrameRate = function(a) {
+        0 > a || 125 < a ? console.error("forceFrameRate takes a positive int between 0 and 125, forcing frame rates higher than 125 fps is not supported") : P = 0 < a ? Math.floor(1e3 / a) : 5;
+      };
+      exports.unstable_getCurrentPriorityLevel = function() {
+        return y;
+      };
+      exports.unstable_getFirstCallbackNode = function() {
+        return h(r);
+      };
+      exports.unstable_next = function(a) {
+        switch (y) {
+          case 1:
+          case 2:
+          case 3:
+            var b = 3;
+            break;
+          default:
+            b = y;
+        }
+        var c = y;
+        y = b;
+        try {
+          return a();
+        } finally {
+          y = c;
+        }
+      };
+      exports.unstable_pauseExecution = function() {
+      };
+      exports.unstable_requestPaint = function() {
+      };
+      exports.unstable_runWithPriority = function(a, b) {
+        switch (a) {
+          case 1:
+          case 2:
+          case 3:
+          case 4:
+          case 5:
+            break;
+          default:
+            a = 3;
+        }
+        var c = y;
+        y = a;
+        try {
+          return b();
+        } finally {
+          y = c;
+        }
+      };
+      exports.unstable_scheduleCallback = function(a, b, c) {
+        var d = exports.unstable_now();
+        "object" === typeof c && null !== c ? (c = c.delay, c = "number" === typeof c && 0 < c ? d + c : d) : c = d;
+        switch (a) {
+          case 1:
+            var e = -1;
+            break;
+          case 2:
+            e = 250;
+            break;
+          case 5:
+            e = 1073741823;
+            break;
+          case 4:
+            e = 1e4;
+            break;
+          default:
+            e = 5e3;
+        }
+        e = c + e;
+        a = { id: u++, callback: b, priorityLevel: a, startTime: c, expirationTime: e, sortIndex: -1 };
+        c > d ? (a.sortIndex = c, f(t, a), null === h(r) && a === h(t) && (B ? (E(L), L = -1) : B = true, K(H, c - d))) : (a.sortIndex = e, f(r, a), A || z || (A = true, I(J)));
+        return a;
+      };
+      exports.unstable_shouldYield = M;
+      exports.unstable_wrapCallback = function(a) {
+        var b = y;
+        return function() {
+          var c = y;
+          y = b;
+          try {
+            return a.apply(this, arguments);
+          } finally {
+            y = c;
+          }
+        };
+      };
+    }
+  });
 
-lucide-react/dist/esm/shared/src/utils.js:
-lucide-react/dist/esm/defaultAttributes.js:
-lucide-react/dist/esm/Icon.js:
-lucide-react/dist/esm/createLucideIcon.js:
-lucide-react/dist/esm/icons/arrow-left.js:
-lucide-react/dist/esm/icons/calendar.js:
-lucide-react/dist/esm/icons/check.js:
-lucide-react/dist/esm/icons/chevron-right.js:
-lucide-react/dist/esm/icons/circle-check.js:
-lucide-react/dist/esm/icons/cloud-off.js:
-lucide-react/dist/esm/icons/cloud.js:
-lucide-react/dist/esm/icons/download.js:
-lucide-react/dist/esm/icons/file-text.js:
-lucide-react/dist/esm/icons/filter.js:
-lucide-react/dist/esm/icons/key-round.js:
-lucide-react/dist/esm/icons/log-out.js:
-lucide-react/dist/esm/icons/pencil.js:
-lucide-react/dist/esm/icons/plus.js:
-lucide-react/dist/esm/icons/refresh-cw.js:
-lucide-react/dist/esm/icons/rotate-ccw.js:
-lucide-react/dist/esm/icons/search.js:
-lucide-react/dist/esm/icons/settings-2.js:
-lucide-react/dist/esm/icons/trash-2.js:
-lucide-react/dist/esm/icons/triangle-alert.js:
-lucide-react/dist/esm/icons/upload.js:
-lucide-react/dist/esm/icons/x.js:
-lucide-react/dist/esm/lucide-react.js:
-  (**
-   * @license lucide-react v0.383.0 - ISC
-   *
-   * This source code is licensed under the ISC license.
-   * See the LICENSE file in the root directory of this source tree.
-   *)
-*/
+  // node_modules/scheduler/index.js
+  var require_scheduler = __commonJS({
+    "node_modules/scheduler/index.js"(exports, module) {
+      "use strict";
+      if (true) {
+        module.exports = require_scheduler_production_min();
+      } else {
+        module.exports = null;
+      }
+    }
+  });
+
+  // node_modules/react-dom/cjs/react-dom.production.min.js
+  var require_react_dom_production_min = __commonJS({
+    "node_modules/react-dom/cjs/react-dom.production.min.js"(exports) {
+      "use strict";
+      var aa = require_react();
+      var ca = require_scheduler();
+      function p(a) {
+        for (var b = "https://reactjs.org/docs/error-decoder.html?invariant=" + a, c = 1; c < arguments.length; c++) b += "&args[]=" + encodeURIComponent(arguments[c]);
+        return "Minified React error #" + a + "; visit " + b + " for the full message or use the non-minified dev environment for full errors and additional helpful warnings.";
+      }
+      var da = /* @__PURE__ */ new Set();
+      var ea = {};
+      function fa(a, b) {
+        ha(a, b);
+        ha(a + "Capture", b);
+      }
+      function ha(a, b) {
+        ea[a] = b;
+        for (a = 0; a < b.length; a++) da.add(b[a]);
+      }
+      var ia = !("undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement);
+      var ja = Object.prototype.hasOwnProperty;
+      var ka = /^[:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD][:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\-.0-9\u00B7\u0300-\u036F\u203F-\u2040]*$/;
+      var la = {};
+      var ma = {};
+      function oa(a) {
+        if (ja.call(ma, a)) return true;
+        if (ja.call(la, a)) return false;
+        if (ka.test(a)) return ma[a] = true;
+        la[a] = true;
+        return false;
+      }
+      function pa(a, b, c, d) {
+        if (null !== c && 0 === c.type) return false;
+        switch (typeof b) {
+          case "function":
+          case "symbol":
+            return true;
+          case "boolean":
+            if (d) return false;
+            if (null !== c) return !c.acceptsBooleans;
+            a = a.toLowerCase().slice(0, 5);
+            return "data-" !== a && "aria-" !== a;
+          default:
+            return false;
+        }
+      }
+      function qa(a, b, c, d) {
+        if (null === b || "undefined" === typeof b || pa(a, b, c, d)) return true;
+        if (d) return false;
+        if (null !== c) switch (c.type) {
+          case 3:
+            return !b;
+          case 4:
+            return false === b;
+          case 5:
+            return isNaN(b);
+          case 6:
+            return isNaN(b) || 1 > b;
+        }
+        return false;
+      }
+      function v(a, b, c, d, e, f, g) {
+        this.acceptsBooleans = 2 === b || 3 === b || 4 === b;
+        this.attributeName = d;
+        this.attributeNamespace = e;
+        this.mustUseProperty = c;
+        this.propertyName = a;
+        this.type = b;
+        this.sanitizeURL = f;
+        this.removeEmptyString = g;
+      }
+      var z = {};
+      "children dangerouslySetInnerHTML defaultValue defaultChecked innerHTML suppressContentEditableWarning suppressHydrationWarning style".split(" ").forEach(function(a) {
+        z[a] = new v(a, 0, false, a, null, false, false);
+      });
+      [["acceptCharset", "accept-charset"], ["className", "class"], ["htmlFor", "for"], ["httpEquiv", "http-equiv"]].forEach(function(a) {
+        var b = a[0];
+        z[b] = new v(b, 1, false, a[1], null, false, false);
+      });
+      ["contentEditable", "draggable", "spellCheck", "value"].forEach(function(a) {
+        z[a] = new v(a, 2, false, a.toLowerCase(), null, false, false);
+      });
+      ["autoReverse", "externalResourcesRequired", "focusable", "preserveAlpha"].forEach(function(a) {
+        z[a] = new v(a, 2, false, a, null, false, false);
+      });
+      "allowFullScreen async autoFocus autoPlay controls default defer disabled disablePictureInPicture disableRemotePlayback formNoValidate hidden loop noModule noValidate open playsInline readOnly required reversed scoped seamless itemScope".split(" ").forEach(function(a) {
+        z[a] = new v(a, 3, false, a.toLowerCase(), null, false, false);
+      });
+      ["checked", "multiple", "muted", "selected"].forEach(function(a) {
+        z[a] = new v(a, 3, true, a, null, false, false);
+      });
+      ["capture", "download"].forEach(function(a) {
+        z[a] = new v(a, 4, false, a, null, false, false);
+      });
+      ["cols", "rows", "size", "span"].forEach(function(a) {
+        z[a] = new v(a, 6, false, a, null, false, false);
+      });
+      ["rowSpan", "start"].forEach(function(a) {
+        z[a] = new v(a, 5, false, a.toLowerCase(), null, false, false);
+      });
+      var ra = /[\-:]([a-z])/g;
+      function sa(a) {
+        return a[1].toUpperCase();
+      }
+      "accent-height alignment-baseline arabic-form baseline-shift cap-height clip-path clip-rule color-interpolation color-interpolation-filters color-profile color-rendering dominant-baseline enable-background fill-opacity fill-rule flood-color flood-opacity font-family font-size font-size-adjust font-stretch font-style font-variant font-weight glyph-name glyph-orientation-horizontal glyph-orientation-vertical horiz-adv-x horiz-origin-x image-rendering letter-spacing lighting-color marker-end marker-mid marker-start overline-position overline-thickness paint-order panose-1 pointer-events rendering-intent shape-rendering stop-color stop-opacity strikethrough-position strikethrough-thickness stroke-dasharray stroke-dashoffset stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity stroke-width text-anchor text-decoration text-rendering underline-position underline-thickness unicode-bidi unicode-range units-per-em v-alphabetic v-hanging v-ideographic v-mathematical vector-effect vert-adv-y vert-origin-x vert-origin-y word-spacing writing-mode xmlns:xlink x-height".split(" ").forEach(function(a) {
+        var b = a.replace(
+          ra,
+          sa
+        );
+        z[b] = new v(b, 1, false, a, null, false, false);
+      });
+      "xlink:actuate xlink:arcrole xlink:role xlink:show xlink:title xlink:type".split(" ").forEach(function(a) {
+        var b = a.replace(ra, sa);
+        z[b] = new v(b, 1, false, a, "http://www.w3.org/1999/xlink", false, false);
+      });
+      ["xml:base", "xml:lang", "xml:space"].forEach(function(a) {
+        var b = a.replace(ra, sa);
+        z[b] = new v(b, 1, false, a, "http://www.w3.org/XML/1998/namespace", false, false);
+      });
+      ["tabIndex", "crossOrigin"].forEach(function(a) {
+        z[a] = new v(a, 1, false, a.toLowerCase(), null, false, false);
+      });
+      z.xlinkHref = new v("xlinkHref", 1, false, "xlink:href", "http://www.w3.org/1999/xlink", true, false);
+      ["src", "href", "action", "formAction"].forEach(function(a) {
+        z[a] = new v(a, 1, false, a.toLowerCase(), null, true, true);
+      });
+      function ta(a, b, c, d) {
+        var e = z.hasOwnProperty(b) ? z[b] : null;
+        if (null !== e ? 0 !== e.type : d || !(2 < b.length) || "o" !== b[0] && "O" !== b[0] || "n" !== b[1] && "N" !== b[1]) qa(b, c, e, d) && (c = null), d || null === e ? oa(b) && (null === c ? a.removeAttribute(b) : a.setAttribute(b, "" + c)) : e.mustUseProperty ? a[e.propertyName] = null === c ? 3 === e.type ? false : "" : c : (b = e.attributeName, d = e.attributeNamespace, null === c ? a.removeAttribute(b) : (e = e.type, c = 3 === e || 4 === e && true === c ? "" : "" + c, d ? a.setAttributeNS(d, b, c) : a.setAttribute(b, c)));
+      }
+      var ua = aa.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+      var va = /* @__PURE__ */ Symbol.for("react.element");
+      var wa = /* @__PURE__ */ Symbol.for("react.portal");
+      var ya = /* @__PURE__ */ Symbol.for("react.fragment");
+      var za = /* @__PURE__ */ Symbol.for("react.strict_mode");
+      var Aa = /* @__PURE__ */ Symbol.for("react.profiler");
+      var Ba = /* @__PURE__ */ Symbol.for("react.provider");
+      var Ca = /* @__PURE__ */ Symbol.for("react.context");
+      var Da = /* @__PURE__ */ Symbol.for("react.forward_ref");
+      var Ea = /* @__PURE__ */ Symbol.for("react.suspense");
+      var Fa = /* @__PURE__ */ Symbol.for("react.suspense_list");
+      var Ga = /* @__PURE__ */ Symbol.for("react.memo");
+      var Ha = /* @__PURE__ */ Symbol.for("react.lazy");
+      var Ia = /* @__PURE__ */ Symbol.for("react.offscreen");
+      var Ja = Symbol.iterator;
+      function Ka(a) {
+        if (null === a || "object" !== typeof a) return null;
+        a = Ja && a[Ja] || a["@@iterator"];
+        return "function" === typeof a ? a : null;
+      }
+      var A = Object.assign;
+      var La;
+      function Ma(a) {
+        if (void 0 === La) try {
+          throw Error();
+        } catch (c) {
+          var b = c.stack.trim().match(/\n( *(at )?)/);
+          La = b && b[1] || "";
+        }
+        return "\n" + La + a;
+      }
+      var Na = false;
+      function Oa(a, b) {
+        if (!a || Na) return "";
+        Na = true;
+        var c = Error.prepareStackTrace;
+        Error.prepareStackTrace = void 0;
+        try {
+          if (b) if (b = function() {
+            throw Error();
+          }, Object.defineProperty(b.prototype, "props", { set: function() {
+            throw Error();
+          } }), "object" === typeof Reflect && Reflect.construct) {
+            try {
+              Reflect.construct(b, []);
+            } catch (l) {
+              var d = l;
+            }
+            Reflect.construct(a, [], b);
+          } else {
+            try {
+              b.call();
+            } catch (l) {
+              d = l;
+            }
+            a.call(b.prototype);
+          }
+          else {
+            try {
+              throw Error();
+            } catch (l) {
+              d = l;
+            }
+            a();
+          }
+        } catch (l) {
+          if (l && d && "string" === typeof l.stack) {
+            for (var e = l.stack.split("\n"), f = d.stack.split("\n"), g = e.length - 1, h = f.length - 1; 1 <= g && 0 <= h && e[g] !== f[h]; ) h--;
+            for (; 1 <= g && 0 <= h; g--, h--) if (e[g] !== f[h]) {
+              if (1 !== g || 1 !== h) {
+                do
+                  if (g--, h--, 0 > h || e[g] !== f[h]) {
+                    var k = "\n" + e[g].replace(" at new ", " at ");
+                    a.displayName && k.includes("<anonymous>") && (k = k.replace("<anonymous>", a.displayName));
+                    return k;
+                  }
+                while (1 <= g && 0 <= h);
+              }
+              break;
+            }
+          }
+        } finally {
+          Na = false, Error.prepareStackTrace = c;
+        }
+        return (a = a ? a.displayName || a.name : "") ? Ma(a) : "";
+      }
+      function Pa(a) {
+        switch (a.tag) {
+          case 5:
+            return Ma(a.type);
+          case 16:
+            return Ma("Lazy");
+          case 13:
+            return Ma("Suspense");
+          case 19:
+            return Ma("SuspenseList");
+          case 0:
+          case 2:
+          case 15:
+            return a = Oa(a.type, false), a;
+          case 11:
+            return a = Oa(a.type.render, false), a;
+          case 1:
+            return a = Oa(a.type, true), a;
+          default:
+            return "";
+        }
+      }
+      function Qa(a) {
+        if (null == a) return null;
+        if ("function" === typeof a) return a.displayName || a.name || null;
+        if ("string" === typeof a) return a;
+        switch (a) {
+          case ya:
+            return "Fragment";
+          case wa:
+            return "Portal";
+          case Aa:
+            return "Profiler";
+          case za:
+            return "StrictMode";
+          case Ea:
+            return "Suspense";
+          case Fa:
+            return "SuspenseList";
+        }
+        if ("object" === typeof a) switch (a.$$typeof) {
+          case Ca:
+            return (a.displayName || "Context") + ".Consumer";
+          case Ba:
+            return (a._context.displayName || "Context") + ".Provider";
+          case Da:
+            var b = a.render;
+            a = a.displayName;
+            a || (a = b.displayName || b.name || "", a = "" !== a ? "ForwardRef(" + a + ")" : "ForwardRef");
+            return a;
+          case Ga:
+            return b = a.displayName || null, null !== b ? b : Qa(a.type) || "Memo";
+          case Ha:
+            b = a._payload;
+            a = a._init;
+            try {
+              return Qa(a(b));
+            } catch (c) {
+            }
+        }
+        return null;
+      }
+      function Ra(a) {
+        var b = a.type;
+        switch (a.tag) {
+          case 24:
+            return "Cache";
+          case 9:
+            return (b.displayName || "Context") + ".Consumer";
+          case 10:
+            return (b._context.displayName || "Context") + ".Provider";
+          case 18:
+            return "DehydratedFragment";
+          case 11:
+            return a = b.render, a = a.displayName || a.name || "", b.displayName || ("" !== a ? "ForwardRef(" + a + ")" : "ForwardRef");
+          case 7:
+            return "Fragment";
+          case 5:
+            return b;
+          case 4:
+            return "Portal";
+          case 3:
+            return "Root";
+          case 6:
+            return "Text";
+          case 16:
+            return Qa(b);
+          case 8:
+            return b === za ? "StrictMode" : "Mode";
+          case 22:
+            return "Offscreen";
+          case 12:
+            return "Profiler";
+          case 21:
+            return "Scope";
+          case 13:
+            return "Suspense";
+          case 19:
+            return "SuspenseList";
+          case 25:
+            return "TracingMarker";
+          case 1:
+          case 0:
+          case 17:
+          case 2:
+          case 14:
+          case 15:
+            if ("function" === typeof b) return b.displayName || b.name || null;
+            if ("string" === typeof b) return b;
+        }
+        return null;
+      }
+      function Sa(a) {
+        switch (typeof a) {
+          case "boolean":
+          case "number":
+          case "string":
+          case "undefined":
+            return a;
+          case "object":
+            return a;
+          default:
+            return "";
+        }
+      }
+      function Ta(a) {
+        var b = a.type;
+        return (a = a.nodeName) && "input" === a.toLowerCase() && ("checkbox" === b || "radio" === b);
+      }
+      function Ua(a) {
+        var b = Ta(a) ? "checked" : "value", c = Object.getOwnPropertyDescriptor(a.constructor.prototype, b), d = "" + a[b];
+        if (!a.hasOwnProperty(b) && "undefined" !== typeof c && "function" === typeof c.get && "function" === typeof c.set) {
+          var e = c.get, f = c.set;
+          Object.defineProperty(a, b, { configurable: true, get: function() {
+            return e.call(this);
+          }, set: function(a2) {
+            d = "" + a2;
+            f.call(this, a2);
+          } });
+          Object.defineProperty(a, b, { enumerable: c.enumerable });
+          return { getValue: function() {
+            return d;
+          }, setValue: function(a2) {
+            d = "" + a2;
+          }, stopTracking: function() {
+            a._valueTracker = null;
+            delete a[b];
+          } };
+        }
+      }
+      function Va(a) {
+        a._valueTracker || (a._valueTracker = Ua(a));
+      }
+      function Wa(a) {
+        if (!a) return false;
+        var b = a._valueTracker;
+        if (!b) return true;
+        var c = b.getValue();
+        var d = "";
+        a && (d = Ta(a) ? a.checked ? "true" : "false" : a.value);
+        a = d;
+        return a !== c ? (b.setValue(a), true) : false;
+      }
+      function Xa(a) {
+        a = a || ("undefined" !== typeof document ? document : void 0);
+        if ("undefined" === typeof a) return null;
+        try {
+          return a.activeElement || a.body;
+        } catch (b) {
+          return a.body;
+        }
+      }
+      function Ya(a, b) {
+        var c = b.checked;
+        return A({}, b, { defaultChecked: void 0, defaultValue: void 0, value: void 0, checked: null != c ? c : a._wrapperState.initialChecked });
+      }
+      function Za(a, b) {
+        var c = null == b.defaultValue ? "" : b.defaultValue, d = null != b.checked ? b.checked : b.defaultChecked;
+        c = Sa(null != b.value ? b.value : c);
+        a._wrapperState = { initialChecked: d, initialValue: c, controlled: "checkbox" === b.type || "radio" === b.type ? null != b.checked : null != b.value };
+      }
+      function ab(a, b) {
+        b = b.checked;
+        null != b && ta(a, "checked", b, false);
+      }
+      function bb(a, b) {
+        ab(a, b);
+        var c = Sa(b.value), d = b.type;
+        if (null != c) if ("number" === d) {
+          if (0 === c && "" === a.value || a.value != c) a.value = "" + c;
+        } else a.value !== "" + c && (a.value = "" + c);
+        else if ("submit" === d || "reset" === d) {
+          a.removeAttribute("value");
+          return;
+        }
+        b.hasOwnProperty("value") ? cb(a, b.type, c) : b.hasOwnProperty("defaultValue") && cb(a, b.type, Sa(b.defaultValue));
+        null == b.checked && null != b.defaultChecked && (a.defaultChecked = !!b.defaultChecked);
+      }
+      function db(a, b, c) {
+        if (b.hasOwnProperty("value") || b.hasOwnProperty("defaultValue")) {
+          var d = b.type;
+          if (!("submit" !== d && "reset" !== d || void 0 !== b.value && null !== b.value)) return;
+          b = "" + a._wrapperState.initialValue;
+          c || b === a.value || (a.value = b);
+          a.defaultValue = b;
+        }
+        c = a.name;
+        "" !== c && (a.name = "");
+        a.defaultChecked = !!a._wrapperState.initialChecked;
+        "" !== c && (a.name = c);
+      }
+      function cb(a, b, c) {
+        if ("number" !== b || Xa(a.ownerDocument) !== a) null == c ? a.defaultValue = "" + a._wrapperState.initialValue : a.defaultValue !== "" + c && (a.defaultValue = "" + c);
+      }
+      var eb = Array.isArray;
+      function fb(a, b, c, d) {
+        a = a.options;
+        if (b) {
+          b = {};
+          for (var e = 0; e < c.length; e++) b["$" + c[e]] = true;
+          for (c = 0; c < a.length; c++) e = b.hasOwnProperty("$" + a[c].value), a[c].selected !== e && (a[c].selected = e), e && d && (a[c].defaultSelected = true);
+        } else {
+          c = "" + Sa(c);
+          b = null;
+          for (e = 0; e < a.length; e++) {
+            if (a[e].value === c) {
+              a[e].selected = true;
+              d && (a[e].defaultSelected = true);
+              return;
+            }
+            null !== b || a[e].disabled || (b = a[e]);
+          }
+          null !== b && (b.selected = true);
+        }
+      }
+      function gb(a, b) {
+        if (null != b.dangerouslySetInnerHTML) throw Error(p(91));
+        return A({}, b, { value: void 0, defaultValue: void 0, children: "" + a._wrapperState.initialValue });
+      }
+      function hb(a, b) {
+        var c = b.value;
+        if (null == c) {
+          c = b.children;
+          b = b.defaultValue;
+          if (null != c) {
+            if (null != b) throw Error(p(92));
+            if (eb(c)) {
+              if (1 < c.length) throw Error(p(93));
+              c = c[0];
+            }
+            b = c;
+          }
+          null == b && (b = "");
+          c = b;
+        }
+        a._wrapperState = { initialValue: Sa(c) };
+      }
+      function ib(a, b) {
+        var c = Sa(b.value), d = Sa(b.defaultValue);
+        null != c && (c = "" + c, c !== a.value && (a.value = c), null == b.defaultValue && a.defaultValue !== c && (a.defaultValue = c));
+        null != d && (a.defaultValue = "" + d);
+      }
+      function jb(a) {
+        var b = a.textContent;
+        b === a._wrapperState.initialValue && "" !== b && null !== b && (a.value = b);
+      }
+      function kb(a) {
+        switch (a) {
+          case "svg":
+            return "http://www.w3.org/2000/svg";
+          case "math":
+            return "http://www.w3.org/1998/Math/MathML";
+          default:
+            return "http://www.w3.org/1999/xhtml";
+        }
+      }
+      function lb(a, b) {
+        return null == a || "http://www.w3.org/1999/xhtml" === a ? kb(b) : "http://www.w3.org/2000/svg" === a && "foreignObject" === b ? "http://www.w3.org/1999/xhtml" : a;
+      }
+      var mb;
+      var nb = (function(a) {
+        return "undefined" !== typeof MSApp && MSApp.execUnsafeLocalFunction ? function(b, c, d, e) {
+          MSApp.execUnsafeLocalFunction(function() {
+            return a(b, c, d, e);
+          });
+        } : a;
+      })(function(a, b) {
+        if ("http://www.w3.org/2000/svg" !== a.namespaceURI || "innerHTML" in a) a.innerHTML = b;
+        else {
+          mb = mb || document.createElement("div");
+          mb.innerHTML = "<svg>" + b.valueOf().toString() + "</svg>";
+          for (b = mb.firstChild; a.firstChild; ) a.removeChild(a.firstChild);
+          for (; b.firstChild; ) a.appendChild(b.firstChild);
+        }
+      });
+      function ob(a, b) {
+        if (b) {
+          var c = a.firstChild;
+          if (c && c === a.lastChild && 3 === c.nodeType) {
+            c.nodeValue = b;
+            return;
+          }
+        }
+        a.textContent = b;
+      }
+      var pb = {
+        animationIterationCount: true,
+        aspectRatio: true,
+        borderImageOutset: true,
+        borderImageSlice: true,
+        borderImageWidth: true,
+        boxFlex: true,
+        boxFlexGroup: true,
+        boxOrdinalGroup: true,
+        columnCount: true,
+        columns: true,
+        flex: true,
+        flexGrow: true,
+        flexPositive: true,
+        flexShrink: true,
+        flexNegative: true,
+        flexOrder: true,
+        gridArea: true,
+        gridRow: true,
+        gridRowEnd: true,
+        gridRowSpan: true,
+        gridRowStart: true,
+        gridColumn: true,
+        gridColumnEnd: true,
+        gridColumnSpan: true,
+        gridColumnStart: true,
+        fontWeight: true,
+        lineClamp: true,
+        lineHeight: true,
+        opacity: true,
+        order: true,
+        orphans: true,
+        tabSize: true,
+        widows: true,
+        zIndex: true,
+        zoom: true,
+        fillOpacity: true,
+        floodOpacity: true,
+        stopOpacity: true,
+        strokeDasharray: true,
+        strokeDashoffset: true,
+        strokeMiterlimit: true,
+        strokeOpacity: true,
+        strokeWidth: true
+      };
+      var qb = ["Webkit", "ms", "Moz", "O"];
+      Object.keys(pb).forEach(function(a) {
+        qb.forEach(function(b) {
+          b = b + a.charAt(0).toUpperCase() + a.substring(1);
+          pb[b] = pb[a];
+        });
+      });
+      function rb(a, b, c) {
+        return null == b || "boolean" === typeof b || "" === b ? "" : c || "number" !== typeof b || 0 === b || pb.hasOwnProperty(a) && pb[a] ? ("" + b).trim() : b + "px";
+      }
+      function sb(a, b) {
+        a = a.style;
+        for (var c in b) if (b.hasOwnProperty(c)) {
+          var d = 0 === c.indexOf("--"), e = rb(c, b[c], d);
+          "float" === c && (c = "cssFloat");
+          d ? a.setProperty(c, e) : a[c] = e;
+        }
+      }
+      var tb = A({ menuitem: true }, { area: true, base: true, br: true, col: true, embed: true, hr: true, img: true, input: true, keygen: true, link: true, meta: true, param: true, source: true, track: true, wbr: true });
+      function ub(a, b) {
+        if (b) {
+          if (tb[a] && (null != b.children || null != b.dangerouslySetInnerHTML)) throw Error(p(137, a));
+          if (null != b.dangerouslySetInnerHTML) {
+            if (null != b.children) throw Error(p(60));
+            if ("object" !== typeof b.dangerouslySetInnerHTML || !("__html" in b.dangerouslySetInnerHTML)) throw Error(p(61));
+          }
+          if (null != b.style && "object" !== typeof b.style) throw Error(p(62));
+        }
+      }
+      function vb(a, b) {
+        if (-1 === a.indexOf("-")) return "string" === typeof b.is;
+        switch (a) {
+          case "annotation-xml":
+          case "color-profile":
+          case "font-face":
+          case "font-face-src":
+          case "font-face-uri":
+          case "font-face-format":
+          case "font-face-name":
+          case "missing-glyph":
+            return false;
+          default:
+            return true;
+        }
+      }
+      var wb = null;
+      function xb(a) {
+        a = a.target || a.srcElement || window;
+        a.correspondingUseElement && (a = a.correspondingUseElement);
+        return 3 === a.nodeType ? a.parentNode : a;
+      }
+      var yb = null;
+      var zb = null;
+      var Ab = null;
+      function Bb(a) {
+        if (a = Cb(a)) {
+          if ("function" !== typeof yb) throw Error(p(280));
+          var b = a.stateNode;
+          b && (b = Db(b), yb(a.stateNode, a.type, b));
+        }
+      }
+      function Eb(a) {
+        zb ? Ab ? Ab.push(a) : Ab = [a] : zb = a;
+      }
+      function Fb() {
+        if (zb) {
+          var a = zb, b = Ab;
+          Ab = zb = null;
+          Bb(a);
+          if (b) for (a = 0; a < b.length; a++) Bb(b[a]);
+        }
+      }
+      function Gb(a, b) {
+        return a(b);
+      }
+      function Hb() {
+      }
+      var Ib = false;
+      function Jb(a, b, c) {
+        if (Ib) return a(b, c);
+        Ib = true;
+        try {
+          return Gb(a, b, c);
+        } finally {
+          if (Ib = false, null !== zb || null !== Ab) Hb(), Fb();
+        }
+      }
+      function Kb(a, b) {
+        var c = a.stateNode;
+        if (null === c) return null;
+        var d = Db(c);
+        if (null === d) return null;
+        c = d[b];
+        a: switch (b) {
+          case "onClick":
+          case "onClickCapture":
+          case "onDoubleClick":
+          case "onDoubleClickCapture":
+          case "onMouseDown":
+          case "onMouseDownCapture":
+          case "onMouseMove":
+          case "onMouseMoveCapture":
+          case "onMouseUp":
+          case "onMouseUpCapture":
+          case "onMouseEnter":
+            (d = !d.disabled) || (a = a.type, d = !("button" === a || "input" === a || "select" === a || "textarea" === a));
+            a = !d;
+            break a;
+          default:
+            a = false;
+        }
+        if (a) return null;
+        if (c && "function" !== typeof c) throw Error(p(231, b, typeof c));
+        return c;
+      }
+      var Lb = false;
+      if (ia) try {
+        Mb = {};
+        Object.defineProperty(Mb, "passive", { get: function() {
+          Lb = true;
+        } });
+        window.addEventListener("test", Mb, Mb);
+        window.removeEventListener("test", Mb, Mb);
+      } catch (a) {
+        Lb = false;
+      }
+      var Mb;
+      function Nb(a, b, c, d, e, f, g, h, k) {
+        var l = Array.prototype.slice.call(arguments, 3);
+        try {
+          b.apply(c, l);
+        } catch (m) {
+          this.onError(m);
+        }
+      }
+      var Ob = false;
+      var Pb = null;
+      var Qb = false;
+      var Rb = null;
+      var Sb = { onError: function(a) {
+        Ob = true;
+        Pb = a;
+      } };
+      function Tb(a, b, c, d, e, f, g, h, k) {
+        Ob = false;
+        Pb = null;
+        Nb.apply(Sb, arguments);
+      }
+      function Ub(a, b, c, d, e, f, g, h, k) {
+        Tb.apply(this, arguments);
+        if (Ob) {
+          if (Ob) {
+            var l = Pb;
+            Ob = false;
+            Pb = null;
+          } else throw Error(p(198));
+          Qb || (Qb = true, Rb = l);
+        }
+      }
+      function Vb(a) {
+        var b = a, c = a;
+        if (a.alternate) for (; b.return; ) b = b.return;
+        else {
+          a = b;
+          do
+            b = a, 0 !== (b.flags & 4098) && (c = b.return), a = b.return;
+          while (a);
+        }
+        return 3 === b.tag ? c : null;
+      }
+      function Wb(a) {
+        if (13 === a.tag) {
+          var b = a.memoizedState;
+          null === b && (a = a.alternate, null !== a && (b = a.memoizedState));
+          if (null !== b) return b.dehydrated;
+        }
+        return null;
+      }
+      function Xb(a) {
+        if (Vb(a) !== a) throw Error(p(188));
+      }
+      function Yb(a) {
+        var b = a.alternate;
+        if (!b) {
+          b = Vb(a);
+          if (null === b) throw Error(p(188));
+          return b !== a ? null : a;
+        }
+        for (var c = a, d = b; ; ) {
+          var e = c.return;
+          if (null === e) break;
+          var f = e.alternate;
+          if (null === f) {
+            d = e.return;
+            if (null !== d) {
+              c = d;
+              continue;
+            }
+            break;
+          }
+          if (e.child === f.child) {
+            for (f = e.child; f; ) {
+              if (f === c) return Xb(e), a;
+              if (f === d) return Xb(e), b;
+              f = f.sibling;
+            }
+            throw Error(p(188));
+          }
+          if (c.return !== d.return) c = e, d = f;
+          else {
+            for (var g = false, h = e.child; h; ) {
+              if (h === c) {
+                g = true;
+                c = e;
+                d = f;
+                break;
+              }
+              if (h === d) {
+                g = true;
+                d = e;
+                c = f;
+                break;
+              }
+              h = h.sibling;
+            }
+            if (!g) {
+              for (h = f.child; h; ) {
+                if (h === c) {
+                  g = true;
+                  c = f;
+                  d = e;
+                  break;
+                }
+                if (h === d) {
+                  g = true;
+                  d = f;
+                  c = e;
+                  break;
+                }
+                h = h.sibling;
+              }
+              if (!g) throw Error(p(189));
+            }
+          }
+          if (c.alternate !== d) throw Error(p(190));
+        }
+        if (3 !== c.tag) throw Error(p(188));
+        return c.stateNode.current === c ? a : b;
+      }
+      function Zb(a) {
+        a = Yb(a);
+        return null !== a ? $b(a) : null;
+      }
+      function $b(a) {
+        if (5 === a.tag || 6 === a.tag) return a;
+        for (a = a.child; null !== a; ) {
+          var b = $b(a);
+          if (null !== b) return b;
+          a = a.sibling;
+        }
+        return null;
+      }
+      var ac = ca.unstable_scheduleCallback;
+      var bc = ca.unstable_cancelCallback;
+      var cc = ca.unstable_shouldYield;
+      var dc = ca.unstable_requestPaint;
+      var B = ca.unstable_now;
+      var ec = ca.unstable_getCurrentPriorityLevel;
+      var fc = ca.unstable_ImmediatePriority;
+      var gc = ca.unstable_UserBlockingPriority;
+      var hc = ca.unstable_NormalPriority;
+      var ic = ca.unstable_LowPriority;
+      var jc = ca.unstable_IdlePriority;
+      var kc = null;
+      var lc = null;
+      function mc(a) {
+        if (lc && "function" === typeof lc.onCommitFiberRoot) try {
+          lc.onCommitFiberRoot(kc, a, void 0, 128 === (a.current.flags & 128));
+        } catch (b) {
+        }
+      }
+      var oc = Math.clz32 ? Math.clz32 : nc;
+      var pc = Math.log;
+      var qc = Math.LN2;
+      function nc(a) {
+        a >>>= 0;
+        return 0 === a ? 32 : 31 - (pc(a) / qc | 0) | 0;
+      }
+      var rc = 64;
+      var sc = 4194304;
+      function tc(a) {
+        switch (a & -a) {
+          case 1:
+            return 1;
+          case 2:
+            return 2;
+          case 4:
+            return 4;
+          case 8:
+            return 8;
+          case 16:
+            return 16;
+          case 32:
+            return 32;
+          case 64:
+          case 128:
+          case 256:
+          case 512:
+          case 1024:
+          case 2048:
+          case 4096:
+          case 8192:
+          case 16384:
+          case 32768:
+          case 65536:
+          case 131072:
+          case 262144:
+          case 524288:
+          case 1048576:
+          case 2097152:
+            return a & 4194240;
+          case 4194304:
+          case 8388608:
+          case 16777216:
+          case 33554432:
+          case 67108864:
+            return a & 130023424;
+          case 134217728:
+            return 134217728;
+          case 268435456:
+            return 268435456;
+          case 536870912:
+            return 536870912;
+          case 1073741824:
+            return 1073741824;
+          default:
+            return a;
+        }
+      }
+      function uc(a, b) {
+        var c = a.pendingLanes;
+        if (0 === c) return 0;
+        var d = 0, e = a.suspendedLanes, f = a.pingedLanes, g = c & 268435455;
+        if (0 !== g) {
+          var h = g & ~e;
+          0 !== h ? d = tc(h) : (f &= g, 0 !== f && (d = tc(f)));
+        } else g = c & ~e, 0 !== g ? d = tc(g) : 0 !== f && (d = tc(f));
+        if (0 === d) return 0;
+        if (0 !== b && b !== d && 0 === (b & e) && (e = d & -d, f = b & -b, e >= f || 16 === e && 0 !== (f & 4194240))) return b;
+        0 !== (d & 4) && (d |= c & 16);
+        b = a.entangledLanes;
+        if (0 !== b) for (a = a.entanglements, b &= d; 0 < b; ) c = 31 - oc(b), e = 1 << c, d |= a[c], b &= ~e;
+        return d;
+      }
+      function vc(a, b) {
+        switch (a) {
+          case 1:
+          case 2:
+          case 4:
+            return b + 250;
+          case 8:
+          case 16:
+          case 32:
+          case 64:
+          case 128:
+          case 256:
+          case 512:
+          case 1024:
+          case 2048:
+          case 4096:
+          case 8192:
+          case 16384:
+          case 32768:
+          case 65536:
+          case 131072:
+          case 262144:
+          case 524288:
+          case 1048576:
+          case 2097152:
+            return b + 5e3;
+          case 4194304:
+          case 8388608:
+          case 16777216:
+          case 33554432:
+          case 67108864:
+            return -1;
+          case 134217728:
+          case 268435456:
+          case 536870912:
+          case 1073741824:
+            return -1;
+          default:
+            return -1;
+        }
+      }
+      function wc(a, b) {
+        for (var c = a.suspendedLanes, d = a.pingedLanes, e = a.expirationTimes, f = a.pendingLanes; 0 < f; ) {
+          var g = 31 - oc(f), h = 1 << g, k = e[g];
+          if (-1 === k) {
+            if (0 === (h & c) || 0 !== (h & d)) e[g] = vc(h, b);
+          } else k <= b && (a.expiredLanes |= h);
+          f &= ~h;
+        }
+      }
+      function xc(a) {
+        a = a.pendingLanes & -1073741825;
+        return 0 !== a ? a : a & 1073741824 ? 1073741824 : 0;
+      }
+      function yc() {
+        var a = rc;
+        rc <<= 1;
+        0 === (rc & 4194240) && (rc = 64);
+        return a;
+      }
+      function zc(a) {
+        for (var b = [], c = 0; 31 > c; c++) b.push(a);
+        return b;
+      }
+      function Ac(a, b, c) {
+        a.pendingLanes |= b;
+        536870912 !== b && (a.suspendedLanes = 0, a.pingedLanes = 0);
+        a = a.eventTimes;
+        b = 31 - oc(b);
+        a[b] = c;
+      }
+      function Bc(a, b) {
+        var c = a.pendingLanes & ~b;
+        a.pendingLanes = b;
+        a.suspendedLanes = 0;
+        a.pingedLanes = 0;
+        a.expiredLanes &= b;
+        a.mutableReadLanes &= b;
+        a.entangledLanes &= b;
+        b = a.entanglements;
+        var d = a.eventTimes;
+        for (a = a.expirationTimes; 0 < c; ) {
+          var e = 31 - oc(c), f = 1 << e;
+          b[e] = 0;
+          d[e] = -1;
+          a[e] = -1;
+          c &= ~f;
+        }
+      }
+      function Cc(a, b) {
+        var c = a.entangledLanes |= b;
+        for (a = a.entanglements; c; ) {
+          var d = 31 - oc(c), e = 1 << d;
+          e & b | a[d] & b && (a[d] |= b);
+          c &= ~e;
+        }
+      }
+      var C2 = 0;
+      function Dc(a) {
+        a &= -a;
+        return 1 < a ? 4 < a ? 0 !== (a & 268435455) ? 16 : 536870912 : 4 : 1;
+      }
+      var Ec;
+      var Fc;
+      var Gc;
+      var Hc;
+      var Ic;
+      var Jc = false;
+      var Kc = [];
+      var Lc = null;
+      var Mc = null;
+      var Nc = null;
+      var Oc = /* @__PURE__ */ new Map();
+      var Pc = /* @__PURE__ */ new Map();
+      var Qc = [];
+      var Rc = "mousedown mouseup touchcancel touchend touchstart auxclick dblclick pointercancel pointerdown pointerup dragend dragstart drop compositionend compositionstart keydown keypress keyup input textInput copy cut paste click change contextmenu reset submit".split(" ");
+      function Sc(a, b) {
+        switch (a) {
+          case "focusin":
+          case "focusout":
+            Lc = null;
+            break;
+          case "dragenter":
+          case "dragleave":
+            Mc = null;
+            break;
+          case "mouseover":
+          case "mouseout":
+            Nc = null;
+            break;
+          case "pointerover":
+          case "pointerout":
+            Oc.delete(b.pointerId);
+            break;
+          case "gotpointercapture":
+          case "lostpointercapture":
+            Pc.delete(b.pointerId);
+        }
+      }
+      function Tc(a, b, c, d, e, f) {
+        if (null === a || a.nativeEvent !== f) return a = { blockedOn: b, domEventName: c, eventSystemFlags: d, nativeEvent: f, targetContainers: [e] }, null !== b && (b = Cb(b), null !== b && Fc(b)), a;
+        a.eventSystemFlags |= d;
+        b = a.targetContainers;
+        null !== e && -1 === b.indexOf(e) && b.push(e);
+        return a;
+      }
+      function Uc(a, b, c, d, e) {
+        switch (b) {
+          case "focusin":
+            return Lc = Tc(Lc, a, b, c, d, e), true;
+          case "dragenter":
+            return Mc = Tc(Mc, a, b, c, d, e), true;
+          case "mouseover":
+            return Nc = Tc(Nc, a, b, c, d, e), true;
+          case "pointerover":
+            var f = e.pointerId;
+            Oc.set(f, Tc(Oc.get(f) || null, a, b, c, d, e));
+            return true;
+          case "gotpointercapture":
+            return f = e.pointerId, Pc.set(f, Tc(Pc.get(f) || null, a, b, c, d, e)), true;
+        }
+        return false;
+      }
+      function Vc(a) {
+        var b = Wc(a.target);
+        if (null !== b) {
+          var c = Vb(b);
+          if (null !== c) {
+            if (b = c.tag, 13 === b) {
+              if (b = Wb(c), null !== b) {
+                a.blockedOn = b;
+                Ic(a.priority, function() {
+                  Gc(c);
+                });
+                return;
+              }
+            } else if (3 === b && c.stateNode.current.memoizedState.isDehydrated) {
+              a.blockedOn = 3 === c.tag ? c.stateNode.containerInfo : null;
+              return;
+            }
+          }
+        }
+        a.blockedOn = null;
+      }
+      function Xc(a) {
+        if (null !== a.blockedOn) return false;
+        for (var b = a.targetContainers; 0 < b.length; ) {
+          var c = Yc(a.domEventName, a.eventSystemFlags, b[0], a.nativeEvent);
+          if (null === c) {
+            c = a.nativeEvent;
+            var d = new c.constructor(c.type, c);
+            wb = d;
+            c.target.dispatchEvent(d);
+            wb = null;
+          } else return b = Cb(c), null !== b && Fc(b), a.blockedOn = c, false;
+          b.shift();
+        }
+        return true;
+      }
+      function Zc(a, b, c) {
+        Xc(a) && c.delete(b);
+      }
+      function $c() {
+        Jc = false;
+        null !== Lc && Xc(Lc) && (Lc = null);
+        null !== Mc && Xc(Mc) && (Mc = null);
+        null !== Nc && Xc(Nc) && (Nc = null);
+        Oc.forEach(Zc);
+        Pc.forEach(Zc);
+      }
+      function ad(a, b) {
+        a.blockedOn === b && (a.blockedOn = null, Jc || (Jc = true, ca.unstable_scheduleCallback(ca.unstable_NormalPriority, $c)));
+      }
+      function bd(a) {
+        function b(b2) {
+          return ad(b2, a);
+        }
+        if (0 < Kc.length) {
+          ad(Kc[0], a);
+          for (var c = 1; c < Kc.length; c++) {
+            var d = Kc[c];
+            d.blockedOn === a && (d.blockedOn = null);
+          }
+        }
+        null !== Lc && ad(Lc, a);
+        null !== Mc && ad(Mc, a);
+        null !== Nc && ad(Nc, a);
+        Oc.forEach(b);
+        Pc.forEach(b);
+        for (c = 0; c < Qc.length; c++) d = Qc[c], d.blockedOn === a && (d.blockedOn = null);
+        for (; 0 < Qc.length && (c = Qc[0], null === c.blockedOn); ) Vc(c), null === c.blockedOn && Qc.shift();
+      }
+      var cd = ua.ReactCurrentBatchConfig;
+      var dd = true;
+      function ed(a, b, c, d) {
+        var e = C2, f = cd.transition;
+        cd.transition = null;
+        try {
+          C2 = 1, fd(a, b, c, d);
+        } finally {
+          C2 = e, cd.transition = f;
+        }
+      }
+      function gd(a, b, c, d) {
+        var e = C2, f = cd.transition;
+        cd.transition = null;
+        try {
+          C2 = 4, fd(a, b, c, d);
+        } finally {
+          C2 = e, cd.transition = f;
+        }
+      }
+      function fd(a, b, c, d) {
+        if (dd) {
+          var e = Yc(a, b, c, d);
+          if (null === e) hd(a, b, d, id, c), Sc(a, d);
+          else if (Uc(e, a, b, c, d)) d.stopPropagation();
+          else if (Sc(a, d), b & 4 && -1 < Rc.indexOf(a)) {
+            for (; null !== e; ) {
+              var f = Cb(e);
+              null !== f && Ec(f);
+              f = Yc(a, b, c, d);
+              null === f && hd(a, b, d, id, c);
+              if (f === e) break;
+              e = f;
+            }
+            null !== e && d.stopPropagation();
+          } else hd(a, b, d, null, c);
+        }
+      }
+      var id = null;
+      function Yc(a, b, c, d) {
+        id = null;
+        a = xb(d);
+        a = Wc(a);
+        if (null !== a) if (b = Vb(a), null === b) a = null;
+        else if (c = b.tag, 13 === c) {
+          a = Wb(b);
+          if (null !== a) return a;
+          a = null;
+        } else if (3 === c) {
+          if (b.stateNode.current.memoizedState.isDehydrated) return 3 === b.tag ? b.stateNode.containerInfo : null;
+          a = null;
+        } else b !== a && (a = null);
+        id = a;
+        return null;
+      }
+      function jd(a) {
+        switch (a) {
+          case "cancel":
+          case "click":
+          case "close":
+          case "contextmenu":
+          case "copy":
+          case "cut":
+          case "auxclick":
+          case "dblclick":
+          case "dragend":
+          case "dragstart":
+          case "drop":
+          case "focusin":
+          case "focusout":
+          case "input":
+          case "invalid":
+          case "keydown":
+          case "keypress":
+          case "keyup":
+          case "mousedown":
+          case "mouseup":
+          case "paste":
+          case "pause":
+          case "play":
+          case "pointercancel":
+          case "pointerdown":
+          case "pointerup":
+          case "ratechange":
+          case "reset":
+          case "resize":
+          case "seeked":
+          case "submit":
+          case "touchcancel":
+          case "touchend":
+          case "touchstart":
+          case "volumechange":
+          case "change":
+          case "selectionchange":
+          case "textInput":
+          case "compositionstart":
+          case "compositionend":
+          case "compositionupdate":
+          case "beforeblur":
+          case "afterblur":
+          case "beforeinput":
+          case "blur":
+          case "fullscreenchange":
+          case "focus":
+          case "hashchange":
+          case "popstate":
+          case "select":
+          case "selectstart":
+            return 1;
+          case "drag":
+          case "dragenter":
+          case "dragexit":
+          case "dragleave":
+          case "dragover":
+          case "mousemove":
+          case "mouseout":
+          case "mouseover":
+          case "pointermove":
+          case "pointerout":
+          case "pointerover":
+          case "scroll":
+          case "toggle":
+          case "touchmove":
+          case "wheel":
+          case "mouseenter":
+          case "mouseleave":
+          case "pointerenter":
+          case "pointerleave":
+            return 4;
+          case "message":
+            switch (ec()) {
+              case fc:
+                return 1;
+              case gc:
+                return 4;
+              case hc:
+              case ic:
+                return 16;
+              case jc:
+                return 536870912;
+              default:
+                return 16;
+            }
+          default:
+            return 16;
+        }
+      }
+      var kd = null;
+      var ld = null;
+      var md = null;
+      function nd() {
+        if (md) return md;
+        var a, b = ld, c = b.length, d, e = "value" in kd ? kd.value : kd.textContent, f = e.length;
+        for (a = 0; a < c && b[a] === e[a]; a++) ;
+        var g = c - a;
+        for (d = 1; d <= g && b[c - d] === e[f - d]; d++) ;
+        return md = e.slice(a, 1 < d ? 1 - d : void 0);
+      }
+      function od(a) {
+        var b = a.keyCode;
+        "charCode" in a ? (a = a.charCode, 0 === a && 13 === b && (a = 13)) : a = b;
+        10 === a && (a = 13);
+        return 32 <= a || 13 === a ? a : 0;
+      }
+      function pd() {
+        return true;
+      }
+      function qd() {
+        return false;
+      }
+      function rd(a) {
+        function b(b2, d, e, f, g) {
+          this._reactName = b2;
+          this._targetInst = e;
+          this.type = d;
+          this.nativeEvent = f;
+          this.target = g;
+          this.currentTarget = null;
+          for (var c in a) a.hasOwnProperty(c) && (b2 = a[c], this[c] = b2 ? b2(f) : f[c]);
+          this.isDefaultPrevented = (null != f.defaultPrevented ? f.defaultPrevented : false === f.returnValue) ? pd : qd;
+          this.isPropagationStopped = qd;
+          return this;
+        }
+        A(b.prototype, { preventDefault: function() {
+          this.defaultPrevented = true;
+          var a2 = this.nativeEvent;
+          a2 && (a2.preventDefault ? a2.preventDefault() : "unknown" !== typeof a2.returnValue && (a2.returnValue = false), this.isDefaultPrevented = pd);
+        }, stopPropagation: function() {
+          var a2 = this.nativeEvent;
+          a2 && (a2.stopPropagation ? a2.stopPropagation() : "unknown" !== typeof a2.cancelBubble && (a2.cancelBubble = true), this.isPropagationStopped = pd);
+        }, persist: function() {
+        }, isPersistent: pd });
+        return b;
+      }
+      var sd = { eventPhase: 0, bubbles: 0, cancelable: 0, timeStamp: function(a) {
+        return a.timeStamp || Date.now();
+      }, defaultPrevented: 0, isTrusted: 0 };
+      var td = rd(sd);
+      var ud = A({}, sd, { view: 0, detail: 0 });
+      var vd = rd(ud);
+      var wd;
+      var xd;
+      var yd;
+      var Ad = A({}, ud, { screenX: 0, screenY: 0, clientX: 0, clientY: 0, pageX: 0, pageY: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, getModifierState: zd, button: 0, buttons: 0, relatedTarget: function(a) {
+        return void 0 === a.relatedTarget ? a.fromElement === a.srcElement ? a.toElement : a.fromElement : a.relatedTarget;
+      }, movementX: function(a) {
+        if ("movementX" in a) return a.movementX;
+        a !== yd && (yd && "mousemove" === a.type ? (wd = a.screenX - yd.screenX, xd = a.screenY - yd.screenY) : xd = wd = 0, yd = a);
+        return wd;
+      }, movementY: function(a) {
+        return "movementY" in a ? a.movementY : xd;
+      } });
+      var Bd = rd(Ad);
+      var Cd = A({}, Ad, { dataTransfer: 0 });
+      var Dd = rd(Cd);
+      var Ed = A({}, ud, { relatedTarget: 0 });
+      var Fd = rd(Ed);
+      var Gd = A({}, sd, { animationName: 0, elapsedTime: 0, pseudoElement: 0 });
+      var Hd = rd(Gd);
+      var Id = A({}, sd, { clipboardData: function(a) {
+        return "clipboardData" in a ? a.clipboardData : window.clipboardData;
+      } });
+      var Jd = rd(Id);
+      var Kd = A({}, sd, { data: 0 });
+      var Ld = rd(Kd);
+      var Md = {
+        Esc: "Escape",
+        Spacebar: " ",
+        Left: "ArrowLeft",
+        Up: "ArrowUp",
+        Right: "ArrowRight",
+        Down: "ArrowDown",
+        Del: "Delete",
+        Win: "OS",
+        Menu: "ContextMenu",
+        Apps: "ContextMenu",
+        Scroll: "ScrollLock",
+        MozPrintableKey: "Unidentified"
+      };
+      var Nd = {
+        8: "Backspace",
+        9: "Tab",
+        12: "Clear",
+        13: "Enter",
+        16: "Shift",
+        17: "Control",
+        18: "Alt",
+        19: "Pause",
+        20: "CapsLock",
+        27: "Escape",
+        32: " ",
+        33: "PageUp",
+        34: "PageDown",
+        35: "End",
+        36: "Home",
+        37: "ArrowLeft",
+        38: "ArrowUp",
+        39: "ArrowRight",
+        40: "ArrowDown",
+        45: "Insert",
+        46: "Delete",
+        112: "F1",
+        113: "F2",
+        114: "F3",
+        115: "F4",
+        116: "F5",
+        117: "F6",
+        118: "F7",
+        119: "F8",
+        120: "F9",
+        121: "F10",
+        122: "F11",
+        123: "F12",
+        144: "NumLock",
+        145: "ScrollLock",
+        224: "Meta"
+      };
+      var Od = { Alt: "altKey", Control: "ctrlKey", Meta: "metaKey", Shift: "shiftKey" };
+      function Pd(a) {
+        var b = this.nativeEvent;
+        return b.getModifierState ? b.getModifierState(a) : (a = Od[a]) ? !!b[a] : false;
+      }
+      function zd() {
+        return Pd;
+      }
+      var Qd = A({}, ud, { key: function(a) {
+        if (a.key) {
+          var b = Md[a.key] || a.key;
+          if ("Unidentified" !== b) return b;
+        }
+        return "keypress" === a.type ? (a = od(a), 13 === a ? "Enter" : String.fromCharCode(a)) : "keydown" === a.type || "keyup" === a.type ? Nd[a.keyCode] || "Unidentified" : "";
+      }, code: 0, location: 0, ctrlKey: 0, shiftKey: 0, altKey: 0, metaKey: 0, repeat: 0, locale: 0, getModifierState: zd, charCode: function(a) {
+        return "keypress" === a.type ? od(a) : 0;
+      }, keyCode: function(a) {
+        return "keydown" === a.type || "keyup" === a.type ? a.keyCode : 0;
+      }, which: function(a) {
+        return "keypress" === a.type ? od(a) : "keydown" === a.type || "keyup" === a.type ? a.keyCode : 0;
+      } });
+      var Rd = rd(Qd);
+      var Sd = A({}, Ad, { pointerId: 0, width: 0, height: 0, pressure: 0, tangentialPressure: 0, tiltX: 0, tiltY: 0, twist: 0, pointerType: 0, isPrimary: 0 });
+      var Td = rd(Sd);
+      var Ud = A({}, ud, { touches: 0, targetTouches: 0, changedTouches: 0, altKey: 0, metaKey: 0, ctrlKey: 0, shiftKey: 0, getModifierState: zd });
+      var Vd = rd(Ud);
+      var Wd = A({}, sd, { propertyName: 0, elapsedTime: 0, pseudoElement: 0 });
+      var Xd = rd(Wd);
+      var Yd = A({}, Ad, {
+        deltaX: function(a) {
+          return "deltaX" in a ? a.deltaX : "wheelDeltaX" in a ? -a.wheelDeltaX : 0;
+        },
+        deltaY: function(a) {
+          return "deltaY" in a ? a.deltaY : "wheelDeltaY" in a ? -a.wheelDeltaY : "wheelDelta" in a ? -a.wheelDelta : 0;
+        },
+        deltaZ: 0,
+        deltaMode: 0
+      });
+      var Zd = rd(Yd);
+      var $d = [9, 13, 27, 32];
+      var ae = ia && "CompositionEvent" in window;
+      var be = null;
+      ia && "documentMode" in document && (be = document.documentMode);
+      var ce = ia && "TextEvent" in window && !be;
+      var de = ia && (!ae || be && 8 < be && 11 >= be);
+      var ee = String.fromCharCode(32);
+      var fe = false;
+      function ge(a, b) {
+        switch (a) {
+          case "keyup":
+            return -1 !== $d.indexOf(b.keyCode);
+          case "keydown":
+            return 229 !== b.keyCode;
+          case "keypress":
+          case "mousedown":
+          case "focusout":
+            return true;
+          default:
+            return false;
+        }
+      }
+      function he(a) {
+        a = a.detail;
+        return "object" === typeof a && "data" in a ? a.data : null;
+      }
+      var ie = false;
+      function je(a, b) {
+        switch (a) {
+          case "compositionend":
+            return he(b);
+          case "keypress":
+            if (32 !== b.which) return null;
+            fe = true;
+            return ee;
+          case "textInput":
+            return a = b.data, a === ee && fe ? null : a;
+          default:
+            return null;
+        }
+      }
+      function ke(a, b) {
+        if (ie) return "compositionend" === a || !ae && ge(a, b) ? (a = nd(), md = ld = kd = null, ie = false, a) : null;
+        switch (a) {
+          case "paste":
+            return null;
+          case "keypress":
+            if (!(b.ctrlKey || b.altKey || b.metaKey) || b.ctrlKey && b.altKey) {
+              if (b.char && 1 < b.char.length) return b.char;
+              if (b.which) return String.fromCharCode(b.which);
+            }
+            return null;
+          case "compositionend":
+            return de && "ko" !== b.locale ? null : b.data;
+          default:
+            return null;
+        }
+      }
+      var le = { color: true, date: true, datetime: true, "datetime-local": true, email: true, month: true, number: true, password: true, range: true, search: true, tel: true, text: true, time: true, url: true, week: true };
+      function me(a) {
+        var b = a && a.nodeName && a.nodeName.toLowerCase();
+        return "input" === b ? !!le[a.type] : "textarea" === b ? true : false;
+      }
+      function ne(a, b, c, d) {
+        Eb(d);
+        b = oe(b, "onChange");
+        0 < b.length && (c = new td("onChange", "change", null, c, d), a.push({ event: c, listeners: b }));
+      }
+      var pe = null;
+      var qe = null;
+      function re(a) {
+        se(a, 0);
+      }
+      function te(a) {
+        var b = ue(a);
+        if (Wa(b)) return a;
+      }
+      function ve(a, b) {
+        if ("change" === a) return b;
+      }
+      var we = false;
+      if (ia) {
+        if (ia) {
+          ye = "oninput" in document;
+          if (!ye) {
+            ze = document.createElement("div");
+            ze.setAttribute("oninput", "return;");
+            ye = "function" === typeof ze.oninput;
+          }
+          xe = ye;
+        } else xe = false;
+        we = xe && (!document.documentMode || 9 < document.documentMode);
+      }
+      var xe;
+      var ye;
+      var ze;
+      function Ae() {
+        pe && (pe.detachEvent("onpropertychange", Be), qe = pe = null);
+      }
+      function Be(a) {
+        if ("value" === a.propertyName && te(qe)) {
+          var b = [];
+          ne(b, qe, a, xb(a));
+          Jb(re, b);
+        }
+      }
+      function Ce(a, b, c) {
+        "focusin" === a ? (Ae(), pe = b, qe = c, pe.attachEvent("onpropertychange", Be)) : "focusout" === a && Ae();
+      }
+      function De(a) {
+        if ("selectionchange" === a || "keyup" === a || "keydown" === a) return te(qe);
+      }
+      function Ee(a, b) {
+        if ("click" === a) return te(b);
+      }
+      function Fe(a, b) {
+        if ("input" === a || "change" === a) return te(b);
+      }
+      function Ge(a, b) {
+        return a === b && (0 !== a || 1 / a === 1 / b) || a !== a && b !== b;
+      }
+      var He = "function" === typeof Object.is ? Object.is : Ge;
+      function Ie(a, b) {
+        if (He(a, b)) return true;
+        if ("object" !== typeof a || null === a || "object" !== typeof b || null === b) return false;
+        var c = Object.keys(a), d = Object.keys(b);
+        if (c.length !== d.length) return false;
+        for (d = 0; d < c.length; d++) {
+          var e = c[d];
+          if (!ja.call(b, e) || !He(a[e], b[e])) return false;
+        }
+        return true;
+      }
+      function Je(a) {
+        for (; a && a.firstChild; ) a = a.firstChild;
+        return a;
+      }
+      function Ke(a, b) {
+        var c = Je(a);
+        a = 0;
+        for (var d; c; ) {
+          if (3 === c.nodeType) {
+            d = a + c.textContent.length;
+            if (a <= b && d >= b) return { node: c, offset: b - a };
+            a = d;
+          }
+          a: {
+            for (; c; ) {
+              if (c.nextSibling) {
+                c = c.nextSibling;
+                break a;
+              }
+              c = c.parentNode;
+            }
+            c = void 0;
+          }
+          c = Je(c);
+        }
+      }
+      function Le(a, b) {
+        return a && b ? a === b ? true : a && 3 === a.nodeType ? false : b && 3 === b.nodeType ? Le(a, b.parentNode) : "contains" in a ? a.contains(b) : a.compareDocumentPosition ? !!(a.compareDocumentPosition(b) & 16) : false : false;
+      }
+      function Me() {
+        for (var a = window, b = Xa(); b instanceof a.HTMLIFrameElement; ) {
+          try {
+            var c = "string" === typeof b.contentWindow.location.href;
+          } catch (d) {
+            c = false;
+          }
+          if (c) a = b.contentWindow;
+          else break;
+          b = Xa(a.document);
+        }
+        return b;
+      }
+      function Ne(a) {
+        var b = a && a.nodeName && a.nodeName.toLowerCase();
+        return b && ("input" === b && ("text" === a.type || "search" === a.type || "tel" === a.type || "url" === a.type || "password" === a.type) || "textarea" === b || "true" === a.contentEditable);
+      }
+      function Oe(a) {
+        var b = Me(), c = a.focusedElem, d = a.selectionRange;
+        if (b !== c && c && c.ownerDocument && Le(c.ownerDocument.documentElement, c)) {
+          if (null !== d && Ne(c)) {
+            if (b = d.start, a = d.end, void 0 === a && (a = b), "selectionStart" in c) c.selectionStart = b, c.selectionEnd = Math.min(a, c.value.length);
+            else if (a = (b = c.ownerDocument || document) && b.defaultView || window, a.getSelection) {
+              a = a.getSelection();
+              var e = c.textContent.length, f = Math.min(d.start, e);
+              d = void 0 === d.end ? f : Math.min(d.end, e);
+              !a.extend && f > d && (e = d, d = f, f = e);
+              e = Ke(c, f);
+              var g = Ke(
+                c,
+                d
+              );
+              e && g && (1 !== a.rangeCount || a.anchorNode !== e.node || a.anchorOffset !== e.offset || a.focusNode !== g.node || a.focusOffset !== g.offset) && (b = b.createRange(), b.setStart(e.node, e.offset), a.removeAllRanges(), f > d ? (a.addRange(b), a.extend(g.node, g.offset)) : (b.setEnd(g.node, g.offset), a.addRange(b)));
+            }
+          }
+          b = [];
+          for (a = c; a = a.parentNode; ) 1 === a.nodeType && b.push({ element: a, left: a.scrollLeft, top: a.scrollTop });
+          "function" === typeof c.focus && c.focus();
+          for (c = 0; c < b.length; c++) a = b[c], a.element.scrollLeft = a.left, a.element.scrollTop = a.top;
+        }
+      }
+      var Pe = ia && "documentMode" in document && 11 >= document.documentMode;
+      var Qe = null;
+      var Re = null;
+      var Se = null;
+      var Te = false;
+      function Ue(a, b, c) {
+        var d = c.window === c ? c.document : 9 === c.nodeType ? c : c.ownerDocument;
+        Te || null == Qe || Qe !== Xa(d) || (d = Qe, "selectionStart" in d && Ne(d) ? d = { start: d.selectionStart, end: d.selectionEnd } : (d = (d.ownerDocument && d.ownerDocument.defaultView || window).getSelection(), d = { anchorNode: d.anchorNode, anchorOffset: d.anchorOffset, focusNode: d.focusNode, focusOffset: d.focusOffset }), Se && Ie(Se, d) || (Se = d, d = oe(Re, "onSelect"), 0 < d.length && (b = new td("onSelect", "select", null, b, c), a.push({ event: b, listeners: d }), b.target = Qe)));
+      }
+      function Ve(a, b) {
+        var c = {};
+        c[a.toLowerCase()] = b.toLowerCase();
+        c["Webkit" + a] = "webkit" + b;
+        c["Moz" + a] = "moz" + b;
+        return c;
+      }
+      var We = { animationend: Ve("Animation", "AnimationEnd"), animationiteration: Ve("Animation", "AnimationIteration"), animationstart: Ve("Animation", "AnimationStart"), transitionend: Ve("Transition", "TransitionEnd") };
+      var Xe = {};
+      var Ye = {};
+      ia && (Ye = document.createElement("div").style, "AnimationEvent" in window || (delete We.animationend.animation, delete We.animationiteration.animation, delete We.animationstart.animation), "TransitionEvent" in window || delete We.transitionend.transition);
+      function Ze(a) {
+        if (Xe[a]) return Xe[a];
+        if (!We[a]) return a;
+        var b = We[a], c;
+        for (c in b) if (b.hasOwnProperty(c) && c in Ye) return Xe[a] = b[c];
+        return a;
+      }
+      var $e = Ze("animationend");
+      var af = Ze("animationiteration");
+      var bf = Ze("animationstart");
+      var cf = Ze("transitionend");
+      var df = /* @__PURE__ */ new Map();
+      var ef = "abort auxClick cancel canPlay canPlayThrough click close contextMenu copy cut drag dragEnd dragEnter dragExit dragLeave dragOver dragStart drop durationChange emptied encrypted ended error gotPointerCapture input invalid keyDown keyPress keyUp load loadedData loadedMetadata loadStart lostPointerCapture mouseDown mouseMove mouseOut mouseOver mouseUp paste pause play playing pointerCancel pointerDown pointerMove pointerOut pointerOver pointerUp progress rateChange reset resize seeked seeking stalled submit suspend timeUpdate touchCancel touchEnd touchStart volumeChange scroll toggle touchMove waiting wheel".split(" ");
+      function ff(a, b) {
+        df.set(a, b);
+        fa(b, [a]);
+      }
+      for (gf = 0; gf < ef.length; gf++) {
+        hf = ef[gf], jf = hf.toLowerCase(), kf = hf[0].toUpperCase() + hf.slice(1);
+        ff(jf, "on" + kf);
+      }
+      var hf;
+      var jf;
+      var kf;
+      var gf;
+      ff($e, "onAnimationEnd");
+      ff(af, "onAnimationIteration");
+      ff(bf, "onAnimationStart");
+      ff("dblclick", "onDoubleClick");
+      ff("focusin", "onFocus");
+      ff("focusout", "onBlur");
+      ff(cf, "onTransitionEnd");
+      ha("onMouseEnter", ["mouseout", "mouseover"]);
+      ha("onMouseLeave", ["mouseout", "mouseover"]);
+      ha("onPointerEnter", ["pointerout", "pointerover"]);
+      ha("onPointerLeave", ["pointerout", "pointerover"]);
+      fa("onChange", "change click focusin focusout input keydown keyup selectionchange".split(" "));
+      fa("onSelect", "focusout contextmenu dragend focusin keydown keyup mousedown mouseup selectionchange".split(" "));
+      fa("onBeforeInput", ["compositionend", "keypress", "textInput", "paste"]);
+      fa("onCompositionEnd", "compositionend focusout keydown keypress keyup mousedown".split(" "));
+      fa("onCompositionStart", "compositionstart focusout keydown keypress keyup mousedown".split(" "));
+      fa("onCompositionUpdate", "compositionupdate focusout keydown keypress keyup mousedown".split(" "));
+      var lf = "abort canplay canplaythrough durationchange emptied encrypted ended error loadeddata loadedmetadata loadstart pause play playing progress ratechange resize seeked seeking stalled suspend timeupdate volumechange waiting".split(" ");
+      var mf = new Set("cancel close invalid load scroll toggle".split(" ").concat(lf));
+      function nf(a, b, c) {
+        var d = a.type || "unknown-event";
+        a.currentTarget = c;
+        Ub(d, b, void 0, a);
+        a.currentTarget = null;
+      }
+      function se(a, b) {
+        b = 0 !== (b & 4);
+        for (var c = 0; c < a.length; c++) {
+          var d = a[c], e = d.event;
+          d = d.listeners;
+          a: {
+            var f = void 0;
+            if (b) for (var g = d.length - 1; 0 <= g; g--) {
+              var h = d[g], k = h.instance, l = h.currentTarget;
+              h = h.listener;
+              if (k !== f && e.isPropagationStopped()) break a;
+              nf(e, h, l);
+              f = k;
+            }
+            else for (g = 0; g < d.length; g++) {
+              h = d[g];
+              k = h.instance;
+              l = h.currentTarget;
+              h = h.listener;
+              if (k !== f && e.isPropagationStopped()) break a;
+              nf(e, h, l);
+              f = k;
+            }
+          }
+        }
+        if (Qb) throw a = Rb, Qb = false, Rb = null, a;
+      }
+      function D(a, b) {
+        var c = b[of];
+        void 0 === c && (c = b[of] = /* @__PURE__ */ new Set());
+        var d = a + "__bubble";
+        c.has(d) || (pf(b, a, 2, false), c.add(d));
+      }
+      function qf(a, b, c) {
+        var d = 0;
+        b && (d |= 4);
+        pf(c, a, d, b);
+      }
+      var rf = "_reactListening" + Math.random().toString(36).slice(2);
+      function sf(a) {
+        if (!a[rf]) {
+          a[rf] = true;
+          da.forEach(function(b2) {
+            "selectionchange" !== b2 && (mf.has(b2) || qf(b2, false, a), qf(b2, true, a));
+          });
+          var b = 9 === a.nodeType ? a : a.ownerDocument;
+          null === b || b[rf] || (b[rf] = true, qf("selectionchange", false, b));
+        }
+      }
+      function pf(a, b, c, d) {
+        switch (jd(b)) {
+          case 1:
+            var e = ed;
+            break;
+          case 4:
+            e = gd;
+            break;
+          default:
+            e = fd;
+        }
+        c = e.bind(null, b, c, a);
+        e = void 0;
+        !Lb || "touchstart" !== b && "touchmove" !== b && "wheel" !== b || (e = true);
+        d ? void 0 !== e ? a.addEventListener(b, c, { capture: true, passive: e }) : a.addEventListener(b, c, true) : void 0 !== e ? a.addEventListener(b, c, { passive: e }) : a.addEventListener(b, c, false);
+      }
+      function hd(a, b, c, d, e) {
+        var f = d;
+        if (0 === (b & 1) && 0 === (b & 2) && null !== d) a: for (; ; ) {
+          if (null === d) return;
+          var g = d.tag;
+          if (3 === g || 4 === g) {
+            var h = d.stateNode.containerInfo;
+            if (h === e || 8 === h.nodeType && h.parentNode === e) break;
+            if (4 === g) for (g = d.return; null !== g; ) {
+              var k = g.tag;
+              if (3 === k || 4 === k) {
+                if (k = g.stateNode.containerInfo, k === e || 8 === k.nodeType && k.parentNode === e) return;
+              }
+              g = g.return;
+            }
+            for (; null !== h; ) {
+              g = Wc(h);
+              if (null === g) return;
+              k = g.tag;
+              if (5 === k || 6 === k) {
+                d = f = g;
+                continue a;
+              }
+              h = h.parentNode;
+            }
+          }
+          d = d.return;
+        }
+        Jb(function() {
+          var d2 = f, e2 = xb(c), g2 = [];
+          a: {
+            var h2 = df.get(a);
+            if (void 0 !== h2) {
+              var k2 = td, n = a;
+              switch (a) {
+                case "keypress":
+                  if (0 === od(c)) break a;
+                case "keydown":
+                case "keyup":
+                  k2 = Rd;
+                  break;
+                case "focusin":
+                  n = "focus";
+                  k2 = Fd;
+                  break;
+                case "focusout":
+                  n = "blur";
+                  k2 = Fd;
+                  break;
+                case "beforeblur":
+                case "afterblur":
+                  k2 = Fd;
+                  break;
+                case "click":
+                  if (2 === c.button) break a;
+                case "auxclick":
+                case "dblclick":
+                case "mousedown":
+                case "mousemove":
+                case "mouseup":
+                case "mouseout":
+                case "mouseover":
+                case "contextmenu":
+                  k2 = Bd;
+                  break;
+                case "drag":
+                case "dragend":
+                case "dragenter":
+                case "dragexit":
+                case "dragleave":
+                case "dragover":
+                case "dragstart":
+                case "drop":
+                  k2 = Dd;
+                  break;
+                case "touchcancel":
+                case "touchend":
+                case "touchmove":
+                case "touchstart":
+                  k2 = Vd;
+                  break;
+                case $e:
+                case af:
+                case bf:
+                  k2 = Hd;
+                  break;
+                case cf:
+                  k2 = Xd;
+                  break;
+                case "scroll":
+                  k2 = vd;
+                  break;
+                case "wheel":
+                  k2 = Zd;
+                  break;
+                case "copy":
+                case "cut":
+                case "paste":
+                  k2 = Jd;
+                  break;
+                case "gotpointercapture":
+                case "lostpointercapture":
+                case "pointercancel":
+                case "pointerdown":
+                case "pointermove":
+                case "pointerout":
+                case "pointerover":
+                case "pointerup":
+                  k2 = Td;
+              }
+              var t = 0 !== (b & 4), J = !t && "scroll" === a, x = t ? null !== h2 ? h2 + "Capture" : null : h2;
+              t = [];
+              for (var w = d2, u; null !== w; ) {
+                u = w;
+                var F = u.stateNode;
+                5 === u.tag && null !== F && (u = F, null !== x && (F = Kb(w, x), null != F && t.push(tf(w, F, u))));
+                if (J) break;
+                w = w.return;
+              }
+              0 < t.length && (h2 = new k2(h2, n, null, c, e2), g2.push({ event: h2, listeners: t }));
+            }
+          }
+          if (0 === (b & 7)) {
+            a: {
+              h2 = "mouseover" === a || "pointerover" === a;
+              k2 = "mouseout" === a || "pointerout" === a;
+              if (h2 && c !== wb && (n = c.relatedTarget || c.fromElement) && (Wc(n) || n[uf])) break a;
+              if (k2 || h2) {
+                h2 = e2.window === e2 ? e2 : (h2 = e2.ownerDocument) ? h2.defaultView || h2.parentWindow : window;
+                if (k2) {
+                  if (n = c.relatedTarget || c.toElement, k2 = d2, n = n ? Wc(n) : null, null !== n && (J = Vb(n), n !== J || 5 !== n.tag && 6 !== n.tag)) n = null;
+                } else k2 = null, n = d2;
+                if (k2 !== n) {
+                  t = Bd;
+                  F = "onMouseLeave";
+                  x = "onMouseEnter";
+                  w = "mouse";
+                  if ("pointerout" === a || "pointerover" === a) t = Td, F = "onPointerLeave", x = "onPointerEnter", w = "pointer";
+                  J = null == k2 ? h2 : ue(k2);
+                  u = null == n ? h2 : ue(n);
+                  h2 = new t(F, w + "leave", k2, c, e2);
+                  h2.target = J;
+                  h2.relatedTarget = u;
+                  F = null;
+                  Wc(e2) === d2 && (t = new t(x, w + "enter", n, c, e2), t.target = u, t.relatedTarget = J, F = t);
+                  J = F;
+                  if (k2 && n) b: {
+                    t = k2;
+                    x = n;
+                    w = 0;
+                    for (u = t; u; u = vf(u)) w++;
+                    u = 0;
+                    for (F = x; F; F = vf(F)) u++;
+                    for (; 0 < w - u; ) t = vf(t), w--;
+                    for (; 0 < u - w; ) x = vf(x), u--;
+                    for (; w--; ) {
+                      if (t === x || null !== x && t === x.alternate) break b;
+                      t = vf(t);
+                      x = vf(x);
+                    }
+                    t = null;
+                  }
+                  else t = null;
+                  null !== k2 && wf(g2, h2, k2, t, false);
+                  null !== n && null !== J && wf(g2, J, n, t, true);
+                }
+              }
+            }
+            a: {
+              h2 = d2 ? ue(d2) : window;
+              k2 = h2.nodeName && h2.nodeName.toLowerCase();
+              if ("select" === k2 || "input" === k2 && "file" === h2.type) var na = ve;
+              else if (me(h2)) if (we) na = Fe;
+              else {
+                na = De;
+                var xa = Ce;
+              }
+              else (k2 = h2.nodeName) && "input" === k2.toLowerCase() && ("checkbox" === h2.type || "radio" === h2.type) && (na = Ee);
+              if (na && (na = na(a, d2))) {
+                ne(g2, na, c, e2);
+                break a;
+              }
+              xa && xa(a, h2, d2);
+              "focusout" === a && (xa = h2._wrapperState) && xa.controlled && "number" === h2.type && cb(h2, "number", h2.value);
+            }
+            xa = d2 ? ue(d2) : window;
+            switch (a) {
+              case "focusin":
+                if (me(xa) || "true" === xa.contentEditable) Qe = xa, Re = d2, Se = null;
+                break;
+              case "focusout":
+                Se = Re = Qe = null;
+                break;
+              case "mousedown":
+                Te = true;
+                break;
+              case "contextmenu":
+              case "mouseup":
+              case "dragend":
+                Te = false;
+                Ue(g2, c, e2);
+                break;
+              case "selectionchange":
+                if (Pe) break;
+              case "keydown":
+              case "keyup":
+                Ue(g2, c, e2);
+            }
+            var $a;
+            if (ae) b: {
+              switch (a) {
+                case "compositionstart":
+                  var ba = "onCompositionStart";
+                  break b;
+                case "compositionend":
+                  ba = "onCompositionEnd";
+                  break b;
+                case "compositionupdate":
+                  ba = "onCompositionUpdate";
+                  break b;
+              }
+              ba = void 0;
+            }
+            else ie ? ge(a, c) && (ba = "onCompositionEnd") : "keydown" === a && 229 === c.keyCode && (ba = "onCompositionStart");
+            ba && (de && "ko" !== c.locale && (ie || "onCompositionStart" !== ba ? "onCompositionEnd" === ba && ie && ($a = nd()) : (kd = e2, ld = "value" in kd ? kd.value : kd.textContent, ie = true)), xa = oe(d2, ba), 0 < xa.length && (ba = new Ld(ba, a, null, c, e2), g2.push({ event: ba, listeners: xa }), $a ? ba.data = $a : ($a = he(c), null !== $a && (ba.data = $a))));
+            if ($a = ce ? je(a, c) : ke(a, c)) d2 = oe(d2, "onBeforeInput"), 0 < d2.length && (e2 = new Ld("onBeforeInput", "beforeinput", null, c, e2), g2.push({ event: e2, listeners: d2 }), e2.data = $a);
+          }
+          se(g2, b);
+        });
+      }
+      function tf(a, b, c) {
+        return { instance: a, listener: b, currentTarget: c };
+      }
+      function oe(a, b) {
+        for (var c = b + "Capture", d = []; null !== a; ) {
+          var e = a, f = e.stateNode;
+          5 === e.tag && null !== f && (e = f, f = Kb(a, c), null != f && d.unshift(tf(a, f, e)), f = Kb(a, b), null != f && d.push(tf(a, f, e)));
+          a = a.return;
+        }
+        return d;
+      }
+      function vf(a) {
+        if (null === a) return null;
+        do
+          a = a.return;
+        while (a && 5 !== a.tag);
+        return a ? a : null;
+      }
+      function wf(a, b, c, d, e) {
+        for (var f = b._reactName, g = []; null !== c && c !== d; ) {
+          var h = c, k = h.alternate, l = h.stateNode;
+          if (null !== k && k === d) break;
+          5 === h.tag && null !== l && (h = l, e ? (k = Kb(c, f), null != k && g.unshift(tf(c, k, h))) : e || (k = Kb(c, f), null != k && g.push(tf(c, k, h))));
+          c = c.return;
+        }
+        0 !== g.length && a.push({ event: b, listeners: g });
+      }
+      var xf = /\r\n?/g;
+      var yf = /\u0000|\uFFFD/g;
+      function zf(a) {
+        return ("string" === typeof a ? a : "" + a).replace(xf, "\n").replace(yf, "");
+      }
+      function Af(a, b, c) {
+        b = zf(b);
+        if (zf(a) !== b && c) throw Error(p(425));
+      }
+      function Bf() {
+      }
+      var Cf = null;
+      var Df = null;
+      function Ef(a, b) {
+        return "textarea" === a || "noscript" === a || "string" === typeof b.children || "number" === typeof b.children || "object" === typeof b.dangerouslySetInnerHTML && null !== b.dangerouslySetInnerHTML && null != b.dangerouslySetInnerHTML.__html;
+      }
+      var Ff = "function" === typeof setTimeout ? setTimeout : void 0;
+      var Gf = "function" === typeof clearTimeout ? clearTimeout : void 0;
+      var Hf = "function" === typeof Promise ? Promise : void 0;
+      var Jf = "function" === typeof queueMicrotask ? queueMicrotask : "undefined" !== typeof Hf ? function(a) {
+        return Hf.resolve(null).then(a).catch(If);
+      } : Ff;
+      function If(a) {
+        setTimeout(function() {
+          throw a;
+        });
+      }
+      function Kf(a, b) {
+        var c = b, d = 0;
+        do {
+          var e = c.nextSibling;
+          a.removeChild(c);
+          if (e && 8 === e.nodeType) if (c = e.data, "/$" === c) {
+            if (0 === d) {
+              a.removeChild(e);
+              bd(b);
+              return;
+            }
+            d--;
+          } else "$" !== c && "$?" !== c && "$!" !== c || d++;
+          c = e;
+        } while (c);
+        bd(b);
+      }
+      function Lf(a) {
+        for (; null != a; a = a.nextSibling) {
+          var b = a.nodeType;
+          if (1 === b || 3 === b) break;
+          if (8 === b) {
+            b = a.data;
+            if ("$" === b || "$!" === b || "$?" === b) break;
+            if ("/$" === b) return null;
+          }
+        }
+        return a;
+      }
+      function Mf(a) {
+        a = a.previousSibling;
+        for (var b = 0; a; ) {
+          if (8 === a.nodeType) {
+            var c = a.data;
+            if ("$" === c || "$!" === c || "$?" === c) {
+              if (0 === b) return a;
+              b--;
+            } else "/$" === c && b++;
+          }
+          a = a.previousSibling;
+        }
+        return null;
+      }
+      var Nf = Math.random().toString(36).slice(2);
+      var Of = "__reactFiber$" + Nf;
+      var Pf = "__reactProps$" + Nf;
+      var uf = "__reactContainer$" + Nf;
+      var of = "__reactEvents$" + Nf;
+      var Qf = "__reactListeners$" + Nf;
+      var Rf = "__reactHandles$" + Nf;
+      function Wc(a) {
+        var b = a[Of];
+        if (b) return b;
+        for (var c = a.parentNode; c; ) {
+          if (b = c[uf] || c[Of]) {
+            c = b.alternate;
+            if (null !== b.child || null !== c && null !== c.child) for (a = Mf(a); null !== a; ) {
+              if (c = a[Of]) return c;
+              a = Mf(a);
+            }
+            return b;
+          }
+          a = c;
+          c = a.parentNode;
+        }
+        return null;
+      }
+      function Cb(a) {
+        a = a[Of] || a[uf];
+        return !a || 5 !== a.tag && 6 !== a.tag && 13 !== a.tag && 3 !== a.tag ? null : a;
+      }
+      function ue(a) {
+        if (5 === a.tag || 6 === a.tag) return a.stateNode;
+        throw Error(p(33));
+      }
+      function Db(a) {
+        return a[Pf] || null;
+      }
+      var Sf = [];
+      var Tf = -1;
+      function Uf(a) {
+        return { current: a };
+      }
+      function E(a) {
+        0 > Tf || (a.current = Sf[Tf], Sf[Tf] = null, Tf--);
+      }
+      function G(a, b) {
+        Tf++;
+        Sf[Tf] = a.current;
+        a.current = b;
+      }
+      var Vf = {};
+      var H = Uf(Vf);
+      var Wf = Uf(false);
+      var Xf = Vf;
+      function Yf(a, b) {
+        var c = a.type.contextTypes;
+        if (!c) return Vf;
+        var d = a.stateNode;
+        if (d && d.__reactInternalMemoizedUnmaskedChildContext === b) return d.__reactInternalMemoizedMaskedChildContext;
+        var e = {}, f;
+        for (f in c) e[f] = b[f];
+        d && (a = a.stateNode, a.__reactInternalMemoizedUnmaskedChildContext = b, a.__reactInternalMemoizedMaskedChildContext = e);
+        return e;
+      }
+      function Zf(a) {
+        a = a.childContextTypes;
+        return null !== a && void 0 !== a;
+      }
+      function $f() {
+        E(Wf);
+        E(H);
+      }
+      function ag(a, b, c) {
+        if (H.current !== Vf) throw Error(p(168));
+        G(H, b);
+        G(Wf, c);
+      }
+      function bg(a, b, c) {
+        var d = a.stateNode;
+        b = b.childContextTypes;
+        if ("function" !== typeof d.getChildContext) return c;
+        d = d.getChildContext();
+        for (var e in d) if (!(e in b)) throw Error(p(108, Ra(a) || "Unknown", e));
+        return A({}, c, d);
+      }
+      function cg(a) {
+        a = (a = a.stateNode) && a.__reactInternalMemoizedMergedChildContext || Vf;
+        Xf = H.current;
+        G(H, a);
+        G(Wf, Wf.current);
+        return true;
+      }
+      function dg(a, b, c) {
+        var d = a.stateNode;
+        if (!d) throw Error(p(169));
+        c ? (a = bg(a, b, Xf), d.__reactInternalMemoizedMergedChildContext = a, E(Wf), E(H), G(H, a)) : E(Wf);
+        G(Wf, c);
+      }
+      var eg = null;
+      var fg = false;
+      var gg = false;
+      function hg(a) {
+        null === eg ? eg = [a] : eg.push(a);
+      }
+      function ig(a) {
+        fg = true;
+        hg(a);
+      }
+      function jg() {
+        if (!gg && null !== eg) {
+          gg = true;
+          var a = 0, b = C2;
+          try {
+            var c = eg;
+            for (C2 = 1; a < c.length; a++) {
+              var d = c[a];
+              do
+                d = d(true);
+              while (null !== d);
+            }
+            eg = null;
+            fg = false;
+          } catch (e) {
+            throw null !== eg && (eg = eg.slice(a + 1)), ac(fc, jg), e;
+          } finally {
+            C2 = b, gg = false;
+          }
+        }
+        return null;
+      }
+      var kg = [];
+      var lg = 0;
+      var mg = null;
+      var ng = 0;
+      var og = [];
+      var pg = 0;
+      var qg = null;
+      var rg = 1;
+      var sg = "";
+      function tg(a, b) {
+        kg[lg++] = ng;
+        kg[lg++] = mg;
+        mg = a;
+        ng = b;
+      }
+      function ug(a, b, c) {
+        og[pg++] = rg;
+        og[pg++] = sg;
+        og[pg++] = qg;
+        qg = a;
+        var d = rg;
+        a = sg;
+        var e = 32 - oc(d) - 1;
+        d &= ~(1 << e);
+        c += 1;
+        var f = 32 - oc(b) + e;
+        if (30 < f) {
+          var g = e - e % 5;
+          f = (d & (1 << g) - 1).toString(32);
+          d >>= g;
+          e -= g;
+          rg = 1 << 32 - oc(b) + e | c << e | d;
+          sg = f + a;
+        } else rg = 1 << f | c << e | d, sg = a;
+      }
+      function vg(a) {
+        null !== a.return && (tg(a, 1), ug(a, 1, 0));
+      }
+      function wg(a) {
+        for (; a === mg; ) mg = kg[--lg], kg[lg] = null, ng = kg[--lg], kg[lg] = null;
+        for (; a === qg; ) qg = og[--pg], og[pg] = null, sg = og[--pg], og[pg] = null, rg = og[--pg], og[pg] = null;
+      }
+      var xg = null;
+      var yg = null;
+      var I = false;
+      var zg = null;
+      function Ag(a, b) {
+        var c = Bg(5, null, null, 0);
+        c.elementType = "DELETED";
+        c.stateNode = b;
+        c.return = a;
+        b = a.deletions;
+        null === b ? (a.deletions = [c], a.flags |= 16) : b.push(c);
+      }
+      function Cg(a, b) {
+        switch (a.tag) {
+          case 5:
+            var c = a.type;
+            b = 1 !== b.nodeType || c.toLowerCase() !== b.nodeName.toLowerCase() ? null : b;
+            return null !== b ? (a.stateNode = b, xg = a, yg = Lf(b.firstChild), true) : false;
+          case 6:
+            return b = "" === a.pendingProps || 3 !== b.nodeType ? null : b, null !== b ? (a.stateNode = b, xg = a, yg = null, true) : false;
+          case 13:
+            return b = 8 !== b.nodeType ? null : b, null !== b ? (c = null !== qg ? { id: rg, overflow: sg } : null, a.memoizedState = { dehydrated: b, treeContext: c, retryLane: 1073741824 }, c = Bg(18, null, null, 0), c.stateNode = b, c.return = a, a.child = c, xg = a, yg = null, true) : false;
+          default:
+            return false;
+        }
+      }
+      function Dg(a) {
+        return 0 !== (a.mode & 1) && 0 === (a.flags & 128);
+      }
+      function Eg(a) {
+        if (I) {
+          var b = yg;
+          if (b) {
+            var c = b;
+            if (!Cg(a, b)) {
+              if (Dg(a)) throw Error(p(418));
+              b = Lf(c.nextSibling);
+              var d = xg;
+              b && Cg(a, b) ? Ag(d, c) : (a.flags = a.flags & -4097 | 2, I = false, xg = a);
+            }
+          } else {
+            if (Dg(a)) throw Error(p(418));
+            a.flags = a.flags & -4097 | 2;
+            I = false;
+            xg = a;
+          }
+        }
+      }
+      function Fg(a) {
+        for (a = a.return; null !== a && 5 !== a.tag && 3 !== a.tag && 13 !== a.tag; ) a = a.return;
+        xg = a;
+      }
+      function Gg(a) {
+        if (a !== xg) return false;
+        if (!I) return Fg(a), I = true, false;
+        var b;
+        (b = 3 !== a.tag) && !(b = 5 !== a.tag) && (b = a.type, b = "head" !== b && "body" !== b && !Ef(a.type, a.memoizedProps));
+        if (b && (b = yg)) {
+          if (Dg(a)) throw Hg(), Error(p(418));
+          for (; b; ) Ag(a, b), b = Lf(b.nextSibling);
+        }
+        Fg(a);
+        if (13 === a.tag) {
+          a = a.memoizedState;
+          a = null !== a ? a.dehydrated : null;
+          if (!a) throw Error(p(317));
+          a: {
+            a = a.nextSibling;
+            for (b = 0; a; ) {
+              if (8 === a.nodeType) {
+                var c = a.data;
+                if ("/$" === c) {
+                  if (0 === b) {
+                    yg = Lf(a.nextSibling);
+                    break a;
+                  }
+                  b--;
+                } else "$" !== c && "$!" !== c && "$?" !== c || b++;
+              }
+              a = a.nextSibling;
+            }
+            yg = null;
+          }
+        } else yg = xg ? Lf(a.stateNode.nextSibling) : null;
+        return true;
+      }
+      function Hg() {
+        for (var a = yg; a; ) a = Lf(a.nextSibling);
+      }
+      function Ig() {
+        yg = xg = null;
+        I = false;
+      }
+      function Jg(a) {
+        null === zg ? zg = [a] : zg.push(a);
+      }
+      var Kg = ua.ReactCurrentBatchConfig;
+      function Lg(a, b, c) {
+        a = c.ref;
+        if (null !== a && "function" !== typeof a && "object" !== typeof a) {
+          if (c._owner) {
+            c = c._owner;
+            if (c) {
+              if (1 !== c.tag) throw Error(p(309));
+              var d = c.stateNode;
+            }
+            if (!d) throw Error(p(147, a));
+            var e = d, f = "" + a;
+            if (null !== b && null !== b.ref && "function" === typeof b.ref && b.ref._stringRef === f) return b.ref;
+            b = function(a2) {
+              var b2 = e.refs;
+              null === a2 ? delete b2[f] : b2[f] = a2;
+            };
+            b._stringRef = f;
+            return b;
+          }
+          if ("string" !== typeof a) throw Error(p(284));
+          if (!c._owner) throw Error(p(290, a));
+        }
+        return a;
+      }
+      function Mg(a, b) {
+        a = Object.prototype.toString.call(b);
+        throw Error(p(31, "[object Object]" === a ? "object with keys {" + Object.keys(b).join(", ") + "}" : a));
+      }
+      function Ng(a) {
+        var b = a._init;
+        return b(a._payload);
+      }
+      function Og(a) {
+        function b(b2, c2) {
+          if (a) {
+            var d2 = b2.deletions;
+            null === d2 ? (b2.deletions = [c2], b2.flags |= 16) : d2.push(c2);
+          }
+        }
+        function c(c2, d2) {
+          if (!a) return null;
+          for (; null !== d2; ) b(c2, d2), d2 = d2.sibling;
+          return null;
+        }
+        function d(a2, b2) {
+          for (a2 = /* @__PURE__ */ new Map(); null !== b2; ) null !== b2.key ? a2.set(b2.key, b2) : a2.set(b2.index, b2), b2 = b2.sibling;
+          return a2;
+        }
+        function e(a2, b2) {
+          a2 = Pg(a2, b2);
+          a2.index = 0;
+          a2.sibling = null;
+          return a2;
+        }
+        function f(b2, c2, d2) {
+          b2.index = d2;
+          if (!a) return b2.flags |= 1048576, c2;
+          d2 = b2.alternate;
+          if (null !== d2) return d2 = d2.index, d2 < c2 ? (b2.flags |= 2, c2) : d2;
+          b2.flags |= 2;
+          return c2;
+        }
+        function g(b2) {
+          a && null === b2.alternate && (b2.flags |= 2);
+          return b2;
+        }
+        function h(a2, b2, c2, d2) {
+          if (null === b2 || 6 !== b2.tag) return b2 = Qg(c2, a2.mode, d2), b2.return = a2, b2;
+          b2 = e(b2, c2);
+          b2.return = a2;
+          return b2;
+        }
+        function k(a2, b2, c2, d2) {
+          var f2 = c2.type;
+          if (f2 === ya) return m(a2, b2, c2.props.children, d2, c2.key);
+          if (null !== b2 && (b2.elementType === f2 || "object" === typeof f2 && null !== f2 && f2.$$typeof === Ha && Ng(f2) === b2.type)) return d2 = e(b2, c2.props), d2.ref = Lg(a2, b2, c2), d2.return = a2, d2;
+          d2 = Rg(c2.type, c2.key, c2.props, null, a2.mode, d2);
+          d2.ref = Lg(a2, b2, c2);
+          d2.return = a2;
+          return d2;
+        }
+        function l(a2, b2, c2, d2) {
+          if (null === b2 || 4 !== b2.tag || b2.stateNode.containerInfo !== c2.containerInfo || b2.stateNode.implementation !== c2.implementation) return b2 = Sg(c2, a2.mode, d2), b2.return = a2, b2;
+          b2 = e(b2, c2.children || []);
+          b2.return = a2;
+          return b2;
+        }
+        function m(a2, b2, c2, d2, f2) {
+          if (null === b2 || 7 !== b2.tag) return b2 = Tg(c2, a2.mode, d2, f2), b2.return = a2, b2;
+          b2 = e(b2, c2);
+          b2.return = a2;
+          return b2;
+        }
+        function q(a2, b2, c2) {
+          if ("string" === typeof b2 && "" !== b2 || "number" === typeof b2) return b2 = Qg("" + b2, a2.mode, c2), b2.return = a2, b2;
+          if ("object" === typeof b2 && null !== b2) {
+            switch (b2.$$typeof) {
+              case va:
+                return c2 = Rg(b2.type, b2.key, b2.props, null, a2.mode, c2), c2.ref = Lg(a2, null, b2), c2.return = a2, c2;
+              case wa:
+                return b2 = Sg(b2, a2.mode, c2), b2.return = a2, b2;
+              case Ha:
+                var d2 = b2._init;
+                return q(a2, d2(b2._payload), c2);
+            }
+            if (eb(b2) || Ka(b2)) return b2 = Tg(b2, a2.mode, c2, null), b2.return = a2, b2;
+            Mg(a2, b2);
+          }
+          return null;
+        }
+        function r(a2, b2, c2, d2) {
+          var e2 = null !== b2 ? b2.key : null;
+          if ("string" === typeof c2 && "" !== c2 || "number" === typeof c2) return null !== e2 ? null : h(a2, b2, "" + c2, d2);
+          if ("object" === typeof c2 && null !== c2) {
+            switch (c2.$$typeof) {
+              case va:
+                return c2.key === e2 ? k(a2, b2, c2, d2) : null;
+              case wa:
+                return c2.key === e2 ? l(a2, b2, c2, d2) : null;
+              case Ha:
+                return e2 = c2._init, r(
+                  a2,
+                  b2,
+                  e2(c2._payload),
+                  d2
+                );
+            }
+            if (eb(c2) || Ka(c2)) return null !== e2 ? null : m(a2, b2, c2, d2, null);
+            Mg(a2, c2);
+          }
+          return null;
+        }
+        function y(a2, b2, c2, d2, e2) {
+          if ("string" === typeof d2 && "" !== d2 || "number" === typeof d2) return a2 = a2.get(c2) || null, h(b2, a2, "" + d2, e2);
+          if ("object" === typeof d2 && null !== d2) {
+            switch (d2.$$typeof) {
+              case va:
+                return a2 = a2.get(null === d2.key ? c2 : d2.key) || null, k(b2, a2, d2, e2);
+              case wa:
+                return a2 = a2.get(null === d2.key ? c2 : d2.key) || null, l(b2, a2, d2, e2);
+              case Ha:
+                var f2 = d2._init;
+                return y(a2, b2, c2, f2(d2._payload), e2);
+            }
+            if (eb(d2) || Ka(d2)) return a2 = a2.get(c2) || null, m(b2, a2, d2, e2, null);
+            Mg(b2, d2);
+          }
+          return null;
+        }
+        function n(e2, g2, h2, k2) {
+          for (var l2 = null, m2 = null, u = g2, w = g2 = 0, x = null; null !== u && w < h2.length; w++) {
+            u.index > w ? (x = u, u = null) : x = u.sibling;
+            var n2 = r(e2, u, h2[w], k2);
+            if (null === n2) {
+              null === u && (u = x);
+              break;
+            }
+            a && u && null === n2.alternate && b(e2, u);
+            g2 = f(n2, g2, w);
+            null === m2 ? l2 = n2 : m2.sibling = n2;
+            m2 = n2;
+            u = x;
+          }
+          if (w === h2.length) return c(e2, u), I && tg(e2, w), l2;
+          if (null === u) {
+            for (; w < h2.length; w++) u = q(e2, h2[w], k2), null !== u && (g2 = f(u, g2, w), null === m2 ? l2 = u : m2.sibling = u, m2 = u);
+            I && tg(e2, w);
+            return l2;
+          }
+          for (u = d(e2, u); w < h2.length; w++) x = y(u, e2, w, h2[w], k2), null !== x && (a && null !== x.alternate && u.delete(null === x.key ? w : x.key), g2 = f(x, g2, w), null === m2 ? l2 = x : m2.sibling = x, m2 = x);
+          a && u.forEach(function(a2) {
+            return b(e2, a2);
+          });
+          I && tg(e2, w);
+          return l2;
+        }
+        function t(e2, g2, h2, k2) {
+          var l2 = Ka(h2);
+          if ("function" !== typeof l2) throw Error(p(150));
+          h2 = l2.call(h2);
+          if (null == h2) throw Error(p(151));
+          for (var u = l2 = null, m2 = g2, w = g2 = 0, x = null, n2 = h2.next(); null !== m2 && !n2.done; w++, n2 = h2.next()) {
+            m2.index > w ? (x = m2, m2 = null) : x = m2.sibling;
+            var t2 = r(e2, m2, n2.value, k2);
+            if (null === t2) {
+              null === m2 && (m2 = x);
+              break;
+            }
+            a && m2 && null === t2.alternate && b(e2, m2);
+            g2 = f(t2, g2, w);
+            null === u ? l2 = t2 : u.sibling = t2;
+            u = t2;
+            m2 = x;
+          }
+          if (n2.done) return c(
+            e2,
+            m2
+          ), I && tg(e2, w), l2;
+          if (null === m2) {
+            for (; !n2.done; w++, n2 = h2.next()) n2 = q(e2, n2.value, k2), null !== n2 && (g2 = f(n2, g2, w), null === u ? l2 = n2 : u.sibling = n2, u = n2);
+            I && tg(e2, w);
+            return l2;
+          }
+          for (m2 = d(e2, m2); !n2.done; w++, n2 = h2.next()) n2 = y(m2, e2, w, n2.value, k2), null !== n2 && (a && null !== n2.alternate && m2.delete(null === n2.key ? w : n2.key), g2 = f(n2, g2, w), null === u ? l2 = n2 : u.sibling = n2, u = n2);
+          a && m2.forEach(function(a2) {
+            return b(e2, a2);
+          });
+          I && tg(e2, w);
+          return l2;
+        }
+        function J(a2, d2, f2, h2) {
+          "object" === typeof f2 && null !== f2 && f2.type === ya && null === f2.key && (f2 = f2.props.children);
+          if ("object" === typeof f2 && null !== f2) {
+            switch (f2.$$typeof) {
+              case va:
+                a: {
+                  for (var k2 = f2.key, l2 = d2; null !== l2; ) {
+                    if (l2.key === k2) {
+                      k2 = f2.type;
+                      if (k2 === ya) {
+                        if (7 === l2.tag) {
+                          c(a2, l2.sibling);
+                          d2 = e(l2, f2.props.children);
+                          d2.return = a2;
+                          a2 = d2;
+                          break a;
+                        }
+                      } else if (l2.elementType === k2 || "object" === typeof k2 && null !== k2 && k2.$$typeof === Ha && Ng(k2) === l2.type) {
+                        c(a2, l2.sibling);
+                        d2 = e(l2, f2.props);
+                        d2.ref = Lg(a2, l2, f2);
+                        d2.return = a2;
+                        a2 = d2;
+                        break a;
+                      }
+                      c(a2, l2);
+                      break;
+                    } else b(a2, l2);
+                    l2 = l2.sibling;
+                  }
+                  f2.type === ya ? (d2 = Tg(f2.props.children, a2.mode, h2, f2.key), d2.return = a2, a2 = d2) : (h2 = Rg(f2.type, f2.key, f2.props, null, a2.mode, h2), h2.ref = Lg(a2, d2, f2), h2.return = a2, a2 = h2);
+                }
+                return g(a2);
+              case wa:
+                a: {
+                  for (l2 = f2.key; null !== d2; ) {
+                    if (d2.key === l2) if (4 === d2.tag && d2.stateNode.containerInfo === f2.containerInfo && d2.stateNode.implementation === f2.implementation) {
+                      c(a2, d2.sibling);
+                      d2 = e(d2, f2.children || []);
+                      d2.return = a2;
+                      a2 = d2;
+                      break a;
+                    } else {
+                      c(a2, d2);
+                      break;
+                    }
+                    else b(a2, d2);
+                    d2 = d2.sibling;
+                  }
+                  d2 = Sg(f2, a2.mode, h2);
+                  d2.return = a2;
+                  a2 = d2;
+                }
+                return g(a2);
+              case Ha:
+                return l2 = f2._init, J(a2, d2, l2(f2._payload), h2);
+            }
+            if (eb(f2)) return n(a2, d2, f2, h2);
+            if (Ka(f2)) return t(a2, d2, f2, h2);
+            Mg(a2, f2);
+          }
+          return "string" === typeof f2 && "" !== f2 || "number" === typeof f2 ? (f2 = "" + f2, null !== d2 && 6 === d2.tag ? (c(a2, d2.sibling), d2 = e(d2, f2), d2.return = a2, a2 = d2) : (c(a2, d2), d2 = Qg(f2, a2.mode, h2), d2.return = a2, a2 = d2), g(a2)) : c(a2, d2);
+        }
+        return J;
+      }
+      var Ug = Og(true);
+      var Vg = Og(false);
+      var Wg = Uf(null);
+      var Xg = null;
+      var Yg = null;
+      var Zg = null;
+      function $g() {
+        Zg = Yg = Xg = null;
+      }
+      function ah(a) {
+        var b = Wg.current;
+        E(Wg);
+        a._currentValue = b;
+      }
+      function bh(a, b, c) {
+        for (; null !== a; ) {
+          var d = a.alternate;
+          (a.childLanes & b) !== b ? (a.childLanes |= b, null !== d && (d.childLanes |= b)) : null !== d && (d.childLanes & b) !== b && (d.childLanes |= b);
+          if (a === c) break;
+          a = a.return;
+        }
+      }
+      function ch(a, b) {
+        Xg = a;
+        Zg = Yg = null;
+        a = a.dependencies;
+        null !== a && null !== a.firstContext && (0 !== (a.lanes & b) && (dh = true), a.firstContext = null);
+      }
+      function eh(a) {
+        var b = a._currentValue;
+        if (Zg !== a) if (a = { context: a, memoizedValue: b, next: null }, null === Yg) {
+          if (null === Xg) throw Error(p(308));
+          Yg = a;
+          Xg.dependencies = { lanes: 0, firstContext: a };
+        } else Yg = Yg.next = a;
+        return b;
+      }
+      var fh = null;
+      function gh(a) {
+        null === fh ? fh = [a] : fh.push(a);
+      }
+      function hh(a, b, c, d) {
+        var e = b.interleaved;
+        null === e ? (c.next = c, gh(b)) : (c.next = e.next, e.next = c);
+        b.interleaved = c;
+        return ih(a, d);
+      }
+      function ih(a, b) {
+        a.lanes |= b;
+        var c = a.alternate;
+        null !== c && (c.lanes |= b);
+        c = a;
+        for (a = a.return; null !== a; ) a.childLanes |= b, c = a.alternate, null !== c && (c.childLanes |= b), c = a, a = a.return;
+        return 3 === c.tag ? c.stateNode : null;
+      }
+      var jh = false;
+      function kh(a) {
+        a.updateQueue = { baseState: a.memoizedState, firstBaseUpdate: null, lastBaseUpdate: null, shared: { pending: null, interleaved: null, lanes: 0 }, effects: null };
+      }
+      function lh(a, b) {
+        a = a.updateQueue;
+        b.updateQueue === a && (b.updateQueue = { baseState: a.baseState, firstBaseUpdate: a.firstBaseUpdate, lastBaseUpdate: a.lastBaseUpdate, shared: a.shared, effects: a.effects });
+      }
+      function mh(a, b) {
+        return { eventTime: a, lane: b, tag: 0, payload: null, callback: null, next: null };
+      }
+      function nh(a, b, c) {
+        var d = a.updateQueue;
+        if (null === d) return null;
+        d = d.shared;
+        if (0 !== (K & 2)) {
+          var e = d.pending;
+          null === e ? b.next = b : (b.next = e.next, e.next = b);
+          d.pending = b;
+          return ih(a, c);
+        }
+        e = d.interleaved;
+        null === e ? (b.next = b, gh(d)) : (b.next = e.next, e.next = b);
+        d.interleaved = b;
+        return ih(a, c);
+      }
+      function oh(a, b, c) {
+        b = b.updateQueue;
+        if (null !== b && (b = b.shared, 0 !== (c & 4194240))) {
+          var d = b.lanes;
+          d &= a.pendingLanes;
+          c |= d;
+          b.lanes = c;
+          Cc(a, c);
+        }
+      }
+      function ph(a, b) {
+        var c = a.updateQueue, d = a.alternate;
+        if (null !== d && (d = d.updateQueue, c === d)) {
+          var e = null, f = null;
+          c = c.firstBaseUpdate;
+          if (null !== c) {
+            do {
+              var g = { eventTime: c.eventTime, lane: c.lane, tag: c.tag, payload: c.payload, callback: c.callback, next: null };
+              null === f ? e = f = g : f = f.next = g;
+              c = c.next;
+            } while (null !== c);
+            null === f ? e = f = b : f = f.next = b;
+          } else e = f = b;
+          c = { baseState: d.baseState, firstBaseUpdate: e, lastBaseUpdate: f, shared: d.shared, effects: d.effects };
+          a.updateQueue = c;
+          return;
+        }
+        a = c.lastBaseUpdate;
+        null === a ? c.firstBaseUpdate = b : a.next = b;
+        c.lastBaseUpdate = b;
+      }
+      function qh(a, b, c, d) {
+        var e = a.updateQueue;
+        jh = false;
+        var f = e.firstBaseUpdate, g = e.lastBaseUpdate, h = e.shared.pending;
+        if (null !== h) {
+          e.shared.pending = null;
+          var k = h, l = k.next;
+          k.next = null;
+          null === g ? f = l : g.next = l;
+          g = k;
+          var m = a.alternate;
+          null !== m && (m = m.updateQueue, h = m.lastBaseUpdate, h !== g && (null === h ? m.firstBaseUpdate = l : h.next = l, m.lastBaseUpdate = k));
+        }
+        if (null !== f) {
+          var q = e.baseState;
+          g = 0;
+          m = l = k = null;
+          h = f;
+          do {
+            var r = h.lane, y = h.eventTime;
+            if ((d & r) === r) {
+              null !== m && (m = m.next = {
+                eventTime: y,
+                lane: 0,
+                tag: h.tag,
+                payload: h.payload,
+                callback: h.callback,
+                next: null
+              });
+              a: {
+                var n = a, t = h;
+                r = b;
+                y = c;
+                switch (t.tag) {
+                  case 1:
+                    n = t.payload;
+                    if ("function" === typeof n) {
+                      q = n.call(y, q, r);
+                      break a;
+                    }
+                    q = n;
+                    break a;
+                  case 3:
+                    n.flags = n.flags & -65537 | 128;
+                  case 0:
+                    n = t.payload;
+                    r = "function" === typeof n ? n.call(y, q, r) : n;
+                    if (null === r || void 0 === r) break a;
+                    q = A({}, q, r);
+                    break a;
+                  case 2:
+                    jh = true;
+                }
+              }
+              null !== h.callback && 0 !== h.lane && (a.flags |= 64, r = e.effects, null === r ? e.effects = [h] : r.push(h));
+            } else y = { eventTime: y, lane: r, tag: h.tag, payload: h.payload, callback: h.callback, next: null }, null === m ? (l = m = y, k = q) : m = m.next = y, g |= r;
+            h = h.next;
+            if (null === h) if (h = e.shared.pending, null === h) break;
+            else r = h, h = r.next, r.next = null, e.lastBaseUpdate = r, e.shared.pending = null;
+          } while (1);
+          null === m && (k = q);
+          e.baseState = k;
+          e.firstBaseUpdate = l;
+          e.lastBaseUpdate = m;
+          b = e.shared.interleaved;
+          if (null !== b) {
+            e = b;
+            do
+              g |= e.lane, e = e.next;
+            while (e !== b);
+          } else null === f && (e.shared.lanes = 0);
+          rh |= g;
+          a.lanes = g;
+          a.memoizedState = q;
+        }
+      }
+      function sh(a, b, c) {
+        a = b.effects;
+        b.effects = null;
+        if (null !== a) for (b = 0; b < a.length; b++) {
+          var d = a[b], e = d.callback;
+          if (null !== e) {
+            d.callback = null;
+            d = c;
+            if ("function" !== typeof e) throw Error(p(191, e));
+            e.call(d);
+          }
+        }
+      }
+      var th = {};
+      var uh = Uf(th);
+      var vh = Uf(th);
+      var wh = Uf(th);
+      function xh(a) {
+        if (a === th) throw Error(p(174));
+        return a;
+      }
+      function yh(a, b) {
+        G(wh, b);
+        G(vh, a);
+        G(uh, th);
+        a = b.nodeType;
+        switch (a) {
+          case 9:
+          case 11:
+            b = (b = b.documentElement) ? b.namespaceURI : lb(null, "");
+            break;
+          default:
+            a = 8 === a ? b.parentNode : b, b = a.namespaceURI || null, a = a.tagName, b = lb(b, a);
+        }
+        E(uh);
+        G(uh, b);
+      }
+      function zh() {
+        E(uh);
+        E(vh);
+        E(wh);
+      }
+      function Ah(a) {
+        xh(wh.current);
+        var b = xh(uh.current);
+        var c = lb(b, a.type);
+        b !== c && (G(vh, a), G(uh, c));
+      }
+      function Bh(a) {
+        vh.current === a && (E(uh), E(vh));
+      }
+      var L = Uf(0);
+      function Ch(a) {
+        for (var b = a; null !== b; ) {
+          if (13 === b.tag) {
+            var c = b.memoizedState;
+            if (null !== c && (c = c.dehydrated, null === c || "$?" === c.data || "$!" === c.data)) return b;
+          } else if (19 === b.tag && void 0 !== b.memoizedProps.revealOrder) {
+            if (0 !== (b.flags & 128)) return b;
+          } else if (null !== b.child) {
+            b.child.return = b;
+            b = b.child;
+            continue;
+          }
+          if (b === a) break;
+          for (; null === b.sibling; ) {
+            if (null === b.return || b.return === a) return null;
+            b = b.return;
+          }
+          b.sibling.return = b.return;
+          b = b.sibling;
+        }
+        return null;
+      }
+      var Dh = [];
+      function Eh() {
+        for (var a = 0; a < Dh.length; a++) Dh[a]._workInProgressVersionPrimary = null;
+        Dh.length = 0;
+      }
+      var Fh = ua.ReactCurrentDispatcher;
+      var Gh = ua.ReactCurrentBatchConfig;
+      var Hh = 0;
+      var M = null;
+      var N = null;
+      var O = null;
+      var Ih = false;
+      var Jh = false;
+      var Kh = 0;
+      var Lh = 0;
+      function P() {
+        throw Error(p(321));
+      }
+      function Mh(a, b) {
+        if (null === b) return false;
+        for (var c = 0; c < b.length && c < a.length; c++) if (!He(a[c], b[c])) return false;
+        return true;
+      }
+      function Nh(a, b, c, d, e, f) {
+        Hh = f;
+        M = b;
+        b.memoizedState = null;
+        b.updateQueue = null;
+        b.lanes = 0;
+        Fh.current = null === a || null === a.memoizedState ? Oh : Ph;
+        a = c(d, e);
+        if (Jh) {
+          f = 0;
+          do {
+            Jh = false;
+            Kh = 0;
+            if (25 <= f) throw Error(p(301));
+            f += 1;
+            O = N = null;
+            b.updateQueue = null;
+            Fh.current = Qh;
+            a = c(d, e);
+          } while (Jh);
+        }
+        Fh.current = Rh;
+        b = null !== N && null !== N.next;
+        Hh = 0;
+        O = N = M = null;
+        Ih = false;
+        if (b) throw Error(p(300));
+        return a;
+      }
+      function Sh() {
+        var a = 0 !== Kh;
+        Kh = 0;
+        return a;
+      }
+      function Th() {
+        var a = { memoizedState: null, baseState: null, baseQueue: null, queue: null, next: null };
+        null === O ? M.memoizedState = O = a : O = O.next = a;
+        return O;
+      }
+      function Uh() {
+        if (null === N) {
+          var a = M.alternate;
+          a = null !== a ? a.memoizedState : null;
+        } else a = N.next;
+        var b = null === O ? M.memoizedState : O.next;
+        if (null !== b) O = b, N = a;
+        else {
+          if (null === a) throw Error(p(310));
+          N = a;
+          a = { memoizedState: N.memoizedState, baseState: N.baseState, baseQueue: N.baseQueue, queue: N.queue, next: null };
+          null === O ? M.memoizedState = O = a : O = O.next = a;
+        }
+        return O;
+      }
+      function Vh(a, b) {
+        return "function" === typeof b ? b(a) : b;
+      }
+      function Wh(a) {
+        var b = Uh(), c = b.queue;
+        if (null === c) throw Error(p(311));
+        c.lastRenderedReducer = a;
+        var d = N, e = d.baseQueue, f = c.pending;
+        if (null !== f) {
+          if (null !== e) {
+            var g = e.next;
+            e.next = f.next;
+            f.next = g;
+          }
+          d.baseQueue = e = f;
+          c.pending = null;
+        }
+        if (null !== e) {
+          f = e.next;
+          d = d.baseState;
+          var h = g = null, k = null, l = f;
+          do {
+            var m = l.lane;
+            if ((Hh & m) === m) null !== k && (k = k.next = { lane: 0, action: l.action, hasEagerState: l.hasEagerState, eagerState: l.eagerState, next: null }), d = l.hasEagerState ? l.eagerState : a(d, l.action);
+            else {
+              var q = {
+                lane: m,
+                action: l.action,
+                hasEagerState: l.hasEagerState,
+                eagerState: l.eagerState,
+                next: null
+              };
+              null === k ? (h = k = q, g = d) : k = k.next = q;
+              M.lanes |= m;
+              rh |= m;
+            }
+            l = l.next;
+          } while (null !== l && l !== f);
+          null === k ? g = d : k.next = h;
+          He(d, b.memoizedState) || (dh = true);
+          b.memoizedState = d;
+          b.baseState = g;
+          b.baseQueue = k;
+          c.lastRenderedState = d;
+        }
+        a = c.interleaved;
+        if (null !== a) {
+          e = a;
+          do
+            f = e.lane, M.lanes |= f, rh |= f, e = e.next;
+          while (e !== a);
+        } else null === e && (c.lanes = 0);
+        return [b.memoizedState, c.dispatch];
+      }
+      function Xh(a) {
+        var b = Uh(), c = b.queue;
+        if (null === c) throw Error(p(311));
+        c.lastRenderedReducer = a;
+        var d = c.dispatch, e = c.pending, f = b.memoizedState;
+        if (null !== e) {
+          c.pending = null;
+          var g = e = e.next;
+          do
+            f = a(f, g.action), g = g.next;
+          while (g !== e);
+          He(f, b.memoizedState) || (dh = true);
+          b.memoizedState = f;
+          null === b.baseQueue && (b.baseState = f);
+          c.lastRenderedState = f;
+        }
+        return [f, d];
+      }
+      function Yh() {
+      }
+      function Zh(a, b) {
+        var c = M, d = Uh(), e = b(), f = !He(d.memoizedState, e);
+        f && (d.memoizedState = e, dh = true);
+        d = d.queue;
+        $h(ai.bind(null, c, d, a), [a]);
+        if (d.getSnapshot !== b || f || null !== O && O.memoizedState.tag & 1) {
+          c.flags |= 2048;
+          bi(9, ci.bind(null, c, d, e, b), void 0, null);
+          if (null === Q) throw Error(p(349));
+          0 !== (Hh & 30) || di(c, b, e);
+        }
+        return e;
+      }
+      function di(a, b, c) {
+        a.flags |= 16384;
+        a = { getSnapshot: b, value: c };
+        b = M.updateQueue;
+        null === b ? (b = { lastEffect: null, stores: null }, M.updateQueue = b, b.stores = [a]) : (c = b.stores, null === c ? b.stores = [a] : c.push(a));
+      }
+      function ci(a, b, c, d) {
+        b.value = c;
+        b.getSnapshot = d;
+        ei(b) && fi(a);
+      }
+      function ai(a, b, c) {
+        return c(function() {
+          ei(b) && fi(a);
+        });
+      }
+      function ei(a) {
+        var b = a.getSnapshot;
+        a = a.value;
+        try {
+          var c = b();
+          return !He(a, c);
+        } catch (d) {
+          return true;
+        }
+      }
+      function fi(a) {
+        var b = ih(a, 1);
+        null !== b && gi(b, a, 1, -1);
+      }
+      function hi(a) {
+        var b = Th();
+        "function" === typeof a && (a = a());
+        b.memoizedState = b.baseState = a;
+        a = { pending: null, interleaved: null, lanes: 0, dispatch: null, lastRenderedReducer: Vh, lastRenderedState: a };
+        b.queue = a;
+        a = a.dispatch = ii.bind(null, M, a);
+        return [b.memoizedState, a];
+      }
+      function bi(a, b, c, d) {
+        a = { tag: a, create: b, destroy: c, deps: d, next: null };
+        b = M.updateQueue;
+        null === b ? (b = { lastEffect: null, stores: null }, M.updateQueue = b, b.lastEffect = a.next = a) : (c = b.lastEffect, null === c ? b.lastEffect = a.next = a : (d = c.next, c.next = a, a.next = d, b.lastEffect = a));
+        return a;
+      }
+      function ji() {
+        return Uh().memoizedState;
+      }
+      function ki(a, b, c, d) {
+        var e = Th();
+        M.flags |= a;
+        e.memoizedState = bi(1 | b, c, void 0, void 0 === d ? null : d);
+      }
+      function li(a, b, c, d) {
+        var e = Uh();
+        d = void 0 === d ? null : d;
+        var f = void 0;
+        if (null !== N) {
+          var g = N.memoizedState;
+          f = g.destroy;
+          if (null !== d && Mh(d, g.deps)) {
+            e.memoizedState = bi(b, c, f, d);
+            return;
+          }
+        }
+        M.flags |= a;
+        e.memoizedState = bi(1 | b, c, f, d);
+      }
+      function mi(a, b) {
+        return ki(8390656, 8, a, b);
+      }
+      function $h(a, b) {
+        return li(2048, 8, a, b);
+      }
+      function ni(a, b) {
+        return li(4, 2, a, b);
+      }
+      function oi(a, b) {
+        return li(4, 4, a, b);
+      }
+      function pi(a, b) {
+        if ("function" === typeof b) return a = a(), b(a), function() {
+          b(null);
+        };
+        if (null !== b && void 0 !== b) return a = a(), b.current = a, function() {
+          b.current = null;
+        };
+      }
+      function qi(a, b, c) {
+        c = null !== c && void 0 !== c ? c.concat([a]) : null;
+        return li(4, 4, pi.bind(null, b, a), c);
+      }
+      function ri() {
+      }
+      function si(a, b) {
+        var c = Uh();
+        b = void 0 === b ? null : b;
+        var d = c.memoizedState;
+        if (null !== d && null !== b && Mh(b, d[1])) return d[0];
+        c.memoizedState = [a, b];
+        return a;
+      }
+      function ti(a, b) {
+        var c = Uh();
+        b = void 0 === b ? null : b;
+        var d = c.memoizedState;
+        if (null !== d && null !== b && Mh(b, d[1])) return d[0];
+        a = a();
+        c.memoizedState = [a, b];
+        return a;
+      }
+      function ui(a, b, c) {
+        if (0 === (Hh & 21)) return a.baseState && (a.baseState = false, dh = true), a.memoizedState = c;
+        He(c, b) || (c = yc(), M.lanes |= c, rh |= c, a.baseState = true);
+        return b;
+      }
+      function vi(a, b) {
+        var c = C2;
+        C2 = 0 !== c && 4 > c ? c : 4;
+        a(true);
+        var d = Gh.transition;
+        Gh.transition = {};
+        try {
+          a(false), b();
+        } finally {
+          C2 = c, Gh.transition = d;
+        }
+      }
+      function wi() {
+        return Uh().memoizedState;
+      }
+      function xi(a, b, c) {
+        var d = yi(a);
+        c = { lane: d, action: c, hasEagerState: false, eagerState: null, next: null };
+        if (zi(a)) Ai(b, c);
+        else if (c = hh(a, b, c, d), null !== c) {
+          var e = R();
+          gi(c, a, d, e);
+          Bi(c, b, d);
+        }
+      }
+      function ii(a, b, c) {
+        var d = yi(a), e = { lane: d, action: c, hasEagerState: false, eagerState: null, next: null };
+        if (zi(a)) Ai(b, e);
+        else {
+          var f = a.alternate;
+          if (0 === a.lanes && (null === f || 0 === f.lanes) && (f = b.lastRenderedReducer, null !== f)) try {
+            var g = b.lastRenderedState, h = f(g, c);
+            e.hasEagerState = true;
+            e.eagerState = h;
+            if (He(h, g)) {
+              var k = b.interleaved;
+              null === k ? (e.next = e, gh(b)) : (e.next = k.next, k.next = e);
+              b.interleaved = e;
+              return;
+            }
+          } catch (l) {
+          } finally {
+          }
+          c = hh(a, b, e, d);
+          null !== c && (e = R(), gi(c, a, d, e), Bi(c, b, d));
+        }
+      }
+      function zi(a) {
+        var b = a.alternate;
+        return a === M || null !== b && b === M;
+      }
+      function Ai(a, b) {
+        Jh = Ih = true;
+        var c = a.pending;
+        null === c ? b.next = b : (b.next = c.next, c.next = b);
+        a.pending = b;
+      }
+      function Bi(a, b, c) {
+        if (0 !== (c & 4194240)) {
+          var d = b.lanes;
+          d &= a.pendingLanes;
+          c |= d;
+          b.lanes = c;
+          Cc(a, c);
+        }
+      }
+      var Rh = { readContext: eh, useCallback: P, useContext: P, useEffect: P, useImperativeHandle: P, useInsertionEffect: P, useLayoutEffect: P, useMemo: P, useReducer: P, useRef: P, useState: P, useDebugValue: P, useDeferredValue: P, useTransition: P, useMutableSource: P, useSyncExternalStore: P, useId: P, unstable_isNewReconciler: false };
+      var Oh = { readContext: eh, useCallback: function(a, b) {
+        Th().memoizedState = [a, void 0 === b ? null : b];
+        return a;
+      }, useContext: eh, useEffect: mi, useImperativeHandle: function(a, b, c) {
+        c = null !== c && void 0 !== c ? c.concat([a]) : null;
+        return ki(
+          4194308,
+          4,
+          pi.bind(null, b, a),
+          c
+        );
+      }, useLayoutEffect: function(a, b) {
+        return ki(4194308, 4, a, b);
+      }, useInsertionEffect: function(a, b) {
+        return ki(4, 2, a, b);
+      }, useMemo: function(a, b) {
+        var c = Th();
+        b = void 0 === b ? null : b;
+        a = a();
+        c.memoizedState = [a, b];
+        return a;
+      }, useReducer: function(a, b, c) {
+        var d = Th();
+        b = void 0 !== c ? c(b) : b;
+        d.memoizedState = d.baseState = b;
+        a = { pending: null, interleaved: null, lanes: 0, dispatch: null, lastRenderedReducer: a, lastRenderedState: b };
+        d.queue = a;
+        a = a.dispatch = xi.bind(null, M, a);
+        return [d.memoizedState, a];
+      }, useRef: function(a) {
+        var b = Th();
+        a = { current: a };
+        return b.memoizedState = a;
+      }, useState: hi, useDebugValue: ri, useDeferredValue: function(a) {
+        return Th().memoizedState = a;
+      }, useTransition: function() {
+        var a = hi(false), b = a[0];
+        a = vi.bind(null, a[1]);
+        Th().memoizedState = a;
+        return [b, a];
+      }, useMutableSource: function() {
+      }, useSyncExternalStore: function(a, b, c) {
+        var d = M, e = Th();
+        if (I) {
+          if (void 0 === c) throw Error(p(407));
+          c = c();
+        } else {
+          c = b();
+          if (null === Q) throw Error(p(349));
+          0 !== (Hh & 30) || di(d, b, c);
+        }
+        e.memoizedState = c;
+        var f = { value: c, getSnapshot: b };
+        e.queue = f;
+        mi(ai.bind(
+          null,
+          d,
+          f,
+          a
+        ), [a]);
+        d.flags |= 2048;
+        bi(9, ci.bind(null, d, f, c, b), void 0, null);
+        return c;
+      }, useId: function() {
+        var a = Th(), b = Q.identifierPrefix;
+        if (I) {
+          var c = sg;
+          var d = rg;
+          c = (d & ~(1 << 32 - oc(d) - 1)).toString(32) + c;
+          b = ":" + b + "R" + c;
+          c = Kh++;
+          0 < c && (b += "H" + c.toString(32));
+          b += ":";
+        } else c = Lh++, b = ":" + b + "r" + c.toString(32) + ":";
+        return a.memoizedState = b;
+      }, unstable_isNewReconciler: false };
+      var Ph = {
+        readContext: eh,
+        useCallback: si,
+        useContext: eh,
+        useEffect: $h,
+        useImperativeHandle: qi,
+        useInsertionEffect: ni,
+        useLayoutEffect: oi,
+        useMemo: ti,
+        useReducer: Wh,
+        useRef: ji,
+        useState: function() {
+          return Wh(Vh);
+        },
+        useDebugValue: ri,
+        useDeferredValue: function(a) {
+          var b = Uh();
+          return ui(b, N.memoizedState, a);
+        },
+        useTransition: function() {
+          var a = Wh(Vh)[0], b = Uh().memoizedState;
+          return [a, b];
+        },
+        useMutableSource: Yh,
+        useSyncExternalStore: Zh,
+        useId: wi,
+        unstable_isNewReconciler: false
+      };
+      var Qh = { readContext: eh, useCallback: si, useContext: eh, useEffect: $h, useImperativeHandle: qi, useInsertionEffect: ni, useLayoutEffect: oi, useMemo: ti, useReducer: Xh, useRef: ji, useState: function() {
+        return Xh(Vh);
+      }, useDebugValue: ri, useDeferredValue: function(a) {
+        var b = Uh();
+        return null === N ? b.memoizedState = a : ui(b, N.memoizedState, a);
+      }, useTransition: function() {
+        var a = Xh(Vh)[0], b = Uh().memoizedState;
+        return [a, b];
+      }, useMutableSource: Yh, useSyncExternalStore: Zh, useId: wi, unstable_isNewReconciler: false };
+      function Ci(a, b) {
+        if (a && a.defaultProps) {
+          b = A({}, b);
+          a = a.defaultProps;
+          for (var c in a) void 0 === b[c] && (b[c] = a[c]);
+          return b;
+        }
+        return b;
+      }
+      function Di(a, b, c, d) {
+        b = a.memoizedState;
+        c = c(d, b);
+        c = null === c || void 0 === c ? b : A({}, b, c);
+        a.memoizedState = c;
+        0 === a.lanes && (a.updateQueue.baseState = c);
+      }
+      var Ei = { isMounted: function(a) {
+        return (a = a._reactInternals) ? Vb(a) === a : false;
+      }, enqueueSetState: function(a, b, c) {
+        a = a._reactInternals;
+        var d = R(), e = yi(a), f = mh(d, e);
+        f.payload = b;
+        void 0 !== c && null !== c && (f.callback = c);
+        b = nh(a, f, e);
+        null !== b && (gi(b, a, e, d), oh(b, a, e));
+      }, enqueueReplaceState: function(a, b, c) {
+        a = a._reactInternals;
+        var d = R(), e = yi(a), f = mh(d, e);
+        f.tag = 1;
+        f.payload = b;
+        void 0 !== c && null !== c && (f.callback = c);
+        b = nh(a, f, e);
+        null !== b && (gi(b, a, e, d), oh(b, a, e));
+      }, enqueueForceUpdate: function(a, b) {
+        a = a._reactInternals;
+        var c = R(), d = yi(a), e = mh(c, d);
+        e.tag = 2;
+        void 0 !== b && null !== b && (e.callback = b);
+        b = nh(a, e, d);
+        null !== b && (gi(b, a, d, c), oh(b, a, d));
+      } };
+      function Fi(a, b, c, d, e, f, g) {
+        a = a.stateNode;
+        return "function" === typeof a.shouldComponentUpdate ? a.shouldComponentUpdate(d, f, g) : b.prototype && b.prototype.isPureReactComponent ? !Ie(c, d) || !Ie(e, f) : true;
+      }
+      function Gi(a, b, c) {
+        var d = false, e = Vf;
+        var f = b.contextType;
+        "object" === typeof f && null !== f ? f = eh(f) : (e = Zf(b) ? Xf : H.current, d = b.contextTypes, f = (d = null !== d && void 0 !== d) ? Yf(a, e) : Vf);
+        b = new b(c, f);
+        a.memoizedState = null !== b.state && void 0 !== b.state ? b.state : null;
+        b.updater = Ei;
+        a.stateNode = b;
+        b._reactInternals = a;
+        d && (a = a.stateNode, a.__reactInternalMemoizedUnmaskedChildContext = e, a.__reactInternalMemoizedMaskedChildContext = f);
+        return b;
+      }
+      function Hi(a, b, c, d) {
+        a = b.state;
+        "function" === typeof b.componentWillReceiveProps && b.componentWillReceiveProps(c, d);
+        "function" === typeof b.UNSAFE_componentWillReceiveProps && b.UNSAFE_componentWillReceiveProps(c, d);
+        b.state !== a && Ei.enqueueReplaceState(b, b.state, null);
+      }
+      function Ii(a, b, c, d) {
+        var e = a.stateNode;
+        e.props = c;
+        e.state = a.memoizedState;
+        e.refs = {};
+        kh(a);
+        var f = b.contextType;
+        "object" === typeof f && null !== f ? e.context = eh(f) : (f = Zf(b) ? Xf : H.current, e.context = Yf(a, f));
+        e.state = a.memoizedState;
+        f = b.getDerivedStateFromProps;
+        "function" === typeof f && (Di(a, b, f, c), e.state = a.memoizedState);
+        "function" === typeof b.getDerivedStateFromProps || "function" === typeof e.getSnapshotBeforeUpdate || "function" !== typeof e.UNSAFE_componentWillMount && "function" !== typeof e.componentWillMount || (b = e.state, "function" === typeof e.componentWillMount && e.componentWillMount(), "function" === typeof e.UNSAFE_componentWillMount && e.UNSAFE_componentWillMount(), b !== e.state && Ei.enqueueReplaceState(e, e.state, null), qh(a, c, e, d), e.state = a.memoizedState);
+        "function" === typeof e.componentDidMount && (a.flags |= 4194308);
+      }
+      function Ji(a, b) {
+        try {
+          var c = "", d = b;
+          do
+            c += Pa(d), d = d.return;
+          while (d);
+          var e = c;
+        } catch (f) {
+          e = "\nError generating stack: " + f.message + "\n" + f.stack;
+        }
+        return { value: a, source: b, stack: e, digest: null };
+      }
+      function Ki(a, b, c) {
+        return { value: a, source: null, stack: null != c ? c : null, digest: null != b ? b : null };
+      }
+      function Li(a, b) {
+        try {
+          console.error(b.value);
+        } catch (c) {
+          setTimeout(function() {
+            throw c;
+          });
+        }
+      }
+      var Mi = "function" === typeof WeakMap ? WeakMap : Map;
+      function Ni(a, b, c) {
+        c = mh(-1, c);
+        c.tag = 3;
+        c.payload = { element: null };
+        var d = b.value;
+        c.callback = function() {
+          Oi || (Oi = true, Pi = d);
+          Li(a, b);
+        };
+        return c;
+      }
+      function Qi(a, b, c) {
+        c = mh(-1, c);
+        c.tag = 3;
+        var d = a.type.getDerivedStateFromError;
+        if ("function" === typeof d) {
+          var e = b.value;
+          c.payload = function() {
+            return d(e);
+          };
+          c.callback = function() {
+            Li(a, b);
+          };
+        }
+        var f = a.stateNode;
+        null !== f && "function" === typeof f.componentDidCatch && (c.callback = function() {
+          Li(a, b);
+          "function" !== typeof d && (null === Ri ? Ri = /* @__PURE__ */ new Set([this]) : Ri.add(this));
+          var c2 = b.stack;
+          this.componentDidCatch(b.value, { componentStack: null !== c2 ? c2 : "" });
+        });
+        return c;
+      }
+      function Si(a, b, c) {
+        var d = a.pingCache;
+        if (null === d) {
+          d = a.pingCache = new Mi();
+          var e = /* @__PURE__ */ new Set();
+          d.set(b, e);
+        } else e = d.get(b), void 0 === e && (e = /* @__PURE__ */ new Set(), d.set(b, e));
+        e.has(c) || (e.add(c), a = Ti.bind(null, a, b, c), b.then(a, a));
+      }
+      function Ui(a) {
+        do {
+          var b;
+          if (b = 13 === a.tag) b = a.memoizedState, b = null !== b ? null !== b.dehydrated ? true : false : true;
+          if (b) return a;
+          a = a.return;
+        } while (null !== a);
+        return null;
+      }
+      function Vi(a, b, c, d, e) {
+        if (0 === (a.mode & 1)) return a === b ? a.flags |= 65536 : (a.flags |= 128, c.flags |= 131072, c.flags &= -52805, 1 === c.tag && (null === c.alternate ? c.tag = 17 : (b = mh(-1, 1), b.tag = 2, nh(c, b, 1))), c.lanes |= 1), a;
+        a.flags |= 65536;
+        a.lanes = e;
+        return a;
+      }
+      var Wi = ua.ReactCurrentOwner;
+      var dh = false;
+      function Xi(a, b, c, d) {
+        b.child = null === a ? Vg(b, null, c, d) : Ug(b, a.child, c, d);
+      }
+      function Yi(a, b, c, d, e) {
+        c = c.render;
+        var f = b.ref;
+        ch(b, e);
+        d = Nh(a, b, c, d, f, e);
+        c = Sh();
+        if (null !== a && !dh) return b.updateQueue = a.updateQueue, b.flags &= -2053, a.lanes &= ~e, Zi(a, b, e);
+        I && c && vg(b);
+        b.flags |= 1;
+        Xi(a, b, d, e);
+        return b.child;
+      }
+      function $i(a, b, c, d, e) {
+        if (null === a) {
+          var f = c.type;
+          if ("function" === typeof f && !aj(f) && void 0 === f.defaultProps && null === c.compare && void 0 === c.defaultProps) return b.tag = 15, b.type = f, bj(a, b, f, d, e);
+          a = Rg(c.type, null, d, b, b.mode, e);
+          a.ref = b.ref;
+          a.return = b;
+          return b.child = a;
+        }
+        f = a.child;
+        if (0 === (a.lanes & e)) {
+          var g = f.memoizedProps;
+          c = c.compare;
+          c = null !== c ? c : Ie;
+          if (c(g, d) && a.ref === b.ref) return Zi(a, b, e);
+        }
+        b.flags |= 1;
+        a = Pg(f, d);
+        a.ref = b.ref;
+        a.return = b;
+        return b.child = a;
+      }
+      function bj(a, b, c, d, e) {
+        if (null !== a) {
+          var f = a.memoizedProps;
+          if (Ie(f, d) && a.ref === b.ref) if (dh = false, b.pendingProps = d = f, 0 !== (a.lanes & e)) 0 !== (a.flags & 131072) && (dh = true);
+          else return b.lanes = a.lanes, Zi(a, b, e);
+        }
+        return cj(a, b, c, d, e);
+      }
+      function dj(a, b, c) {
+        var d = b.pendingProps, e = d.children, f = null !== a ? a.memoizedState : null;
+        if ("hidden" === d.mode) if (0 === (b.mode & 1)) b.memoizedState = { baseLanes: 0, cachePool: null, transitions: null }, G(ej, fj), fj |= c;
+        else {
+          if (0 === (c & 1073741824)) return a = null !== f ? f.baseLanes | c : c, b.lanes = b.childLanes = 1073741824, b.memoizedState = { baseLanes: a, cachePool: null, transitions: null }, b.updateQueue = null, G(ej, fj), fj |= a, null;
+          b.memoizedState = { baseLanes: 0, cachePool: null, transitions: null };
+          d = null !== f ? f.baseLanes : c;
+          G(ej, fj);
+          fj |= d;
+        }
+        else null !== f ? (d = f.baseLanes | c, b.memoizedState = null) : d = c, G(ej, fj), fj |= d;
+        Xi(a, b, e, c);
+        return b.child;
+      }
+      function gj(a, b) {
+        var c = b.ref;
+        if (null === a && null !== c || null !== a && a.ref !== c) b.flags |= 512, b.flags |= 2097152;
+      }
+      function cj(a, b, c, d, e) {
+        var f = Zf(c) ? Xf : H.current;
+        f = Yf(b, f);
+        ch(b, e);
+        c = Nh(a, b, c, d, f, e);
+        d = Sh();
+        if (null !== a && !dh) return b.updateQueue = a.updateQueue, b.flags &= -2053, a.lanes &= ~e, Zi(a, b, e);
+        I && d && vg(b);
+        b.flags |= 1;
+        Xi(a, b, c, e);
+        return b.child;
+      }
+      function hj(a, b, c, d, e) {
+        if (Zf(c)) {
+          var f = true;
+          cg(b);
+        } else f = false;
+        ch(b, e);
+        if (null === b.stateNode) ij(a, b), Gi(b, c, d), Ii(b, c, d, e), d = true;
+        else if (null === a) {
+          var g = b.stateNode, h = b.memoizedProps;
+          g.props = h;
+          var k = g.context, l = c.contextType;
+          "object" === typeof l && null !== l ? l = eh(l) : (l = Zf(c) ? Xf : H.current, l = Yf(b, l));
+          var m = c.getDerivedStateFromProps, q = "function" === typeof m || "function" === typeof g.getSnapshotBeforeUpdate;
+          q || "function" !== typeof g.UNSAFE_componentWillReceiveProps && "function" !== typeof g.componentWillReceiveProps || (h !== d || k !== l) && Hi(b, g, d, l);
+          jh = false;
+          var r = b.memoizedState;
+          g.state = r;
+          qh(b, d, g, e);
+          k = b.memoizedState;
+          h !== d || r !== k || Wf.current || jh ? ("function" === typeof m && (Di(b, c, m, d), k = b.memoizedState), (h = jh || Fi(b, c, h, d, r, k, l)) ? (q || "function" !== typeof g.UNSAFE_componentWillMount && "function" !== typeof g.componentWillMount || ("function" === typeof g.componentWillMount && g.componentWillMount(), "function" === typeof g.UNSAFE_componentWillMount && g.UNSAFE_componentWillMount()), "function" === typeof g.componentDidMount && (b.flags |= 4194308)) : ("function" === typeof g.componentDidMount && (b.flags |= 4194308), b.memoizedProps = d, b.memoizedState = k), g.props = d, g.state = k, g.context = l, d = h) : ("function" === typeof g.componentDidMount && (b.flags |= 4194308), d = false);
+        } else {
+          g = b.stateNode;
+          lh(a, b);
+          h = b.memoizedProps;
+          l = b.type === b.elementType ? h : Ci(b.type, h);
+          g.props = l;
+          q = b.pendingProps;
+          r = g.context;
+          k = c.contextType;
+          "object" === typeof k && null !== k ? k = eh(k) : (k = Zf(c) ? Xf : H.current, k = Yf(b, k));
+          var y = c.getDerivedStateFromProps;
+          (m = "function" === typeof y || "function" === typeof g.getSnapshotBeforeUpdate) || "function" !== typeof g.UNSAFE_componentWillReceiveProps && "function" !== typeof g.componentWillReceiveProps || (h !== q || r !== k) && Hi(b, g, d, k);
+          jh = false;
+          r = b.memoizedState;
+          g.state = r;
+          qh(b, d, g, e);
+          var n = b.memoizedState;
+          h !== q || r !== n || Wf.current || jh ? ("function" === typeof y && (Di(b, c, y, d), n = b.memoizedState), (l = jh || Fi(b, c, l, d, r, n, k) || false) ? (m || "function" !== typeof g.UNSAFE_componentWillUpdate && "function" !== typeof g.componentWillUpdate || ("function" === typeof g.componentWillUpdate && g.componentWillUpdate(d, n, k), "function" === typeof g.UNSAFE_componentWillUpdate && g.UNSAFE_componentWillUpdate(d, n, k)), "function" === typeof g.componentDidUpdate && (b.flags |= 4), "function" === typeof g.getSnapshotBeforeUpdate && (b.flags |= 1024)) : ("function" !== typeof g.componentDidUpdate || h === a.memoizedProps && r === a.memoizedState || (b.flags |= 4), "function" !== typeof g.getSnapshotBeforeUpdate || h === a.memoizedProps && r === a.memoizedState || (b.flags |= 1024), b.memoizedProps = d, b.memoizedState = n), g.props = d, g.state = n, g.context = k, d = l) : ("function" !== typeof g.componentDidUpdate || h === a.memoizedProps && r === a.memoizedState || (b.flags |= 4), "function" !== typeof g.getSnapshotBeforeUpdate || h === a.memoizedProps && r === a.memoizedState || (b.flags |= 1024), d = false);
+        }
+        return jj(a, b, c, d, f, e);
+      }
+      function jj(a, b, c, d, e, f) {
+        gj(a, b);
+        var g = 0 !== (b.flags & 128);
+        if (!d && !g) return e && dg(b, c, false), Zi(a, b, f);
+        d = b.stateNode;
+        Wi.current = b;
+        var h = g && "function" !== typeof c.getDerivedStateFromError ? null : d.render();
+        b.flags |= 1;
+        null !== a && g ? (b.child = Ug(b, a.child, null, f), b.child = Ug(b, null, h, f)) : Xi(a, b, h, f);
+        b.memoizedState = d.state;
+        e && dg(b, c, true);
+        return b.child;
+      }
+      function kj(a) {
+        var b = a.stateNode;
+        b.pendingContext ? ag(a, b.pendingContext, b.pendingContext !== b.context) : b.context && ag(a, b.context, false);
+        yh(a, b.containerInfo);
+      }
+      function lj(a, b, c, d, e) {
+        Ig();
+        Jg(e);
+        b.flags |= 256;
+        Xi(a, b, c, d);
+        return b.child;
+      }
+      var mj = { dehydrated: null, treeContext: null, retryLane: 0 };
+      function nj(a) {
+        return { baseLanes: a, cachePool: null, transitions: null };
+      }
+      function oj(a, b, c) {
+        var d = b.pendingProps, e = L.current, f = false, g = 0 !== (b.flags & 128), h;
+        (h = g) || (h = null !== a && null === a.memoizedState ? false : 0 !== (e & 2));
+        if (h) f = true, b.flags &= -129;
+        else if (null === a || null !== a.memoizedState) e |= 1;
+        G(L, e & 1);
+        if (null === a) {
+          Eg(b);
+          a = b.memoizedState;
+          if (null !== a && (a = a.dehydrated, null !== a)) return 0 === (b.mode & 1) ? b.lanes = 1 : "$!" === a.data ? b.lanes = 8 : b.lanes = 1073741824, null;
+          g = d.children;
+          a = d.fallback;
+          return f ? (d = b.mode, f = b.child, g = { mode: "hidden", children: g }, 0 === (d & 1) && null !== f ? (f.childLanes = 0, f.pendingProps = g) : f = pj(g, d, 0, null), a = Tg(a, d, c, null), f.return = b, a.return = b, f.sibling = a, b.child = f, b.child.memoizedState = nj(c), b.memoizedState = mj, a) : qj(b, g);
+        }
+        e = a.memoizedState;
+        if (null !== e && (h = e.dehydrated, null !== h)) return rj(a, b, g, d, h, e, c);
+        if (f) {
+          f = d.fallback;
+          g = b.mode;
+          e = a.child;
+          h = e.sibling;
+          var k = { mode: "hidden", children: d.children };
+          0 === (g & 1) && b.child !== e ? (d = b.child, d.childLanes = 0, d.pendingProps = k, b.deletions = null) : (d = Pg(e, k), d.subtreeFlags = e.subtreeFlags & 14680064);
+          null !== h ? f = Pg(h, f) : (f = Tg(f, g, c, null), f.flags |= 2);
+          f.return = b;
+          d.return = b;
+          d.sibling = f;
+          b.child = d;
+          d = f;
+          f = b.child;
+          g = a.child.memoizedState;
+          g = null === g ? nj(c) : { baseLanes: g.baseLanes | c, cachePool: null, transitions: g.transitions };
+          f.memoizedState = g;
+          f.childLanes = a.childLanes & ~c;
+          b.memoizedState = mj;
+          return d;
+        }
+        f = a.child;
+        a = f.sibling;
+        d = Pg(f, { mode: "visible", children: d.children });
+        0 === (b.mode & 1) && (d.lanes = c);
+        d.return = b;
+        d.sibling = null;
+        null !== a && (c = b.deletions, null === c ? (b.deletions = [a], b.flags |= 16) : c.push(a));
+        b.child = d;
+        b.memoizedState = null;
+        return d;
+      }
+      function qj(a, b) {
+        b = pj({ mode: "visible", children: b }, a.mode, 0, null);
+        b.return = a;
+        return a.child = b;
+      }
+      function sj(a, b, c, d) {
+        null !== d && Jg(d);
+        Ug(b, a.child, null, c);
+        a = qj(b, b.pendingProps.children);
+        a.flags |= 2;
+        b.memoizedState = null;
+        return a;
+      }
+      function rj(a, b, c, d, e, f, g) {
+        if (c) {
+          if (b.flags & 256) return b.flags &= -257, d = Ki(Error(p(422))), sj(a, b, g, d);
+          if (null !== b.memoizedState) return b.child = a.child, b.flags |= 128, null;
+          f = d.fallback;
+          e = b.mode;
+          d = pj({ mode: "visible", children: d.children }, e, 0, null);
+          f = Tg(f, e, g, null);
+          f.flags |= 2;
+          d.return = b;
+          f.return = b;
+          d.sibling = f;
+          b.child = d;
+          0 !== (b.mode & 1) && Ug(b, a.child, null, g);
+          b.child.memoizedState = nj(g);
+          b.memoizedState = mj;
+          return f;
+        }
+        if (0 === (b.mode & 1)) return sj(a, b, g, null);
+        if ("$!" === e.data) {
+          d = e.nextSibling && e.nextSibling.dataset;
+          if (d) var h = d.dgst;
+          d = h;
+          f = Error(p(419));
+          d = Ki(f, d, void 0);
+          return sj(a, b, g, d);
+        }
+        h = 0 !== (g & a.childLanes);
+        if (dh || h) {
+          d = Q;
+          if (null !== d) {
+            switch (g & -g) {
+              case 4:
+                e = 2;
+                break;
+              case 16:
+                e = 8;
+                break;
+              case 64:
+              case 128:
+              case 256:
+              case 512:
+              case 1024:
+              case 2048:
+              case 4096:
+              case 8192:
+              case 16384:
+              case 32768:
+              case 65536:
+              case 131072:
+              case 262144:
+              case 524288:
+              case 1048576:
+              case 2097152:
+              case 4194304:
+              case 8388608:
+              case 16777216:
+              case 33554432:
+              case 67108864:
+                e = 32;
+                break;
+              case 536870912:
+                e = 268435456;
+                break;
+              default:
+                e = 0;
+            }
+            e = 0 !== (e & (d.suspendedLanes | g)) ? 0 : e;
+            0 !== e && e !== f.retryLane && (f.retryLane = e, ih(a, e), gi(d, a, e, -1));
+          }
+          tj();
+          d = Ki(Error(p(421)));
+          return sj(a, b, g, d);
+        }
+        if ("$?" === e.data) return b.flags |= 128, b.child = a.child, b = uj.bind(null, a), e._reactRetry = b, null;
+        a = f.treeContext;
+        yg = Lf(e.nextSibling);
+        xg = b;
+        I = true;
+        zg = null;
+        null !== a && (og[pg++] = rg, og[pg++] = sg, og[pg++] = qg, rg = a.id, sg = a.overflow, qg = b);
+        b = qj(b, d.children);
+        b.flags |= 4096;
+        return b;
+      }
+      function vj(a, b, c) {
+        a.lanes |= b;
+        var d = a.alternate;
+        null !== d && (d.lanes |= b);
+        bh(a.return, b, c);
+      }
+      function wj(a, b, c, d, e) {
+        var f = a.memoizedState;
+        null === f ? a.memoizedState = { isBackwards: b, rendering: null, renderingStartTime: 0, last: d, tail: c, tailMode: e } : (f.isBackwards = b, f.rendering = null, f.renderingStartTime = 0, f.last = d, f.tail = c, f.tailMode = e);
+      }
+      function xj(a, b, c) {
+        var d = b.pendingProps, e = d.revealOrder, f = d.tail;
+        Xi(a, b, d.children, c);
+        d = L.current;
+        if (0 !== (d & 2)) d = d & 1 | 2, b.flags |= 128;
+        else {
+          if (null !== a && 0 !== (a.flags & 128)) a: for (a = b.child; null !== a; ) {
+            if (13 === a.tag) null !== a.memoizedState && vj(a, c, b);
+            else if (19 === a.tag) vj(a, c, b);
+            else if (null !== a.child) {
+              a.child.return = a;
+              a = a.child;
+              continue;
+            }
+            if (a === b) break a;
+            for (; null === a.sibling; ) {
+              if (null === a.return || a.return === b) break a;
+              a = a.return;
+            }
+            a.sibling.return = a.return;
+            a = a.sibling;
+          }
+          d &= 1;
+        }
+        G(L, d);
+        if (0 === (b.mode & 1)) b.memoizedState = null;
+        else switch (e) {
+          case "forwards":
+            c = b.child;
+            for (e = null; null !== c; ) a = c.alternate, null !== a && null === Ch(a) && (e = c), c = c.sibling;
+            c = e;
+            null === c ? (e = b.child, b.child = null) : (e = c.sibling, c.sibling = null);
+            wj(b, false, e, c, f);
+            break;
+          case "backwards":
+            c = null;
+            e = b.child;
+            for (b.child = null; null !== e; ) {
+              a = e.alternate;
+              if (null !== a && null === Ch(a)) {
+                b.child = e;
+                break;
+              }
+              a = e.sibling;
+              e.sibling = c;
+              c = e;
+              e = a;
+            }
+            wj(b, true, c, null, f);
+            break;
+          case "together":
+            wj(b, false, null, null, void 0);
+            break;
+          default:
+            b.memoizedState = null;
+        }
+        return b.child;
+      }
+      function ij(a, b) {
+        0 === (b.mode & 1) && null !== a && (a.alternate = null, b.alternate = null, b.flags |= 2);
+      }
+      function Zi(a, b, c) {
+        null !== a && (b.dependencies = a.dependencies);
+        rh |= b.lanes;
+        if (0 === (c & b.childLanes)) return null;
+        if (null !== a && b.child !== a.child) throw Error(p(153));
+        if (null !== b.child) {
+          a = b.child;
+          c = Pg(a, a.pendingProps);
+          b.child = c;
+          for (c.return = b; null !== a.sibling; ) a = a.sibling, c = c.sibling = Pg(a, a.pendingProps), c.return = b;
+          c.sibling = null;
+        }
+        return b.child;
+      }
+      function yj(a, b, c) {
+        switch (b.tag) {
+          case 3:
+            kj(b);
+            Ig();
+            break;
+          case 5:
+            Ah(b);
+            break;
+          case 1:
+            Zf(b.type) && cg(b);
+            break;
+          case 4:
+            yh(b, b.stateNode.containerInfo);
+            break;
+          case 10:
+            var d = b.type._context, e = b.memoizedProps.value;
+            G(Wg, d._currentValue);
+            d._currentValue = e;
+            break;
+          case 13:
+            d = b.memoizedState;
+            if (null !== d) {
+              if (null !== d.dehydrated) return G(L, L.current & 1), b.flags |= 128, null;
+              if (0 !== (c & b.child.childLanes)) return oj(a, b, c);
+              G(L, L.current & 1);
+              a = Zi(a, b, c);
+              return null !== a ? a.sibling : null;
+            }
+            G(L, L.current & 1);
+            break;
+          case 19:
+            d = 0 !== (c & b.childLanes);
+            if (0 !== (a.flags & 128)) {
+              if (d) return xj(a, b, c);
+              b.flags |= 128;
+            }
+            e = b.memoizedState;
+            null !== e && (e.rendering = null, e.tail = null, e.lastEffect = null);
+            G(L, L.current);
+            if (d) break;
+            else return null;
+          case 22:
+          case 23:
+            return b.lanes = 0, dj(a, b, c);
+        }
+        return Zi(a, b, c);
+      }
+      var zj;
+      var Aj;
+      var Bj;
+      var Cj;
+      zj = function(a, b) {
+        for (var c = b.child; null !== c; ) {
+          if (5 === c.tag || 6 === c.tag) a.appendChild(c.stateNode);
+          else if (4 !== c.tag && null !== c.child) {
+            c.child.return = c;
+            c = c.child;
+            continue;
+          }
+          if (c === b) break;
+          for (; null === c.sibling; ) {
+            if (null === c.return || c.return === b) return;
+            c = c.return;
+          }
+          c.sibling.return = c.return;
+          c = c.sibling;
+        }
+      };
+      Aj = function() {
+      };
+      Bj = function(a, b, c, d) {
+        var e = a.memoizedProps;
+        if (e !== d) {
+          a = b.stateNode;
+          xh(uh.current);
+          var f = null;
+          switch (c) {
+            case "input":
+              e = Ya(a, e);
+              d = Ya(a, d);
+              f = [];
+              break;
+            case "select":
+              e = A({}, e, { value: void 0 });
+              d = A({}, d, { value: void 0 });
+              f = [];
+              break;
+            case "textarea":
+              e = gb(a, e);
+              d = gb(a, d);
+              f = [];
+              break;
+            default:
+              "function" !== typeof e.onClick && "function" === typeof d.onClick && (a.onclick = Bf);
+          }
+          ub(c, d);
+          var g;
+          c = null;
+          for (l in e) if (!d.hasOwnProperty(l) && e.hasOwnProperty(l) && null != e[l]) if ("style" === l) {
+            var h = e[l];
+            for (g in h) h.hasOwnProperty(g) && (c || (c = {}), c[g] = "");
+          } else "dangerouslySetInnerHTML" !== l && "children" !== l && "suppressContentEditableWarning" !== l && "suppressHydrationWarning" !== l && "autoFocus" !== l && (ea.hasOwnProperty(l) ? f || (f = []) : (f = f || []).push(l, null));
+          for (l in d) {
+            var k = d[l];
+            h = null != e ? e[l] : void 0;
+            if (d.hasOwnProperty(l) && k !== h && (null != k || null != h)) if ("style" === l) if (h) {
+              for (g in h) !h.hasOwnProperty(g) || k && k.hasOwnProperty(g) || (c || (c = {}), c[g] = "");
+              for (g in k) k.hasOwnProperty(g) && h[g] !== k[g] && (c || (c = {}), c[g] = k[g]);
+            } else c || (f || (f = []), f.push(
+              l,
+              c
+            )), c = k;
+            else "dangerouslySetInnerHTML" === l ? (k = k ? k.__html : void 0, h = h ? h.__html : void 0, null != k && h !== k && (f = f || []).push(l, k)) : "children" === l ? "string" !== typeof k && "number" !== typeof k || (f = f || []).push(l, "" + k) : "suppressContentEditableWarning" !== l && "suppressHydrationWarning" !== l && (ea.hasOwnProperty(l) ? (null != k && "onScroll" === l && D("scroll", a), f || h === k || (f = [])) : (f = f || []).push(l, k));
+          }
+          c && (f = f || []).push("style", c);
+          var l = f;
+          if (b.updateQueue = l) b.flags |= 4;
+        }
+      };
+      Cj = function(a, b, c, d) {
+        c !== d && (b.flags |= 4);
+      };
+      function Dj(a, b) {
+        if (!I) switch (a.tailMode) {
+          case "hidden":
+            b = a.tail;
+            for (var c = null; null !== b; ) null !== b.alternate && (c = b), b = b.sibling;
+            null === c ? a.tail = null : c.sibling = null;
+            break;
+          case "collapsed":
+            c = a.tail;
+            for (var d = null; null !== c; ) null !== c.alternate && (d = c), c = c.sibling;
+            null === d ? b || null === a.tail ? a.tail = null : a.tail.sibling = null : d.sibling = null;
+        }
+      }
+      function S(a) {
+        var b = null !== a.alternate && a.alternate.child === a.child, c = 0, d = 0;
+        if (b) for (var e = a.child; null !== e; ) c |= e.lanes | e.childLanes, d |= e.subtreeFlags & 14680064, d |= e.flags & 14680064, e.return = a, e = e.sibling;
+        else for (e = a.child; null !== e; ) c |= e.lanes | e.childLanes, d |= e.subtreeFlags, d |= e.flags, e.return = a, e = e.sibling;
+        a.subtreeFlags |= d;
+        a.childLanes = c;
+        return b;
+      }
+      function Ej(a, b, c) {
+        var d = b.pendingProps;
+        wg(b);
+        switch (b.tag) {
+          case 2:
+          case 16:
+          case 15:
+          case 0:
+          case 11:
+          case 7:
+          case 8:
+          case 12:
+          case 9:
+          case 14:
+            return S(b), null;
+          case 1:
+            return Zf(b.type) && $f(), S(b), null;
+          case 3:
+            d = b.stateNode;
+            zh();
+            E(Wf);
+            E(H);
+            Eh();
+            d.pendingContext && (d.context = d.pendingContext, d.pendingContext = null);
+            if (null === a || null === a.child) Gg(b) ? b.flags |= 4 : null === a || a.memoizedState.isDehydrated && 0 === (b.flags & 256) || (b.flags |= 1024, null !== zg && (Fj(zg), zg = null));
+            Aj(a, b);
+            S(b);
+            return null;
+          case 5:
+            Bh(b);
+            var e = xh(wh.current);
+            c = b.type;
+            if (null !== a && null != b.stateNode) Bj(a, b, c, d, e), a.ref !== b.ref && (b.flags |= 512, b.flags |= 2097152);
+            else {
+              if (!d) {
+                if (null === b.stateNode) throw Error(p(166));
+                S(b);
+                return null;
+              }
+              a = xh(uh.current);
+              if (Gg(b)) {
+                d = b.stateNode;
+                c = b.type;
+                var f = b.memoizedProps;
+                d[Of] = b;
+                d[Pf] = f;
+                a = 0 !== (b.mode & 1);
+                switch (c) {
+                  case "dialog":
+                    D("cancel", d);
+                    D("close", d);
+                    break;
+                  case "iframe":
+                  case "object":
+                  case "embed":
+                    D("load", d);
+                    break;
+                  case "video":
+                  case "audio":
+                    for (e = 0; e < lf.length; e++) D(lf[e], d);
+                    break;
+                  case "source":
+                    D("error", d);
+                    break;
+                  case "img":
+                  case "image":
+                  case "link":
+                    D(
+                      "error",
+                      d
+                    );
+                    D("load", d);
+                    break;
+                  case "details":
+                    D("toggle", d);
+                    break;
+                  case "input":
+                    Za(d, f);
+                    D("invalid", d);
+                    break;
+                  case "select":
+                    d._wrapperState = { wasMultiple: !!f.multiple };
+                    D("invalid", d);
+                    break;
+                  case "textarea":
+                    hb(d, f), D("invalid", d);
+                }
+                ub(c, f);
+                e = null;
+                for (var g in f) if (f.hasOwnProperty(g)) {
+                  var h = f[g];
+                  "children" === g ? "string" === typeof h ? d.textContent !== h && (true !== f.suppressHydrationWarning && Af(d.textContent, h, a), e = ["children", h]) : "number" === typeof h && d.textContent !== "" + h && (true !== f.suppressHydrationWarning && Af(
+                    d.textContent,
+                    h,
+                    a
+                  ), e = ["children", "" + h]) : ea.hasOwnProperty(g) && null != h && "onScroll" === g && D("scroll", d);
+                }
+                switch (c) {
+                  case "input":
+                    Va(d);
+                    db(d, f, true);
+                    break;
+                  case "textarea":
+                    Va(d);
+                    jb(d);
+                    break;
+                  case "select":
+                  case "option":
+                    break;
+                  default:
+                    "function" === typeof f.onClick && (d.onclick = Bf);
+                }
+                d = e;
+                b.updateQueue = d;
+                null !== d && (b.flags |= 4);
+              } else {
+                g = 9 === e.nodeType ? e : e.ownerDocument;
+                "http://www.w3.org/1999/xhtml" === a && (a = kb(c));
+                "http://www.w3.org/1999/xhtml" === a ? "script" === c ? (a = g.createElement("div"), a.innerHTML = "<script><\/script>", a = a.removeChild(a.firstChild)) : "string" === typeof d.is ? a = g.createElement(c, { is: d.is }) : (a = g.createElement(c), "select" === c && (g = a, d.multiple ? g.multiple = true : d.size && (g.size = d.size))) : a = g.createElementNS(a, c);
+                a[Of] = b;
+                a[Pf] = d;
+                zj(a, b, false, false);
+                b.stateNode = a;
+                a: {
+                  g = vb(c, d);
+                  switch (c) {
+                    case "dialog":
+                      D("cancel", a);
+                      D("close", a);
+                      e = d;
+                      break;
+                    case "iframe":
+                    case "object":
+                    case "embed":
+                      D("load", a);
+                      e = d;
+                      break;
+                    case "video":
+                    case "audio":
+                      for (e = 0; e < lf.length; e++) D(lf[e], a);
+                      e = d;
+                      break;
+                    case "source":
+                      D("error", a);
+                      e = d;
+                      break;
+                    case "img":
+                    case "image":
+                    case "link":
+                      D(
+                        "error",
+                        a
+                      );
+                      D("load", a);
+                      e = d;
+                      break;
+                    case "details":
+                      D("toggle", a);
+                      e = d;
+                      break;
+                    case "input":
+                      Za(a, d);
+                      e = Ya(a, d);
+                      D("invalid", a);
+                      break;
+                    case "option":
+                      e = d;
+                      break;
+                    case "select":
+                      a._wrapperState = { wasMultiple: !!d.multiple };
+                      e = A({}, d, { value: void 0 });
+                      D("invalid", a);
+                      break;
+                    case "textarea":
+                      hb(a, d);
+                      e = gb(a, d);
+                      D("invalid", a);
+                      break;
+                    default:
+                      e = d;
+                  }
+                  ub(c, e);
+                  h = e;
+                  for (f in h) if (h.hasOwnProperty(f)) {
+                    var k = h[f];
+                    "style" === f ? sb(a, k) : "dangerouslySetInnerHTML" === f ? (k = k ? k.__html : void 0, null != k && nb(a, k)) : "children" === f ? "string" === typeof k ? ("textarea" !== c || "" !== k) && ob(a, k) : "number" === typeof k && ob(a, "" + k) : "suppressContentEditableWarning" !== f && "suppressHydrationWarning" !== f && "autoFocus" !== f && (ea.hasOwnProperty(f) ? null != k && "onScroll" === f && D("scroll", a) : null != k && ta(a, f, k, g));
+                  }
+                  switch (c) {
+                    case "input":
+                      Va(a);
+                      db(a, d, false);
+                      break;
+                    case "textarea":
+                      Va(a);
+                      jb(a);
+                      break;
+                    case "option":
+                      null != d.value && a.setAttribute("value", "" + Sa(d.value));
+                      break;
+                    case "select":
+                      a.multiple = !!d.multiple;
+                      f = d.value;
+                      null != f ? fb(a, !!d.multiple, f, false) : null != d.defaultValue && fb(
+                        a,
+                        !!d.multiple,
+                        d.defaultValue,
+                        true
+                      );
+                      break;
+                    default:
+                      "function" === typeof e.onClick && (a.onclick = Bf);
+                  }
+                  switch (c) {
+                    case "button":
+                    case "input":
+                    case "select":
+                    case "textarea":
+                      d = !!d.autoFocus;
+                      break a;
+                    case "img":
+                      d = true;
+                      break a;
+                    default:
+                      d = false;
+                  }
+                }
+                d && (b.flags |= 4);
+              }
+              null !== b.ref && (b.flags |= 512, b.flags |= 2097152);
+            }
+            S(b);
+            return null;
+          case 6:
+            if (a && null != b.stateNode) Cj(a, b, a.memoizedProps, d);
+            else {
+              if ("string" !== typeof d && null === b.stateNode) throw Error(p(166));
+              c = xh(wh.current);
+              xh(uh.current);
+              if (Gg(b)) {
+                d = b.stateNode;
+                c = b.memoizedProps;
+                d[Of] = b;
+                if (f = d.nodeValue !== c) {
+                  if (a = xg, null !== a) switch (a.tag) {
+                    case 3:
+                      Af(d.nodeValue, c, 0 !== (a.mode & 1));
+                      break;
+                    case 5:
+                      true !== a.memoizedProps.suppressHydrationWarning && Af(d.nodeValue, c, 0 !== (a.mode & 1));
+                  }
+                }
+                f && (b.flags |= 4);
+              } else d = (9 === c.nodeType ? c : c.ownerDocument).createTextNode(d), d[Of] = b, b.stateNode = d;
+            }
+            S(b);
+            return null;
+          case 13:
+            E(L);
+            d = b.memoizedState;
+            if (null === a || null !== a.memoizedState && null !== a.memoizedState.dehydrated) {
+              if (I && null !== yg && 0 !== (b.mode & 1) && 0 === (b.flags & 128)) Hg(), Ig(), b.flags |= 98560, f = false;
+              else if (f = Gg(b), null !== d && null !== d.dehydrated) {
+                if (null === a) {
+                  if (!f) throw Error(p(318));
+                  f = b.memoizedState;
+                  f = null !== f ? f.dehydrated : null;
+                  if (!f) throw Error(p(317));
+                  f[Of] = b;
+                } else Ig(), 0 === (b.flags & 128) && (b.memoizedState = null), b.flags |= 4;
+                S(b);
+                f = false;
+              } else null !== zg && (Fj(zg), zg = null), f = true;
+              if (!f) return b.flags & 65536 ? b : null;
+            }
+            if (0 !== (b.flags & 128)) return b.lanes = c, b;
+            d = null !== d;
+            d !== (null !== a && null !== a.memoizedState) && d && (b.child.flags |= 8192, 0 !== (b.mode & 1) && (null === a || 0 !== (L.current & 1) ? 0 === T && (T = 3) : tj()));
+            null !== b.updateQueue && (b.flags |= 4);
+            S(b);
+            return null;
+          case 4:
+            return zh(), Aj(a, b), null === a && sf(b.stateNode.containerInfo), S(b), null;
+          case 10:
+            return ah(b.type._context), S(b), null;
+          case 17:
+            return Zf(b.type) && $f(), S(b), null;
+          case 19:
+            E(L);
+            f = b.memoizedState;
+            if (null === f) return S(b), null;
+            d = 0 !== (b.flags & 128);
+            g = f.rendering;
+            if (null === g) if (d) Dj(f, false);
+            else {
+              if (0 !== T || null !== a && 0 !== (a.flags & 128)) for (a = b.child; null !== a; ) {
+                g = Ch(a);
+                if (null !== g) {
+                  b.flags |= 128;
+                  Dj(f, false);
+                  d = g.updateQueue;
+                  null !== d && (b.updateQueue = d, b.flags |= 4);
+                  b.subtreeFlags = 0;
+                  d = c;
+                  for (c = b.child; null !== c; ) f = c, a = d, f.flags &= 14680066, g = f.alternate, null === g ? (f.childLanes = 0, f.lanes = a, f.child = null, f.subtreeFlags = 0, f.memoizedProps = null, f.memoizedState = null, f.updateQueue = null, f.dependencies = null, f.stateNode = null) : (f.childLanes = g.childLanes, f.lanes = g.lanes, f.child = g.child, f.subtreeFlags = 0, f.deletions = null, f.memoizedProps = g.memoizedProps, f.memoizedState = g.memoizedState, f.updateQueue = g.updateQueue, f.type = g.type, a = g.dependencies, f.dependencies = null === a ? null : { lanes: a.lanes, firstContext: a.firstContext }), c = c.sibling;
+                  G(L, L.current & 1 | 2);
+                  return b.child;
+                }
+                a = a.sibling;
+              }
+              null !== f.tail && B() > Gj && (b.flags |= 128, d = true, Dj(f, false), b.lanes = 4194304);
+            }
+            else {
+              if (!d) if (a = Ch(g), null !== a) {
+                if (b.flags |= 128, d = true, c = a.updateQueue, null !== c && (b.updateQueue = c, b.flags |= 4), Dj(f, true), null === f.tail && "hidden" === f.tailMode && !g.alternate && !I) return S(b), null;
+              } else 2 * B() - f.renderingStartTime > Gj && 1073741824 !== c && (b.flags |= 128, d = true, Dj(f, false), b.lanes = 4194304);
+              f.isBackwards ? (g.sibling = b.child, b.child = g) : (c = f.last, null !== c ? c.sibling = g : b.child = g, f.last = g);
+            }
+            if (null !== f.tail) return b = f.tail, f.rendering = b, f.tail = b.sibling, f.renderingStartTime = B(), b.sibling = null, c = L.current, G(L, d ? c & 1 | 2 : c & 1), b;
+            S(b);
+            return null;
+          case 22:
+          case 23:
+            return Hj(), d = null !== b.memoizedState, null !== a && null !== a.memoizedState !== d && (b.flags |= 8192), d && 0 !== (b.mode & 1) ? 0 !== (fj & 1073741824) && (S(b), b.subtreeFlags & 6 && (b.flags |= 8192)) : S(b), null;
+          case 24:
+            return null;
+          case 25:
+            return null;
+        }
+        throw Error(p(156, b.tag));
+      }
+      function Ij(a, b) {
+        wg(b);
+        switch (b.tag) {
+          case 1:
+            return Zf(b.type) && $f(), a = b.flags, a & 65536 ? (b.flags = a & -65537 | 128, b) : null;
+          case 3:
+            return zh(), E(Wf), E(H), Eh(), a = b.flags, 0 !== (a & 65536) && 0 === (a & 128) ? (b.flags = a & -65537 | 128, b) : null;
+          case 5:
+            return Bh(b), null;
+          case 13:
+            E(L);
+            a = b.memoizedState;
+            if (null !== a && null !== a.dehydrated) {
+              if (null === b.alternate) throw Error(p(340));
+              Ig();
+            }
+            a = b.flags;
+            return a & 65536 ? (b.flags = a & -65537 | 128, b) : null;
+          case 19:
+            return E(L), null;
+          case 4:
+            return zh(), null;
+          case 10:
+            return ah(b.type._context), null;
+          case 22:
+          case 23:
+            return Hj(), null;
+          case 24:
+            return null;
+          default:
+            return null;
+        }
+      }
+      var Jj = false;
+      var U = false;
+      var Kj = "function" === typeof WeakSet ? WeakSet : Set;
+      var V = null;
+      function Lj(a, b) {
+        var c = a.ref;
+        if (null !== c) if ("function" === typeof c) try {
+          c(null);
+        } catch (d) {
+          W(a, b, d);
+        }
+        else c.current = null;
+      }
+      function Mj(a, b, c) {
+        try {
+          c();
+        } catch (d) {
+          W(a, b, d);
+        }
+      }
+      var Nj = false;
+      function Oj(a, b) {
+        Cf = dd;
+        a = Me();
+        if (Ne(a)) {
+          if ("selectionStart" in a) var c = { start: a.selectionStart, end: a.selectionEnd };
+          else a: {
+            c = (c = a.ownerDocument) && c.defaultView || window;
+            var d = c.getSelection && c.getSelection();
+            if (d && 0 !== d.rangeCount) {
+              c = d.anchorNode;
+              var e = d.anchorOffset, f = d.focusNode;
+              d = d.focusOffset;
+              try {
+                c.nodeType, f.nodeType;
+              } catch (F) {
+                c = null;
+                break a;
+              }
+              var g = 0, h = -1, k = -1, l = 0, m = 0, q = a, r = null;
+              b: for (; ; ) {
+                for (var y; ; ) {
+                  q !== c || 0 !== e && 3 !== q.nodeType || (h = g + e);
+                  q !== f || 0 !== d && 3 !== q.nodeType || (k = g + d);
+                  3 === q.nodeType && (g += q.nodeValue.length);
+                  if (null === (y = q.firstChild)) break;
+                  r = q;
+                  q = y;
+                }
+                for (; ; ) {
+                  if (q === a) break b;
+                  r === c && ++l === e && (h = g);
+                  r === f && ++m === d && (k = g);
+                  if (null !== (y = q.nextSibling)) break;
+                  q = r;
+                  r = q.parentNode;
+                }
+                q = y;
+              }
+              c = -1 === h || -1 === k ? null : { start: h, end: k };
+            } else c = null;
+          }
+          c = c || { start: 0, end: 0 };
+        } else c = null;
+        Df = { focusedElem: a, selectionRange: c };
+        dd = false;
+        for (V = b; null !== V; ) if (b = V, a = b.child, 0 !== (b.subtreeFlags & 1028) && null !== a) a.return = b, V = a;
+        else for (; null !== V; ) {
+          b = V;
+          try {
+            var n = b.alternate;
+            if (0 !== (b.flags & 1024)) switch (b.tag) {
+              case 0:
+              case 11:
+              case 15:
+                break;
+              case 1:
+                if (null !== n) {
+                  var t = n.memoizedProps, J = n.memoizedState, x = b.stateNode, w = x.getSnapshotBeforeUpdate(b.elementType === b.type ? t : Ci(b.type, t), J);
+                  x.__reactInternalSnapshotBeforeUpdate = w;
+                }
+                break;
+              case 3:
+                var u = b.stateNode.containerInfo;
+                1 === u.nodeType ? u.textContent = "" : 9 === u.nodeType && u.documentElement && u.removeChild(u.documentElement);
+                break;
+              case 5:
+              case 6:
+              case 4:
+              case 17:
+                break;
+              default:
+                throw Error(p(163));
+            }
+          } catch (F) {
+            W(b, b.return, F);
+          }
+          a = b.sibling;
+          if (null !== a) {
+            a.return = b.return;
+            V = a;
+            break;
+          }
+          V = b.return;
+        }
+        n = Nj;
+        Nj = false;
+        return n;
+      }
+      function Pj(a, b, c) {
+        var d = b.updateQueue;
+        d = null !== d ? d.lastEffect : null;
+        if (null !== d) {
+          var e = d = d.next;
+          do {
+            if ((e.tag & a) === a) {
+              var f = e.destroy;
+              e.destroy = void 0;
+              void 0 !== f && Mj(b, c, f);
+            }
+            e = e.next;
+          } while (e !== d);
+        }
+      }
+      function Qj(a, b) {
+        b = b.updateQueue;
+        b = null !== b ? b.lastEffect : null;
+        if (null !== b) {
+          var c = b = b.next;
+          do {
+            if ((c.tag & a) === a) {
+              var d = c.create;
+              c.destroy = d();
+            }
+            c = c.next;
+          } while (c !== b);
+        }
+      }
+      function Rj(a) {
+        var b = a.ref;
+        if (null !== b) {
+          var c = a.stateNode;
+          switch (a.tag) {
+            case 5:
+              a = c;
+              break;
+            default:
+              a = c;
+          }
+          "function" === typeof b ? b(a) : b.current = a;
+        }
+      }
+      function Sj(a) {
+        var b = a.alternate;
+        null !== b && (a.alternate = null, Sj(b));
+        a.child = null;
+        a.deletions = null;
+        a.sibling = null;
+        5 === a.tag && (b = a.stateNode, null !== b && (delete b[Of], delete b[Pf], delete b[of], delete b[Qf], delete b[Rf]));
+        a.stateNode = null;
+        a.return = null;
+        a.dependencies = null;
+        a.memoizedProps = null;
+        a.memoizedState = null;
+        a.pendingProps = null;
+        a.stateNode = null;
+        a.updateQueue = null;
+      }
+      function Tj(a) {
+        return 5 === a.tag || 3 === a.tag || 4 === a.tag;
+      }
+      function Uj(a) {
+        a: for (; ; ) {
+          for (; null === a.sibling; ) {
+            if (null === a.return || Tj(a.return)) return null;
+            a = a.return;
+          }
+          a.sibling.return = a.return;
+          for (a = a.sibling; 5 !== a.tag && 6 !== a.tag && 18 !== a.tag; ) {
+            if (a.flags & 2) continue a;
+            if (null === a.child || 4 === a.tag) continue a;
+            else a.child.return = a, a = a.child;
+          }
+          if (!(a.flags & 2)) return a.stateNode;
+        }
+      }
+      function Vj(a, b, c) {
+        var d = a.tag;
+        if (5 === d || 6 === d) a = a.stateNode, b ? 8 === c.nodeType ? c.parentNode.insertBefore(a, b) : c.insertBefore(a, b) : (8 === c.nodeType ? (b = c.parentNode, b.insertBefore(a, c)) : (b = c, b.appendChild(a)), c = c._reactRootContainer, null !== c && void 0 !== c || null !== b.onclick || (b.onclick = Bf));
+        else if (4 !== d && (a = a.child, null !== a)) for (Vj(a, b, c), a = a.sibling; null !== a; ) Vj(a, b, c), a = a.sibling;
+      }
+      function Wj(a, b, c) {
+        var d = a.tag;
+        if (5 === d || 6 === d) a = a.stateNode, b ? c.insertBefore(a, b) : c.appendChild(a);
+        else if (4 !== d && (a = a.child, null !== a)) for (Wj(a, b, c), a = a.sibling; null !== a; ) Wj(a, b, c), a = a.sibling;
+      }
+      var X2 = null;
+      var Xj = false;
+      function Yj(a, b, c) {
+        for (c = c.child; null !== c; ) Zj(a, b, c), c = c.sibling;
+      }
+      function Zj(a, b, c) {
+        if (lc && "function" === typeof lc.onCommitFiberUnmount) try {
+          lc.onCommitFiberUnmount(kc, c);
+        } catch (h) {
+        }
+        switch (c.tag) {
+          case 5:
+            U || Lj(c, b);
+          case 6:
+            var d = X2, e = Xj;
+            X2 = null;
+            Yj(a, b, c);
+            X2 = d;
+            Xj = e;
+            null !== X2 && (Xj ? (a = X2, c = c.stateNode, 8 === a.nodeType ? a.parentNode.removeChild(c) : a.removeChild(c)) : X2.removeChild(c.stateNode));
+            break;
+          case 18:
+            null !== X2 && (Xj ? (a = X2, c = c.stateNode, 8 === a.nodeType ? Kf(a.parentNode, c) : 1 === a.nodeType && Kf(a, c), bd(a)) : Kf(X2, c.stateNode));
+            break;
+          case 4:
+            d = X2;
+            e = Xj;
+            X2 = c.stateNode.containerInfo;
+            Xj = true;
+            Yj(a, b, c);
+            X2 = d;
+            Xj = e;
+            break;
+          case 0:
+          case 11:
+          case 14:
+          case 15:
+            if (!U && (d = c.updateQueue, null !== d && (d = d.lastEffect, null !== d))) {
+              e = d = d.next;
+              do {
+                var f = e, g = f.destroy;
+                f = f.tag;
+                void 0 !== g && (0 !== (f & 2) ? Mj(c, b, g) : 0 !== (f & 4) && Mj(c, b, g));
+                e = e.next;
+              } while (e !== d);
+            }
+            Yj(a, b, c);
+            break;
+          case 1:
+            if (!U && (Lj(c, b), d = c.stateNode, "function" === typeof d.componentWillUnmount)) try {
+              d.props = c.memoizedProps, d.state = c.memoizedState, d.componentWillUnmount();
+            } catch (h) {
+              W(c, b, h);
+            }
+            Yj(a, b, c);
+            break;
+          case 21:
+            Yj(a, b, c);
+            break;
+          case 22:
+            c.mode & 1 ? (U = (d = U) || null !== c.memoizedState, Yj(a, b, c), U = d) : Yj(a, b, c);
+            break;
+          default:
+            Yj(a, b, c);
+        }
+      }
+      function ak(a) {
+        var b = a.updateQueue;
+        if (null !== b) {
+          a.updateQueue = null;
+          var c = a.stateNode;
+          null === c && (c = a.stateNode = new Kj());
+          b.forEach(function(b2) {
+            var d = bk.bind(null, a, b2);
+            c.has(b2) || (c.add(b2), b2.then(d, d));
+          });
+        }
+      }
+      function ck(a, b) {
+        var c = b.deletions;
+        if (null !== c) for (var d = 0; d < c.length; d++) {
+          var e = c[d];
+          try {
+            var f = a, g = b, h = g;
+            a: for (; null !== h; ) {
+              switch (h.tag) {
+                case 5:
+                  X2 = h.stateNode;
+                  Xj = false;
+                  break a;
+                case 3:
+                  X2 = h.stateNode.containerInfo;
+                  Xj = true;
+                  break a;
+                case 4:
+                  X2 = h.stateNode.containerInfo;
+                  Xj = true;
+                  break a;
+              }
+              h = h.return;
+            }
+            if (null === X2) throw Error(p(160));
+            Zj(f, g, e);
+            X2 = null;
+            Xj = false;
+            var k = e.alternate;
+            null !== k && (k.return = null);
+            e.return = null;
+          } catch (l) {
+            W(e, b, l);
+          }
+        }
+        if (b.subtreeFlags & 12854) for (b = b.child; null !== b; ) dk(b, a), b = b.sibling;
+      }
+      function dk(a, b) {
+        var c = a.alternate, d = a.flags;
+        switch (a.tag) {
+          case 0:
+          case 11:
+          case 14:
+          case 15:
+            ck(b, a);
+            ek(a);
+            if (d & 4) {
+              try {
+                Pj(3, a, a.return), Qj(3, a);
+              } catch (t) {
+                W(a, a.return, t);
+              }
+              try {
+                Pj(5, a, a.return);
+              } catch (t) {
+                W(a, a.return, t);
+              }
+            }
+            break;
+          case 1:
+            ck(b, a);
+            ek(a);
+            d & 512 && null !== c && Lj(c, c.return);
+            break;
+          case 5:
+            ck(b, a);
+            ek(a);
+            d & 512 && null !== c && Lj(c, c.return);
+            if (a.flags & 32) {
+              var e = a.stateNode;
+              try {
+                ob(e, "");
+              } catch (t) {
+                W(a, a.return, t);
+              }
+            }
+            if (d & 4 && (e = a.stateNode, null != e)) {
+              var f = a.memoizedProps, g = null !== c ? c.memoizedProps : f, h = a.type, k = a.updateQueue;
+              a.updateQueue = null;
+              if (null !== k) try {
+                "input" === h && "radio" === f.type && null != f.name && ab(e, f);
+                vb(h, g);
+                var l = vb(h, f);
+                for (g = 0; g < k.length; g += 2) {
+                  var m = k[g], q = k[g + 1];
+                  "style" === m ? sb(e, q) : "dangerouslySetInnerHTML" === m ? nb(e, q) : "children" === m ? ob(e, q) : ta(e, m, q, l);
+                }
+                switch (h) {
+                  case "input":
+                    bb(e, f);
+                    break;
+                  case "textarea":
+                    ib(e, f);
+                    break;
+                  case "select":
+                    var r = e._wrapperState.wasMultiple;
+                    e._wrapperState.wasMultiple = !!f.multiple;
+                    var y = f.value;
+                    null != y ? fb(e, !!f.multiple, y, false) : r !== !!f.multiple && (null != f.defaultValue ? fb(
+                      e,
+                      !!f.multiple,
+                      f.defaultValue,
+                      true
+                    ) : fb(e, !!f.multiple, f.multiple ? [] : "", false));
+                }
+                e[Pf] = f;
+              } catch (t) {
+                W(a, a.return, t);
+              }
+            }
+            break;
+          case 6:
+            ck(b, a);
+            ek(a);
+            if (d & 4) {
+              if (null === a.stateNode) throw Error(p(162));
+              e = a.stateNode;
+              f = a.memoizedProps;
+              try {
+                e.nodeValue = f;
+              } catch (t) {
+                W(a, a.return, t);
+              }
+            }
+            break;
+          case 3:
+            ck(b, a);
+            ek(a);
+            if (d & 4 && null !== c && c.memoizedState.isDehydrated) try {
+              bd(b.containerInfo);
+            } catch (t) {
+              W(a, a.return, t);
+            }
+            break;
+          case 4:
+            ck(b, a);
+            ek(a);
+            break;
+          case 13:
+            ck(b, a);
+            ek(a);
+            e = a.child;
+            e.flags & 8192 && (f = null !== e.memoizedState, e.stateNode.isHidden = f, !f || null !== e.alternate && null !== e.alternate.memoizedState || (fk = B()));
+            d & 4 && ak(a);
+            break;
+          case 22:
+            m = null !== c && null !== c.memoizedState;
+            a.mode & 1 ? (U = (l = U) || m, ck(b, a), U = l) : ck(b, a);
+            ek(a);
+            if (d & 8192) {
+              l = null !== a.memoizedState;
+              if ((a.stateNode.isHidden = l) && !m && 0 !== (a.mode & 1)) for (V = a, m = a.child; null !== m; ) {
+                for (q = V = m; null !== V; ) {
+                  r = V;
+                  y = r.child;
+                  switch (r.tag) {
+                    case 0:
+                    case 11:
+                    case 14:
+                    case 15:
+                      Pj(4, r, r.return);
+                      break;
+                    case 1:
+                      Lj(r, r.return);
+                      var n = r.stateNode;
+                      if ("function" === typeof n.componentWillUnmount) {
+                        d = r;
+                        c = r.return;
+                        try {
+                          b = d, n.props = b.memoizedProps, n.state = b.memoizedState, n.componentWillUnmount();
+                        } catch (t) {
+                          W(d, c, t);
+                        }
+                      }
+                      break;
+                    case 5:
+                      Lj(r, r.return);
+                      break;
+                    case 22:
+                      if (null !== r.memoizedState) {
+                        gk(q);
+                        continue;
+                      }
+                  }
+                  null !== y ? (y.return = r, V = y) : gk(q);
+                }
+                m = m.sibling;
+              }
+              a: for (m = null, q = a; ; ) {
+                if (5 === q.tag) {
+                  if (null === m) {
+                    m = q;
+                    try {
+                      e = q.stateNode, l ? (f = e.style, "function" === typeof f.setProperty ? f.setProperty("display", "none", "important") : f.display = "none") : (h = q.stateNode, k = q.memoizedProps.style, g = void 0 !== k && null !== k && k.hasOwnProperty("display") ? k.display : null, h.style.display = rb("display", g));
+                    } catch (t) {
+                      W(a, a.return, t);
+                    }
+                  }
+                } else if (6 === q.tag) {
+                  if (null === m) try {
+                    q.stateNode.nodeValue = l ? "" : q.memoizedProps;
+                  } catch (t) {
+                    W(a, a.return, t);
+                  }
+                } else if ((22 !== q.tag && 23 !== q.tag || null === q.memoizedState || q === a) && null !== q.child) {
+                  q.child.return = q;
+                  q = q.child;
+                  continue;
+                }
+                if (q === a) break a;
+                for (; null === q.sibling; ) {
+                  if (null === q.return || q.return === a) break a;
+                  m === q && (m = null);
+                  q = q.return;
+                }
+                m === q && (m = null);
+                q.sibling.return = q.return;
+                q = q.sibling;
+              }
+            }
+            break;
+          case 19:
+            ck(b, a);
+            ek(a);
+            d & 4 && ak(a);
+            break;
+          case 21:
+            break;
+          default:
+            ck(
+              b,
+              a
+            ), ek(a);
+        }
+      }
+      function ek(a) {
+        var b = a.flags;
+        if (b & 2) {
+          try {
+            a: {
+              for (var c = a.return; null !== c; ) {
+                if (Tj(c)) {
+                  var d = c;
+                  break a;
+                }
+                c = c.return;
+              }
+              throw Error(p(160));
+            }
+            switch (d.tag) {
+              case 5:
+                var e = d.stateNode;
+                d.flags & 32 && (ob(e, ""), d.flags &= -33);
+                var f = Uj(a);
+                Wj(a, f, e);
+                break;
+              case 3:
+              case 4:
+                var g = d.stateNode.containerInfo, h = Uj(a);
+                Vj(a, h, g);
+                break;
+              default:
+                throw Error(p(161));
+            }
+          } catch (k) {
+            W(a, a.return, k);
+          }
+          a.flags &= -3;
+        }
+        b & 4096 && (a.flags &= -4097);
+      }
+      function hk(a, b, c) {
+        V = a;
+        ik(a, b, c);
+      }
+      function ik(a, b, c) {
+        for (var d = 0 !== (a.mode & 1); null !== V; ) {
+          var e = V, f = e.child;
+          if (22 === e.tag && d) {
+            var g = null !== e.memoizedState || Jj;
+            if (!g) {
+              var h = e.alternate, k = null !== h && null !== h.memoizedState || U;
+              h = Jj;
+              var l = U;
+              Jj = g;
+              if ((U = k) && !l) for (V = e; null !== V; ) g = V, k = g.child, 22 === g.tag && null !== g.memoizedState ? jk(e) : null !== k ? (k.return = g, V = k) : jk(e);
+              for (; null !== f; ) V = f, ik(f, b, c), f = f.sibling;
+              V = e;
+              Jj = h;
+              U = l;
+            }
+            kk(a, b, c);
+          } else 0 !== (e.subtreeFlags & 8772) && null !== f ? (f.return = e, V = f) : kk(a, b, c);
+        }
+      }
+      function kk(a) {
+        for (; null !== V; ) {
+          var b = V;
+          if (0 !== (b.flags & 8772)) {
+            var c = b.alternate;
+            try {
+              if (0 !== (b.flags & 8772)) switch (b.tag) {
+                case 0:
+                case 11:
+                case 15:
+                  U || Qj(5, b);
+                  break;
+                case 1:
+                  var d = b.stateNode;
+                  if (b.flags & 4 && !U) if (null === c) d.componentDidMount();
+                  else {
+                    var e = b.elementType === b.type ? c.memoizedProps : Ci(b.type, c.memoizedProps);
+                    d.componentDidUpdate(e, c.memoizedState, d.__reactInternalSnapshotBeforeUpdate);
+                  }
+                  var f = b.updateQueue;
+                  null !== f && sh(b, f, d);
+                  break;
+                case 3:
+                  var g = b.updateQueue;
+                  if (null !== g) {
+                    c = null;
+                    if (null !== b.child) switch (b.child.tag) {
+                      case 5:
+                        c = b.child.stateNode;
+                        break;
+                      case 1:
+                        c = b.child.stateNode;
+                    }
+                    sh(b, g, c);
+                  }
+                  break;
+                case 5:
+                  var h = b.stateNode;
+                  if (null === c && b.flags & 4) {
+                    c = h;
+                    var k = b.memoizedProps;
+                    switch (b.type) {
+                      case "button":
+                      case "input":
+                      case "select":
+                      case "textarea":
+                        k.autoFocus && c.focus();
+                        break;
+                      case "img":
+                        k.src && (c.src = k.src);
+                    }
+                  }
+                  break;
+                case 6:
+                  break;
+                case 4:
+                  break;
+                case 12:
+                  break;
+                case 13:
+                  if (null === b.memoizedState) {
+                    var l = b.alternate;
+                    if (null !== l) {
+                      var m = l.memoizedState;
+                      if (null !== m) {
+                        var q = m.dehydrated;
+                        null !== q && bd(q);
+                      }
+                    }
+                  }
+                  break;
+                case 19:
+                case 17:
+                case 21:
+                case 22:
+                case 23:
+                case 25:
+                  break;
+                default:
+                  throw Error(p(163));
+              }
+              U || b.flags & 512 && Rj(b);
+            } catch (r) {
+              W(b, b.return, r);
+            }
+          }
+          if (b === a) {
+            V = null;
+            break;
+          }
+          c = b.sibling;
+          if (null !== c) {
+            c.return = b.return;
+            V = c;
+            break;
+          }
+          V = b.return;
+        }
+      }
+      function gk(a) {
+        for (; null !== V; ) {
+          var b = V;
+          if (b === a) {
+            V = null;
+            break;
+          }
+          var c = b.sibling;
+          if (null !== c) {
+            c.return = b.return;
+            V = c;
+            break;
+          }
+          V = b.return;
+        }
+      }
+      function jk(a) {
+        for (; null !== V; ) {
+          var b = V;
+          try {
+            switch (b.tag) {
+              case 0:
+              case 11:
+              case 15:
+                var c = b.return;
+                try {
+                  Qj(4, b);
+                } catch (k) {
+                  W(b, c, k);
+                }
+                break;
+              case 1:
+                var d = b.stateNode;
+                if ("function" === typeof d.componentDidMount) {
+                  var e = b.return;
+                  try {
+                    d.componentDidMount();
+                  } catch (k) {
+                    W(b, e, k);
+                  }
+                }
+                var f = b.return;
+                try {
+                  Rj(b);
+                } catch (k) {
+                  W(b, f, k);
+                }
+                break;
+              case 5:
+                var g = b.return;
+                try {
+                  Rj(b);
+                } catch (k) {
+                  W(b, g, k);
+                }
+            }
+          } catch (k) {
+            W(b, b.return, k);
+          }
+          if (b === a) {
+            V = null;
+            break;
+          }
+          var h = b.sibling;
+          if (null !== h) {
+            h.return = b.return;
+            V = h;
+            break;
+          }
+          V = b.return;
+        }
+      }
+      var lk = Math.ceil;
+      var mk = ua.ReactCurrentDispatcher;
+      var nk = ua.ReactCurrentOwner;
+      var ok = ua.ReactCurrentBatchConfig;
+      var K = 0;
+      var Q = null;
+      var Y = null;
+      var Z = 0;
+      var fj = 0;
+      var ej = Uf(0);
+      var T = 0;
+      var pk = null;
+      var rh = 0;
+      var qk = 0;
+      var rk = 0;
+      var sk = null;
+      var tk = null;
+      var fk = 0;
+      var Gj = Infinity;
+      var uk = null;
+      var Oi = false;
+      var Pi = null;
+      var Ri = null;
+      var vk = false;
+      var wk = null;
+      var xk = 0;
+      var yk = 0;
+      var zk = null;
+      var Ak = -1;
+      var Bk = 0;
+      function R() {
+        return 0 !== (K & 6) ? B() : -1 !== Ak ? Ak : Ak = B();
+      }
+      function yi(a) {
+        if (0 === (a.mode & 1)) return 1;
+        if (0 !== (K & 2) && 0 !== Z) return Z & -Z;
+        if (null !== Kg.transition) return 0 === Bk && (Bk = yc()), Bk;
+        a = C2;
+        if (0 !== a) return a;
+        a = window.event;
+        a = void 0 === a ? 16 : jd(a.type);
+        return a;
+      }
+      function gi(a, b, c, d) {
+        if (50 < yk) throw yk = 0, zk = null, Error(p(185));
+        Ac(a, c, d);
+        if (0 === (K & 2) || a !== Q) a === Q && (0 === (K & 2) && (qk |= c), 4 === T && Ck(a, Z)), Dk(a, d), 1 === c && 0 === K && 0 === (b.mode & 1) && (Gj = B() + 500, fg && jg());
+      }
+      function Dk(a, b) {
+        var c = a.callbackNode;
+        wc(a, b);
+        var d = uc(a, a === Q ? Z : 0);
+        if (0 === d) null !== c && bc(c), a.callbackNode = null, a.callbackPriority = 0;
+        else if (b = d & -d, a.callbackPriority !== b) {
+          null != c && bc(c);
+          if (1 === b) 0 === a.tag ? ig(Ek.bind(null, a)) : hg(Ek.bind(null, a)), Jf(function() {
+            0 === (K & 6) && jg();
+          }), c = null;
+          else {
+            switch (Dc(d)) {
+              case 1:
+                c = fc;
+                break;
+              case 4:
+                c = gc;
+                break;
+              case 16:
+                c = hc;
+                break;
+              case 536870912:
+                c = jc;
+                break;
+              default:
+                c = hc;
+            }
+            c = Fk(c, Gk.bind(null, a));
+          }
+          a.callbackPriority = b;
+          a.callbackNode = c;
+        }
+      }
+      function Gk(a, b) {
+        Ak = -1;
+        Bk = 0;
+        if (0 !== (K & 6)) throw Error(p(327));
+        var c = a.callbackNode;
+        if (Hk() && a.callbackNode !== c) return null;
+        var d = uc(a, a === Q ? Z : 0);
+        if (0 === d) return null;
+        if (0 !== (d & 30) || 0 !== (d & a.expiredLanes) || b) b = Ik(a, d);
+        else {
+          b = d;
+          var e = K;
+          K |= 2;
+          var f = Jk();
+          if (Q !== a || Z !== b) uk = null, Gj = B() + 500, Kk(a, b);
+          do
+            try {
+              Lk();
+              break;
+            } catch (h) {
+              Mk(a, h);
+            }
+          while (1);
+          $g();
+          mk.current = f;
+          K = e;
+          null !== Y ? b = 0 : (Q = null, Z = 0, b = T);
+        }
+        if (0 !== b) {
+          2 === b && (e = xc(a), 0 !== e && (d = e, b = Nk(a, e)));
+          if (1 === b) throw c = pk, Kk(a, 0), Ck(a, d), Dk(a, B()), c;
+          if (6 === b) Ck(a, d);
+          else {
+            e = a.current.alternate;
+            if (0 === (d & 30) && !Ok(e) && (b = Ik(a, d), 2 === b && (f = xc(a), 0 !== f && (d = f, b = Nk(a, f))), 1 === b)) throw c = pk, Kk(a, 0), Ck(a, d), Dk(a, B()), c;
+            a.finishedWork = e;
+            a.finishedLanes = d;
+            switch (b) {
+              case 0:
+              case 1:
+                throw Error(p(345));
+              case 2:
+                Pk(a, tk, uk);
+                break;
+              case 3:
+                Ck(a, d);
+                if ((d & 130023424) === d && (b = fk + 500 - B(), 10 < b)) {
+                  if (0 !== uc(a, 0)) break;
+                  e = a.suspendedLanes;
+                  if ((e & d) !== d) {
+                    R();
+                    a.pingedLanes |= a.suspendedLanes & e;
+                    break;
+                  }
+                  a.timeoutHandle = Ff(Pk.bind(null, a, tk, uk), b);
+                  break;
+                }
+                Pk(a, tk, uk);
+                break;
+              case 4:
+                Ck(a, d);
+                if ((d & 4194240) === d) break;
+                b = a.eventTimes;
+                for (e = -1; 0 < d; ) {
+                  var g = 31 - oc(d);
+                  f = 1 << g;
+                  g = b[g];
+                  g > e && (e = g);
+                  d &= ~f;
+                }
+                d = e;
+                d = B() - d;
+                d = (120 > d ? 120 : 480 > d ? 480 : 1080 > d ? 1080 : 1920 > d ? 1920 : 3e3 > d ? 3e3 : 4320 > d ? 4320 : 1960 * lk(d / 1960)) - d;
+                if (10 < d) {
+                  a.timeoutHandle = Ff(Pk.bind(null, a, tk, uk), d);
+                  break;
+                }
+                Pk(a, tk, uk);
+                break;
+              case 5:
+                Pk(a, tk, uk);
+                break;
+              default:
+                throw Error(p(329));
+            }
+          }
+        }
+        Dk(a, B());
+        return a.callbackNode === c ? Gk.bind(null, a) : null;
+      }
+      function Nk(a, b) {
+        var c = sk;
+        a.current.memoizedState.isDehydrated && (Kk(a, b).flags |= 256);
+        a = Ik(a, b);
+        2 !== a && (b = tk, tk = c, null !== b && Fj(b));
+        return a;
+      }
+      function Fj(a) {
+        null === tk ? tk = a : tk.push.apply(tk, a);
+      }
+      function Ok(a) {
+        for (var b = a; ; ) {
+          if (b.flags & 16384) {
+            var c = b.updateQueue;
+            if (null !== c && (c = c.stores, null !== c)) for (var d = 0; d < c.length; d++) {
+              var e = c[d], f = e.getSnapshot;
+              e = e.value;
+              try {
+                if (!He(f(), e)) return false;
+              } catch (g) {
+                return false;
+              }
+            }
+          }
+          c = b.child;
+          if (b.subtreeFlags & 16384 && null !== c) c.return = b, b = c;
+          else {
+            if (b === a) break;
+            for (; null === b.sibling; ) {
+              if (null === b.return || b.return === a) return true;
+              b = b.return;
+            }
+            b.sibling.return = b.return;
+            b = b.sibling;
+          }
+        }
+        return true;
+      }
+      function Ck(a, b) {
+        b &= ~rk;
+        b &= ~qk;
+        a.suspendedLanes |= b;
+        a.pingedLanes &= ~b;
+        for (a = a.expirationTimes; 0 < b; ) {
+          var c = 31 - oc(b), d = 1 << c;
+          a[c] = -1;
+          b &= ~d;
+        }
+      }
+      function Ek(a) {
+        if (0 !== (K & 6)) throw Error(p(327));
+        Hk();
+        var b = uc(a, 0);
+        if (0 === (b & 1)) return Dk(a, B()), null;
+        var c = Ik(a, b);
+        if (0 !== a.tag && 2 === c) {
+          var d = xc(a);
+          0 !== d && (b = d, c = Nk(a, d));
+        }
+        if (1 === c) throw c = pk, Kk(a, 0), Ck(a, b), Dk(a, B()), c;
+        if (6 === c) throw Error(p(345));
+        a.finishedWork = a.current.alternate;
+        a.finishedLanes = b;
+        Pk(a, tk, uk);
+        Dk(a, B());
+        return null;
+      }
+      function Qk(a, b) {
+        var c = K;
+        K |= 1;
+        try {
+          return a(b);
+        } finally {
+          K = c, 0 === K && (Gj = B() + 500, fg && jg());
+        }
+      }
+      function Rk(a) {
+        null !== wk && 0 === wk.tag && 0 === (K & 6) && Hk();
+        var b = K;
+        K |= 1;
+        var c = ok.transition, d = C2;
+        try {
+          if (ok.transition = null, C2 = 1, a) return a();
+        } finally {
+          C2 = d, ok.transition = c, K = b, 0 === (K & 6) && jg();
+        }
+      }
+      function Hj() {
+        fj = ej.current;
+        E(ej);
+      }
+      function Kk(a, b) {
+        a.finishedWork = null;
+        a.finishedLanes = 0;
+        var c = a.timeoutHandle;
+        -1 !== c && (a.timeoutHandle = -1, Gf(c));
+        if (null !== Y) for (c = Y.return; null !== c; ) {
+          var d = c;
+          wg(d);
+          switch (d.tag) {
+            case 1:
+              d = d.type.childContextTypes;
+              null !== d && void 0 !== d && $f();
+              break;
+            case 3:
+              zh();
+              E(Wf);
+              E(H);
+              Eh();
+              break;
+            case 5:
+              Bh(d);
+              break;
+            case 4:
+              zh();
+              break;
+            case 13:
+              E(L);
+              break;
+            case 19:
+              E(L);
+              break;
+            case 10:
+              ah(d.type._context);
+              break;
+            case 22:
+            case 23:
+              Hj();
+          }
+          c = c.return;
+        }
+        Q = a;
+        Y = a = Pg(a.current, null);
+        Z = fj = b;
+        T = 0;
+        pk = null;
+        rk = qk = rh = 0;
+        tk = sk = null;
+        if (null !== fh) {
+          for (b = 0; b < fh.length; b++) if (c = fh[b], d = c.interleaved, null !== d) {
+            c.interleaved = null;
+            var e = d.next, f = c.pending;
+            if (null !== f) {
+              var g = f.next;
+              f.next = e;
+              d.next = g;
+            }
+            c.pending = d;
+          }
+          fh = null;
+        }
+        return a;
+      }
+      function Mk(a, b) {
+        do {
+          var c = Y;
+          try {
+            $g();
+            Fh.current = Rh;
+            if (Ih) {
+              for (var d = M.memoizedState; null !== d; ) {
+                var e = d.queue;
+                null !== e && (e.pending = null);
+                d = d.next;
+              }
+              Ih = false;
+            }
+            Hh = 0;
+            O = N = M = null;
+            Jh = false;
+            Kh = 0;
+            nk.current = null;
+            if (null === c || null === c.return) {
+              T = 1;
+              pk = b;
+              Y = null;
+              break;
+            }
+            a: {
+              var f = a, g = c.return, h = c, k = b;
+              b = Z;
+              h.flags |= 32768;
+              if (null !== k && "object" === typeof k && "function" === typeof k.then) {
+                var l = k, m = h, q = m.tag;
+                if (0 === (m.mode & 1) && (0 === q || 11 === q || 15 === q)) {
+                  var r = m.alternate;
+                  r ? (m.updateQueue = r.updateQueue, m.memoizedState = r.memoizedState, m.lanes = r.lanes) : (m.updateQueue = null, m.memoizedState = null);
+                }
+                var y = Ui(g);
+                if (null !== y) {
+                  y.flags &= -257;
+                  Vi(y, g, h, f, b);
+                  y.mode & 1 && Si(f, l, b);
+                  b = y;
+                  k = l;
+                  var n = b.updateQueue;
+                  if (null === n) {
+                    var t = /* @__PURE__ */ new Set();
+                    t.add(k);
+                    b.updateQueue = t;
+                  } else n.add(k);
+                  break a;
+                } else {
+                  if (0 === (b & 1)) {
+                    Si(f, l, b);
+                    tj();
+                    break a;
+                  }
+                  k = Error(p(426));
+                }
+              } else if (I && h.mode & 1) {
+                var J = Ui(g);
+                if (null !== J) {
+                  0 === (J.flags & 65536) && (J.flags |= 256);
+                  Vi(J, g, h, f, b);
+                  Jg(Ji(k, h));
+                  break a;
+                }
+              }
+              f = k = Ji(k, h);
+              4 !== T && (T = 2);
+              null === sk ? sk = [f] : sk.push(f);
+              f = g;
+              do {
+                switch (f.tag) {
+                  case 3:
+                    f.flags |= 65536;
+                    b &= -b;
+                    f.lanes |= b;
+                    var x = Ni(f, k, b);
+                    ph(f, x);
+                    break a;
+                  case 1:
+                    h = k;
+                    var w = f.type, u = f.stateNode;
+                    if (0 === (f.flags & 128) && ("function" === typeof w.getDerivedStateFromError || null !== u && "function" === typeof u.componentDidCatch && (null === Ri || !Ri.has(u)))) {
+                      f.flags |= 65536;
+                      b &= -b;
+                      f.lanes |= b;
+                      var F = Qi(f, h, b);
+                      ph(f, F);
+                      break a;
+                    }
+                }
+                f = f.return;
+              } while (null !== f);
+            }
+            Sk(c);
+          } catch (na) {
+            b = na;
+            Y === c && null !== c && (Y = c = c.return);
+            continue;
+          }
+          break;
+        } while (1);
+      }
+      function Jk() {
+        var a = mk.current;
+        mk.current = Rh;
+        return null === a ? Rh : a;
+      }
+      function tj() {
+        if (0 === T || 3 === T || 2 === T) T = 4;
+        null === Q || 0 === (rh & 268435455) && 0 === (qk & 268435455) || Ck(Q, Z);
+      }
+      function Ik(a, b) {
+        var c = K;
+        K |= 2;
+        var d = Jk();
+        if (Q !== a || Z !== b) uk = null, Kk(a, b);
+        do
+          try {
+            Tk();
+            break;
+          } catch (e) {
+            Mk(a, e);
+          }
+        while (1);
+        $g();
+        K = c;
+        mk.current = d;
+        if (null !== Y) throw Error(p(261));
+        Q = null;
+        Z = 0;
+        return T;
+      }
+      function Tk() {
+        for (; null !== Y; ) Uk(Y);
+      }
+      function Lk() {
+        for (; null !== Y && !cc(); ) Uk(Y);
+      }
+      function Uk(a) {
+        var b = Vk(a.alternate, a, fj);
+        a.memoizedProps = a.pendingProps;
+        null === b ? Sk(a) : Y = b;
+        nk.current = null;
+      }
+      function Sk(a) {
+        var b = a;
+        do {
+          var c = b.alternate;
+          a = b.return;
+          if (0 === (b.flags & 32768)) {
+            if (c = Ej(c, b, fj), null !== c) {
+              Y = c;
+              return;
+            }
+          } else {
+            c = Ij(c, b);
+            if (null !== c) {
+              c.flags &= 32767;
+              Y = c;
+              return;
+            }
+            if (null !== a) a.flags |= 32768, a.subtreeFlags = 0, a.deletions = null;
+            else {
+              T = 6;
+              Y = null;
+              return;
+            }
+          }
+          b = b.sibling;
+          if (null !== b) {
+            Y = b;
+            return;
+          }
+          Y = b = a;
+        } while (null !== b);
+        0 === T && (T = 5);
+      }
+      function Pk(a, b, c) {
+        var d = C2, e = ok.transition;
+        try {
+          ok.transition = null, C2 = 1, Wk(a, b, c, d);
+        } finally {
+          ok.transition = e, C2 = d;
+        }
+        return null;
+      }
+      function Wk(a, b, c, d) {
+        do
+          Hk();
+        while (null !== wk);
+        if (0 !== (K & 6)) throw Error(p(327));
+        c = a.finishedWork;
+        var e = a.finishedLanes;
+        if (null === c) return null;
+        a.finishedWork = null;
+        a.finishedLanes = 0;
+        if (c === a.current) throw Error(p(177));
+        a.callbackNode = null;
+        a.callbackPriority = 0;
+        var f = c.lanes | c.childLanes;
+        Bc(a, f);
+        a === Q && (Y = Q = null, Z = 0);
+        0 === (c.subtreeFlags & 2064) && 0 === (c.flags & 2064) || vk || (vk = true, Fk(hc, function() {
+          Hk();
+          return null;
+        }));
+        f = 0 !== (c.flags & 15990);
+        if (0 !== (c.subtreeFlags & 15990) || f) {
+          f = ok.transition;
+          ok.transition = null;
+          var g = C2;
+          C2 = 1;
+          var h = K;
+          K |= 4;
+          nk.current = null;
+          Oj(a, c);
+          dk(c, a);
+          Oe(Df);
+          dd = !!Cf;
+          Df = Cf = null;
+          a.current = c;
+          hk(c, a, e);
+          dc();
+          K = h;
+          C2 = g;
+          ok.transition = f;
+        } else a.current = c;
+        vk && (vk = false, wk = a, xk = e);
+        f = a.pendingLanes;
+        0 === f && (Ri = null);
+        mc(c.stateNode, d);
+        Dk(a, B());
+        if (null !== b) for (d = a.onRecoverableError, c = 0; c < b.length; c++) e = b[c], d(e.value, { componentStack: e.stack, digest: e.digest });
+        if (Oi) throw Oi = false, a = Pi, Pi = null, a;
+        0 !== (xk & 1) && 0 !== a.tag && Hk();
+        f = a.pendingLanes;
+        0 !== (f & 1) ? a === zk ? yk++ : (yk = 0, zk = a) : yk = 0;
+        jg();
+        return null;
+      }
+      function Hk() {
+        if (null !== wk) {
+          var a = Dc(xk), b = ok.transition, c = C2;
+          try {
+            ok.transition = null;
+            C2 = 16 > a ? 16 : a;
+            if (null === wk) var d = false;
+            else {
+              a = wk;
+              wk = null;
+              xk = 0;
+              if (0 !== (K & 6)) throw Error(p(331));
+              var e = K;
+              K |= 4;
+              for (V = a.current; null !== V; ) {
+                var f = V, g = f.child;
+                if (0 !== (V.flags & 16)) {
+                  var h = f.deletions;
+                  if (null !== h) {
+                    for (var k = 0; k < h.length; k++) {
+                      var l = h[k];
+                      for (V = l; null !== V; ) {
+                        var m = V;
+                        switch (m.tag) {
+                          case 0:
+                          case 11:
+                          case 15:
+                            Pj(8, m, f);
+                        }
+                        var q = m.child;
+                        if (null !== q) q.return = m, V = q;
+                        else for (; null !== V; ) {
+                          m = V;
+                          var r = m.sibling, y = m.return;
+                          Sj(m);
+                          if (m === l) {
+                            V = null;
+                            break;
+                          }
+                          if (null !== r) {
+                            r.return = y;
+                            V = r;
+                            break;
+                          }
+                          V = y;
+                        }
+                      }
+                    }
+                    var n = f.alternate;
+                    if (null !== n) {
+                      var t = n.child;
+                      if (null !== t) {
+                        n.child = null;
+                        do {
+                          var J = t.sibling;
+                          t.sibling = null;
+                          t = J;
+                        } while (null !== t);
+                      }
+                    }
+                    V = f;
+                  }
+                }
+                if (0 !== (f.subtreeFlags & 2064) && null !== g) g.return = f, V = g;
+                else b: for (; null !== V; ) {
+                  f = V;
+                  if (0 !== (f.flags & 2048)) switch (f.tag) {
+                    case 0:
+                    case 11:
+                    case 15:
+                      Pj(9, f, f.return);
+                  }
+                  var x = f.sibling;
+                  if (null !== x) {
+                    x.return = f.return;
+                    V = x;
+                    break b;
+                  }
+                  V = f.return;
+                }
+              }
+              var w = a.current;
+              for (V = w; null !== V; ) {
+                g = V;
+                var u = g.child;
+                if (0 !== (g.subtreeFlags & 2064) && null !== u) u.return = g, V = u;
+                else b: for (g = w; null !== V; ) {
+                  h = V;
+                  if (0 !== (h.flags & 2048)) try {
+                    switch (h.tag) {
+                      case 0:
+                      case 11:
+                      case 15:
+                        Qj(9, h);
+                    }
+                  } catch (na) {
+                    W(h, h.return, na);
+                  }
+                  if (h === g) {
+                    V = null;
+                    break b;
+                  }
+                  var F = h.sibling;
+                  if (null !== F) {
+                    F.return = h.return;
+                    V = F;
+                    break b;
+                  }
+                  V = h.return;
+                }
+              }
+              K = e;
+              jg();
+              if (lc && "function" === typeof lc.onPostCommitFiberRoot) try {
+                lc.onPostCommitFiberRoot(kc, a);
+              } catch (na) {
+              }
+              d = true;
+            }
+            return d;
+          } finally {
+            C2 = c, ok.transition = b;
+          }
+        }
+        return false;
+      }
+      function Xk(a, b, c) {
+        b = Ji(c, b);
+        b = Ni(a, b, 1);
+        a = nh(a, b, 1);
+        b = R();
+        null !== a && (Ac(a, 1, b), Dk(a, b));
+      }
+      function W(a, b, c) {
+        if (3 === a.tag) Xk(a, a, c);
+        else for (; null !== b; ) {
+          if (3 === b.tag) {
+            Xk(b, a, c);
+            break;
+          } else if (1 === b.tag) {
+            var d = b.stateNode;
+            if ("function" === typeof b.type.getDerivedStateFromError || "function" === typeof d.componentDidCatch && (null === Ri || !Ri.has(d))) {
+              a = Ji(c, a);
+              a = Qi(b, a, 1);
+              b = nh(b, a, 1);
+              a = R();
+              null !== b && (Ac(b, 1, a), Dk(b, a));
+              break;
+            }
+          }
+          b = b.return;
+        }
+      }
+      function Ti(a, b, c) {
+        var d = a.pingCache;
+        null !== d && d.delete(b);
+        b = R();
+        a.pingedLanes |= a.suspendedLanes & c;
+        Q === a && (Z & c) === c && (4 === T || 3 === T && (Z & 130023424) === Z && 500 > B() - fk ? Kk(a, 0) : rk |= c);
+        Dk(a, b);
+      }
+      function Yk(a, b) {
+        0 === b && (0 === (a.mode & 1) ? b = 1 : (b = sc, sc <<= 1, 0 === (sc & 130023424) && (sc = 4194304)));
+        var c = R();
+        a = ih(a, b);
+        null !== a && (Ac(a, b, c), Dk(a, c));
+      }
+      function uj(a) {
+        var b = a.memoizedState, c = 0;
+        null !== b && (c = b.retryLane);
+        Yk(a, c);
+      }
+      function bk(a, b) {
+        var c = 0;
+        switch (a.tag) {
+          case 13:
+            var d = a.stateNode;
+            var e = a.memoizedState;
+            null !== e && (c = e.retryLane);
+            break;
+          case 19:
+            d = a.stateNode;
+            break;
+          default:
+            throw Error(p(314));
+        }
+        null !== d && d.delete(b);
+        Yk(a, c);
+      }
+      var Vk;
+      Vk = function(a, b, c) {
+        if (null !== a) if (a.memoizedProps !== b.pendingProps || Wf.current) dh = true;
+        else {
+          if (0 === (a.lanes & c) && 0 === (b.flags & 128)) return dh = false, yj(a, b, c);
+          dh = 0 !== (a.flags & 131072) ? true : false;
+        }
+        else dh = false, I && 0 !== (b.flags & 1048576) && ug(b, ng, b.index);
+        b.lanes = 0;
+        switch (b.tag) {
+          case 2:
+            var d = b.type;
+            ij(a, b);
+            a = b.pendingProps;
+            var e = Yf(b, H.current);
+            ch(b, c);
+            e = Nh(null, b, d, a, e, c);
+            var f = Sh();
+            b.flags |= 1;
+            "object" === typeof e && null !== e && "function" === typeof e.render && void 0 === e.$$typeof ? (b.tag = 1, b.memoizedState = null, b.updateQueue = null, Zf(d) ? (f = true, cg(b)) : f = false, b.memoizedState = null !== e.state && void 0 !== e.state ? e.state : null, kh(b), e.updater = Ei, b.stateNode = e, e._reactInternals = b, Ii(b, d, a, c), b = jj(null, b, d, true, f, c)) : (b.tag = 0, I && f && vg(b), Xi(null, b, e, c), b = b.child);
+            return b;
+          case 16:
+            d = b.elementType;
+            a: {
+              ij(a, b);
+              a = b.pendingProps;
+              e = d._init;
+              d = e(d._payload);
+              b.type = d;
+              e = b.tag = Zk(d);
+              a = Ci(d, a);
+              switch (e) {
+                case 0:
+                  b = cj(null, b, d, a, c);
+                  break a;
+                case 1:
+                  b = hj(null, b, d, a, c);
+                  break a;
+                case 11:
+                  b = Yi(null, b, d, a, c);
+                  break a;
+                case 14:
+                  b = $i(null, b, d, Ci(d.type, a), c);
+                  break a;
+              }
+              throw Error(p(
+                306,
+                d,
+                ""
+              ));
+            }
+            return b;
+          case 0:
+            return d = b.type, e = b.pendingProps, e = b.elementType === d ? e : Ci(d, e), cj(a, b, d, e, c);
+          case 1:
+            return d = b.type, e = b.pendingProps, e = b.elementType === d ? e : Ci(d, e), hj(a, b, d, e, c);
+          case 3:
+            a: {
+              kj(b);
+              if (null === a) throw Error(p(387));
+              d = b.pendingProps;
+              f = b.memoizedState;
+              e = f.element;
+              lh(a, b);
+              qh(b, d, null, c);
+              var g = b.memoizedState;
+              d = g.element;
+              if (f.isDehydrated) if (f = { element: d, isDehydrated: false, cache: g.cache, pendingSuspenseBoundaries: g.pendingSuspenseBoundaries, transitions: g.transitions }, b.updateQueue.baseState = f, b.memoizedState = f, b.flags & 256) {
+                e = Ji(Error(p(423)), b);
+                b = lj(a, b, d, c, e);
+                break a;
+              } else if (d !== e) {
+                e = Ji(Error(p(424)), b);
+                b = lj(a, b, d, c, e);
+                break a;
+              } else for (yg = Lf(b.stateNode.containerInfo.firstChild), xg = b, I = true, zg = null, c = Vg(b, null, d, c), b.child = c; c; ) c.flags = c.flags & -3 | 4096, c = c.sibling;
+              else {
+                Ig();
+                if (d === e) {
+                  b = Zi(a, b, c);
+                  break a;
+                }
+                Xi(a, b, d, c);
+              }
+              b = b.child;
+            }
+            return b;
+          case 5:
+            return Ah(b), null === a && Eg(b), d = b.type, e = b.pendingProps, f = null !== a ? a.memoizedProps : null, g = e.children, Ef(d, e) ? g = null : null !== f && Ef(d, f) && (b.flags |= 32), gj(a, b), Xi(a, b, g, c), b.child;
+          case 6:
+            return null === a && Eg(b), null;
+          case 13:
+            return oj(a, b, c);
+          case 4:
+            return yh(b, b.stateNode.containerInfo), d = b.pendingProps, null === a ? b.child = Ug(b, null, d, c) : Xi(a, b, d, c), b.child;
+          case 11:
+            return d = b.type, e = b.pendingProps, e = b.elementType === d ? e : Ci(d, e), Yi(a, b, d, e, c);
+          case 7:
+            return Xi(a, b, b.pendingProps, c), b.child;
+          case 8:
+            return Xi(a, b, b.pendingProps.children, c), b.child;
+          case 12:
+            return Xi(a, b, b.pendingProps.children, c), b.child;
+          case 10:
+            a: {
+              d = b.type._context;
+              e = b.pendingProps;
+              f = b.memoizedProps;
+              g = e.value;
+              G(Wg, d._currentValue);
+              d._currentValue = g;
+              if (null !== f) if (He(f.value, g)) {
+                if (f.children === e.children && !Wf.current) {
+                  b = Zi(a, b, c);
+                  break a;
+                }
+              } else for (f = b.child, null !== f && (f.return = b); null !== f; ) {
+                var h = f.dependencies;
+                if (null !== h) {
+                  g = f.child;
+                  for (var k = h.firstContext; null !== k; ) {
+                    if (k.context === d) {
+                      if (1 === f.tag) {
+                        k = mh(-1, c & -c);
+                        k.tag = 2;
+                        var l = f.updateQueue;
+                        if (null !== l) {
+                          l = l.shared;
+                          var m = l.pending;
+                          null === m ? k.next = k : (k.next = m.next, m.next = k);
+                          l.pending = k;
+                        }
+                      }
+                      f.lanes |= c;
+                      k = f.alternate;
+                      null !== k && (k.lanes |= c);
+                      bh(
+                        f.return,
+                        c,
+                        b
+                      );
+                      h.lanes |= c;
+                      break;
+                    }
+                    k = k.next;
+                  }
+                } else if (10 === f.tag) g = f.type === b.type ? null : f.child;
+                else if (18 === f.tag) {
+                  g = f.return;
+                  if (null === g) throw Error(p(341));
+                  g.lanes |= c;
+                  h = g.alternate;
+                  null !== h && (h.lanes |= c);
+                  bh(g, c, b);
+                  g = f.sibling;
+                } else g = f.child;
+                if (null !== g) g.return = f;
+                else for (g = f; null !== g; ) {
+                  if (g === b) {
+                    g = null;
+                    break;
+                  }
+                  f = g.sibling;
+                  if (null !== f) {
+                    f.return = g.return;
+                    g = f;
+                    break;
+                  }
+                  g = g.return;
+                }
+                f = g;
+              }
+              Xi(a, b, e.children, c);
+              b = b.child;
+            }
+            return b;
+          case 9:
+            return e = b.type, d = b.pendingProps.children, ch(b, c), e = eh(e), d = d(e), b.flags |= 1, Xi(a, b, d, c), b.child;
+          case 14:
+            return d = b.type, e = Ci(d, b.pendingProps), e = Ci(d.type, e), $i(a, b, d, e, c);
+          case 15:
+            return bj(a, b, b.type, b.pendingProps, c);
+          case 17:
+            return d = b.type, e = b.pendingProps, e = b.elementType === d ? e : Ci(d, e), ij(a, b), b.tag = 1, Zf(d) ? (a = true, cg(b)) : a = false, ch(b, c), Gi(b, d, e), Ii(b, d, e, c), jj(null, b, d, true, a, c);
+          case 19:
+            return xj(a, b, c);
+          case 22:
+            return dj(a, b, c);
+        }
+        throw Error(p(156, b.tag));
+      };
+      function Fk(a, b) {
+        return ac(a, b);
+      }
+      function $k(a, b, c, d) {
+        this.tag = a;
+        this.key = c;
+        this.sibling = this.child = this.return = this.stateNode = this.type = this.elementType = null;
+        this.index = 0;
+        this.ref = null;
+        this.pendingProps = b;
+        this.dependencies = this.memoizedState = this.updateQueue = this.memoizedProps = null;
+        this.mode = d;
+        this.subtreeFlags = this.flags = 0;
+        this.deletions = null;
+        this.childLanes = this.lanes = 0;
+        this.alternate = null;
+      }
+      function Bg(a, b, c, d) {
+        return new $k(a, b, c, d);
+      }
+      function aj(a) {
+        a = a.prototype;
+        return !(!a || !a.isReactComponent);
+      }
+      function Zk(a) {
+        if ("function" === typeof a) return aj(a) ? 1 : 0;
+        if (void 0 !== a && null !== a) {
+          a = a.$$typeof;
+          if (a === Da) return 11;
+          if (a === Ga) return 14;
+        }
+        return 2;
+      }
+      function Pg(a, b) {
+        var c = a.alternate;
+        null === c ? (c = Bg(a.tag, b, a.key, a.mode), c.elementType = a.elementType, c.type = a.type, c.stateNode = a.stateNode, c.alternate = a, a.alternate = c) : (c.pendingProps = b, c.type = a.type, c.flags = 0, c.subtreeFlags = 0, c.deletions = null);
+        c.flags = a.flags & 14680064;
+        c.childLanes = a.childLanes;
+        c.lanes = a.lanes;
+        c.child = a.child;
+        c.memoizedProps = a.memoizedProps;
+        c.memoizedState = a.memoizedState;
+        c.updateQueue = a.updateQueue;
+        b = a.dependencies;
+        c.dependencies = null === b ? null : { lanes: b.lanes, firstContext: b.firstContext };
+        c.sibling = a.sibling;
+        c.index = a.index;
+        c.ref = a.ref;
+        return c;
+      }
+      function Rg(a, b, c, d, e, f) {
+        var g = 2;
+        d = a;
+        if ("function" === typeof a) aj(a) && (g = 1);
+        else if ("string" === typeof a) g = 5;
+        else a: switch (a) {
+          case ya:
+            return Tg(c.children, e, f, b);
+          case za:
+            g = 8;
+            e |= 8;
+            break;
+          case Aa:
+            return a = Bg(12, c, b, e | 2), a.elementType = Aa, a.lanes = f, a;
+          case Ea:
+            return a = Bg(13, c, b, e), a.elementType = Ea, a.lanes = f, a;
+          case Fa:
+            return a = Bg(19, c, b, e), a.elementType = Fa, a.lanes = f, a;
+          case Ia:
+            return pj(c, e, f, b);
+          default:
+            if ("object" === typeof a && null !== a) switch (a.$$typeof) {
+              case Ba:
+                g = 10;
+                break a;
+              case Ca:
+                g = 9;
+                break a;
+              case Da:
+                g = 11;
+                break a;
+              case Ga:
+                g = 14;
+                break a;
+              case Ha:
+                g = 16;
+                d = null;
+                break a;
+            }
+            throw Error(p(130, null == a ? a : typeof a, ""));
+        }
+        b = Bg(g, c, b, e);
+        b.elementType = a;
+        b.type = d;
+        b.lanes = f;
+        return b;
+      }
+      function Tg(a, b, c, d) {
+        a = Bg(7, a, d, b);
+        a.lanes = c;
+        return a;
+      }
+      function pj(a, b, c, d) {
+        a = Bg(22, a, d, b);
+        a.elementType = Ia;
+        a.lanes = c;
+        a.stateNode = { isHidden: false };
+        return a;
+      }
+      function Qg(a, b, c) {
+        a = Bg(6, a, null, b);
+        a.lanes = c;
+        return a;
+      }
+      function Sg(a, b, c) {
+        b = Bg(4, null !== a.children ? a.children : [], a.key, b);
+        b.lanes = c;
+        b.stateNode = { containerInfo: a.containerInfo, pendingChildren: null, implementation: a.implementation };
+        return b;
+      }
+      function al(a, b, c, d, e) {
+        this.tag = b;
+        this.containerInfo = a;
+        this.finishedWork = this.pingCache = this.current = this.pendingChildren = null;
+        this.timeoutHandle = -1;
+        this.callbackNode = this.pendingContext = this.context = null;
+        this.callbackPriority = 0;
+        this.eventTimes = zc(0);
+        this.expirationTimes = zc(-1);
+        this.entangledLanes = this.finishedLanes = this.mutableReadLanes = this.expiredLanes = this.pingedLanes = this.suspendedLanes = this.pendingLanes = 0;
+        this.entanglements = zc(0);
+        this.identifierPrefix = d;
+        this.onRecoverableError = e;
+        this.mutableSourceEagerHydrationData = null;
+      }
+      function bl(a, b, c, d, e, f, g, h, k) {
+        a = new al(a, b, c, h, k);
+        1 === b ? (b = 1, true === f && (b |= 8)) : b = 0;
+        f = Bg(3, null, null, b);
+        a.current = f;
+        f.stateNode = a;
+        f.memoizedState = { element: d, isDehydrated: c, cache: null, transitions: null, pendingSuspenseBoundaries: null };
+        kh(f);
+        return a;
+      }
+      function cl(a, b, c) {
+        var d = 3 < arguments.length && void 0 !== arguments[3] ? arguments[3] : null;
+        return { $$typeof: wa, key: null == d ? null : "" + d, children: a, containerInfo: b, implementation: c };
+      }
+      function dl(a) {
+        if (!a) return Vf;
+        a = a._reactInternals;
+        a: {
+          if (Vb(a) !== a || 1 !== a.tag) throw Error(p(170));
+          var b = a;
+          do {
+            switch (b.tag) {
+              case 3:
+                b = b.stateNode.context;
+                break a;
+              case 1:
+                if (Zf(b.type)) {
+                  b = b.stateNode.__reactInternalMemoizedMergedChildContext;
+                  break a;
+                }
+            }
+            b = b.return;
+          } while (null !== b);
+          throw Error(p(171));
+        }
+        if (1 === a.tag) {
+          var c = a.type;
+          if (Zf(c)) return bg(a, c, b);
+        }
+        return b;
+      }
+      function el(a, b, c, d, e, f, g, h, k) {
+        a = bl(c, d, true, a, e, f, g, h, k);
+        a.context = dl(null);
+        c = a.current;
+        d = R();
+        e = yi(c);
+        f = mh(d, e);
+        f.callback = void 0 !== b && null !== b ? b : null;
+        nh(c, f, e);
+        a.current.lanes = e;
+        Ac(a, e, d);
+        Dk(a, d);
+        return a;
+      }
+      function fl(a, b, c, d) {
+        var e = b.current, f = R(), g = yi(e);
+        c = dl(c);
+        null === b.context ? b.context = c : b.pendingContext = c;
+        b = mh(f, g);
+        b.payload = { element: a };
+        d = void 0 === d ? null : d;
+        null !== d && (b.callback = d);
+        a = nh(e, b, g);
+        null !== a && (gi(a, e, g, f), oh(a, e, g));
+        return g;
+      }
+      function gl(a) {
+        a = a.current;
+        if (!a.child) return null;
+        switch (a.child.tag) {
+          case 5:
+            return a.child.stateNode;
+          default:
+            return a.child.stateNode;
+        }
+      }
+      function hl(a, b) {
+        a = a.memoizedState;
+        if (null !== a && null !== a.dehydrated) {
+          var c = a.retryLane;
+          a.retryLane = 0 !== c && c < b ? c : b;
+        }
+      }
+      function il(a, b) {
+        hl(a, b);
+        (a = a.alternate) && hl(a, b);
+      }
+      function jl() {
+        return null;
+      }
+      var kl = "function" === typeof reportError ? reportError : function(a) {
+        console.error(a);
+      };
+      function ll(a) {
+        this._internalRoot = a;
+      }
+      ml.prototype.render = ll.prototype.render = function(a) {
+        var b = this._internalRoot;
+        if (null === b) throw Error(p(409));
+        fl(a, b, null, null);
+      };
+      ml.prototype.unmount = ll.prototype.unmount = function() {
+        var a = this._internalRoot;
+        if (null !== a) {
+          this._internalRoot = null;
+          var b = a.containerInfo;
+          Rk(function() {
+            fl(null, a, null, null);
+          });
+          b[uf] = null;
+        }
+      };
+      function ml(a) {
+        this._internalRoot = a;
+      }
+      ml.prototype.unstable_scheduleHydration = function(a) {
+        if (a) {
+          var b = Hc();
+          a = { blockedOn: null, target: a, priority: b };
+          for (var c = 0; c < Qc.length && 0 !== b && b < Qc[c].priority; c++) ;
+          Qc.splice(c, 0, a);
+          0 === c && Vc(a);
+        }
+      };
+      function nl(a) {
+        return !(!a || 1 !== a.nodeType && 9 !== a.nodeType && 11 !== a.nodeType);
+      }
+      function ol(a) {
+        return !(!a || 1 !== a.nodeType && 9 !== a.nodeType && 11 !== a.nodeType && (8 !== a.nodeType || " react-mount-point-unstable " !== a.nodeValue));
+      }
+      function pl() {
+      }
+      function ql(a, b, c, d, e) {
+        if (e) {
+          if ("function" === typeof d) {
+            var f = d;
+            d = function() {
+              var a2 = gl(g);
+              f.call(a2);
+            };
+          }
+          var g = el(b, d, a, 0, null, false, false, "", pl);
+          a._reactRootContainer = g;
+          a[uf] = g.current;
+          sf(8 === a.nodeType ? a.parentNode : a);
+          Rk();
+          return g;
+        }
+        for (; e = a.lastChild; ) a.removeChild(e);
+        if ("function" === typeof d) {
+          var h = d;
+          d = function() {
+            var a2 = gl(k);
+            h.call(a2);
+          };
+        }
+        var k = bl(a, 0, false, null, null, false, false, "", pl);
+        a._reactRootContainer = k;
+        a[uf] = k.current;
+        sf(8 === a.nodeType ? a.parentNode : a);
+        Rk(function() {
+          fl(b, k, c, d);
+        });
+        return k;
+      }
+      function rl(a, b, c, d, e) {
+        var f = c._reactRootContainer;
+        if (f) {
+          var g = f;
+          if ("function" === typeof e) {
+            var h = e;
+            e = function() {
+              var a2 = gl(g);
+              h.call(a2);
+            };
+          }
+          fl(b, g, a, e);
+        } else g = ql(c, b, a, e, d);
+        return gl(g);
+      }
+      Ec = function(a) {
+        switch (a.tag) {
+          case 3:
+            var b = a.stateNode;
+            if (b.current.memoizedState.isDehydrated) {
+              var c = tc(b.pendingLanes);
+              0 !== c && (Cc(b, c | 1), Dk(b, B()), 0 === (K & 6) && (Gj = B() + 500, jg()));
+            }
+            break;
+          case 13:
+            Rk(function() {
+              var b2 = ih(a, 1);
+              if (null !== b2) {
+                var c2 = R();
+                gi(b2, a, 1, c2);
+              }
+            }), il(a, 1);
+        }
+      };
+      Fc = function(a) {
+        if (13 === a.tag) {
+          var b = ih(a, 134217728);
+          if (null !== b) {
+            var c = R();
+            gi(b, a, 134217728, c);
+          }
+          il(a, 134217728);
+        }
+      };
+      Gc = function(a) {
+        if (13 === a.tag) {
+          var b = yi(a), c = ih(a, b);
+          if (null !== c) {
+            var d = R();
+            gi(c, a, b, d);
+          }
+          il(a, b);
+        }
+      };
+      Hc = function() {
+        return C2;
+      };
+      Ic = function(a, b) {
+        var c = C2;
+        try {
+          return C2 = a, b();
+        } finally {
+          C2 = c;
+        }
+      };
+      yb = function(a, b, c) {
+        switch (b) {
+          case "input":
+            bb(a, c);
+            b = c.name;
+            if ("radio" === c.type && null != b) {
+              for (c = a; c.parentNode; ) c = c.parentNode;
+              c = c.querySelectorAll("input[name=" + JSON.stringify("" + b) + '][type="radio"]');
+              for (b = 0; b < c.length; b++) {
+                var d = c[b];
+                if (d !== a && d.form === a.form) {
+                  var e = Db(d);
+                  if (!e) throw Error(p(90));
+                  Wa(d);
+                  bb(d, e);
+                }
+              }
+            }
+            break;
+          case "textarea":
+            ib(a, c);
+            break;
+          case "select":
+            b = c.value, null != b && fb(a, !!c.multiple, b, false);
+        }
+      };
+      Gb = Qk;
+      Hb = Rk;
+      var sl = { usingClientEntryPoint: false, Events: [Cb, ue, Db, Eb, Fb, Qk] };
+      var tl = { findFiberByHostInstance: Wc, bundleType: 0, version: "18.3.1", rendererPackageName: "react-dom" };
+      var ul = { bundleType: tl.bundleType, version: tl.version, rendererPackageName: tl.rendererPackageName, rendererConfig: tl.rendererConfig, overrideHookState: null, overrideHookStateDeletePath: null, overrideHookStateRenamePath: null, overrideProps: null, overridePropsDeletePath: null, overridePropsRenamePath: null, setErrorHandler: null, setSuspenseHandler: null, scheduleUpdate: null, currentDispatcherRef: ua.ReactCurrentDispatcher, findHostInstanceByFiber: function(a) {
+        a = Zb(a);
+        return null === a ? null : a.stateNode;
+      }, findFiberByHostInstance: tl.findFiberByHostInstance || jl, findHostInstancesForRefresh: null, scheduleRefresh: null, scheduleRoot: null, setRefreshHandler: null, getCurrentFiber: null, reconcilerVersion: "18.3.1-next-f1338f8080-20240426" };
+      if ("undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__) {
+        vl = __REACT_DEVTOOLS_GLOBAL_HOOK__;
+        if (!vl.isDisabled && vl.supportsFiber) try {
+          kc = vl.inject(ul), lc = vl;
+        } catch (a) {
+        }
+      }
+      var vl;
+      exports.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = sl;
+      exports.createPortal = function(a, b) {
+        var c = 2 < arguments.length && void 0 !== arguments[2] ? arguments[2] : null;
+        if (!nl(b)) throw Error(p(200));
+        return cl(a, b, null, c);
+      };
+      exports.createRoot = function(a, b) {
+        if (!nl(a)) throw Error(p(299));
+        var c = false, d = "", e = kl;
+        null !== b && void 0 !== b && (true === b.unstable_strictMode && (c = true), void 0 !== b.identifierPrefix && (d = b.identifierPrefix), void 0 !== b.onRecoverableError && (e = b.onRecoverableError));
+        b = bl(a, 1, false, null, null, c, false, d, e);
+        a[uf] = b.current;
+        sf(8 === a.nodeType ? a.parentNode : a);
+        return new ll(b);
+      };
+      exports.findDOMNode = function(a) {
+        if (null == a) return null;
+        if (1 === a.nodeType) return a;
+        var b = a._reactInternals;
+        if (void 0 === b) {
+          if ("function" === typeof a.render) throw Error(p(188));
+          a = Object.keys(a).join(",");
+          throw Error(p(268, a));
+        }
+        a = Zb(b);
+        a = null === a ? null : a.stateNode;
+        return a;
+      };
+      exports.flushSync = function(a) {
+        return Rk(a);
+      };
+      exports.hydrate = function(a, b, c) {
+        if (!ol(b)) throw Error(p(200));
+        return rl(null, a, b, true, c);
+      };
+      exports.hydrateRoot = function(a, b, c) {
+        if (!nl(a)) throw Error(p(405));
+        var d = null != c && c.hydratedSources || null, e = false, f = "", g = kl;
+        null !== c && void 0 !== c && (true === c.unstable_strictMode && (e = true), void 0 !== c.identifierPrefix && (f = c.identifierPrefix), void 0 !== c.onRecoverableError && (g = c.onRecoverableError));
+        b = el(b, null, a, 1, null != c ? c : null, e, false, f, g);
+        a[uf] = b.current;
+        sf(a);
+        if (d) for (a = 0; a < d.length; a++) c = d[a], e = c._getVersion, e = e(c._source), null == b.mutableSourceEagerHydrationData ? b.mutableSourceEagerHydrationData = [c, e] : b.mutableSourceEagerHydrationData.push(
+          c,
+          e
+        );
+        return new ml(b);
+      };
+      exports.render = function(a, b, c) {
+        if (!ol(b)) throw Error(p(200));
+        return rl(null, a, b, false, c);
+      };
+      exports.unmountComponentAtNode = function(a) {
+        if (!ol(a)) throw Error(p(40));
+        return a._reactRootContainer ? (Rk(function() {
+          rl(null, null, a, false, function() {
+            a._reactRootContainer = null;
+            a[uf] = null;
+          });
+        }), true) : false;
+      };
+      exports.unstable_batchedUpdates = Qk;
+      exports.unstable_renderSubtreeIntoContainer = function(a, b, c, d) {
+        if (!ol(c)) throw Error(p(200));
+        if (null == a || void 0 === a._reactInternals) throw Error(p(38));
+        return rl(a, b, c, false, d);
+      };
+      exports.version = "18.3.1-next-f1338f8080-20240426";
+    }
+  });
+
+  // node_modules/react-dom/index.js
+  var require_react_dom = __commonJS({
+    "node_modules/react-dom/index.js"(exports, module) {
+      "use strict";
+      function checkDCE() {
+        if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ === "undefined" || typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE !== "function") {
+          return;
+        }
+        if (false) {
+          throw new Error("^_^");
+        }
+        try {
+          __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(checkDCE);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      if (true) {
+        checkDCE();
+        module.exports = require_react_dom_production_min();
+      } else {
+        module.exports = null;
+      }
+    }
+  });
+
+  // node_modules/react-dom/client.js
+  var require_client = __commonJS({
+    "node_modules/react-dom/client.js"(exports) {
+      "use strict";
+      var m = require_react_dom();
+      if (true) {
+        exports.createRoot = m.createRoot;
+        exports.hydrateRoot = m.hydrateRoot;
+      } else {
+        i = m.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        exports.createRoot = function(c, o) {
+          i.usingClientEntryPoint = true;
+          try {
+            return m.createRoot(c, o);
+          } finally {
+            i.usingClientEntryPoint = false;
+          }
+        };
+        exports.hydrateRoot = function(c, h, o) {
+          i.usingClientEntryPoint = true;
+          try {
+            return m.hydrateRoot(c, h, o);
+          } finally {
+            i.usingClientEntryPoint = false;
+          }
+        };
+      }
+      var i;
+    }
+  });
+
+  // src/main.jsx
+  var import_react4 = __toESM(require_react());
+  var import_client = __toESM(require_client());
+
+  // src/App.jsx
+  var import_react3 = __toESM(require_react());
+
+  // node_modules/lucide-react/dist/esm/createLucideIcon.js
+  var import_react2 = __toESM(require_react());
+
+  // node_modules/lucide-react/dist/esm/shared/src/utils.js
+  var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+    return Boolean(className) && array.indexOf(className) === index;
+  }).join(" ");
+
+  // node_modules/lucide-react/dist/esm/Icon.js
+  var import_react = __toESM(require_react());
+
+  // node_modules/lucide-react/dist/esm/defaultAttributes.js
+  var defaultAttributes = {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  };
+
+  // node_modules/lucide-react/dist/esm/Icon.js
+  var Icon = (0, import_react.forwardRef)(
+    ({
+      color = "currentColor",
+      size = 24,
+      strokeWidth = 2,
+      absoluteStrokeWidth,
+      className = "",
+      children,
+      iconNode,
+      ...rest
+    }, ref) => {
+      return (0, import_react.createElement)(
+        "svg",
+        {
+          ref,
+          ...defaultAttributes,
+          width: size,
+          height: size,
+          stroke: color,
+          strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
+          className: mergeClasses("lucide", className),
+          ...rest
+        },
+        [
+          ...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)),
+          ...Array.isArray(children) ? children : [children]
+        ]
+      );
+    }
+  );
+
+  // node_modules/lucide-react/dist/esm/createLucideIcon.js
+  var createLucideIcon = (iconName, iconNode) => {
+    const Component = (0, import_react2.forwardRef)(
+      ({ className, ...props }, ref) => (0, import_react2.createElement)(Icon, {
+        ref,
+        iconNode,
+        className: mergeClasses(`lucide-${toKebabCase(iconName)}`, className),
+        ...props
+      })
+    );
+    Component.displayName = `${iconName}`;
+    return Component;
+  };
+
+  // node_modules/lucide-react/dist/esm/icons/arrow-left.js
+  var ArrowLeft = createLucideIcon("ArrowLeft", [
+    ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+    ["path", { d: "M19 12H5", key: "x3x0zl" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/calendar-clock.js
+  var CalendarClock = createLucideIcon("CalendarClock", [
+    ["path", { d: "M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5", key: "1osxxc" }],
+    ["path", { d: "M16 2v4", key: "4m81vk" }],
+    ["path", { d: "M8 2v4", key: "1cmpym" }],
+    ["path", { d: "M3 10h5", key: "r794hk" }],
+    ["path", { d: "M17.5 17.5 16 16.3V14", key: "akvzfd" }],
+    ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/calendar.js
+  var Calendar = createLucideIcon("Calendar", [
+    ["path", { d: "M8 2v4", key: "1cmpym" }],
+    ["path", { d: "M16 2v4", key: "4m81vk" }],
+    ["rect", { width: "18", height: "18", x: "3", y: "4", rx: "2", key: "1hopcy" }],
+    ["path", { d: "M3 10h18", key: "8toen8" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/check.js
+  var Check = createLucideIcon("Check", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
+
+  // node_modules/lucide-react/dist/esm/icons/chevron-right.js
+  var ChevronRight = createLucideIcon("ChevronRight", [
+    ["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/circle-check.js
+  var CircleCheck = createLucideIcon("CircleCheck", [
+    ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+    ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/cloud-off.js
+  var CloudOff = createLucideIcon("CloudOff", [
+    ["path", { d: "m2 2 20 20", key: "1ooewy" }],
+    ["path", { d: "M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193", key: "yfwify" }],
+    [
+      "path",
+      { d: "M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07", key: "jlfiyv" }
+    ]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/cloud.js
+  var Cloud = createLucideIcon("Cloud", [
+    ["path", { d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z", key: "p7xjir" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/download.js
+  var Download = createLucideIcon("Download", [
+    ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+    ["polyline", { points: "7 10 12 15 17 10", key: "2ggqvy" }],
+    ["line", { x1: "12", x2: "12", y1: "15", y2: "3", key: "1vk2je" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/file-text.js
+  var FileText = createLucideIcon("FileText", [
+    ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
+    ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
+    ["path", { d: "M10 9H8", key: "b1mrlr" }],
+    ["path", { d: "M16 13H8", key: "t4e002" }],
+    ["path", { d: "M16 17H8", key: "z1uh3a" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/filter.js
+  var Filter = createLucideIcon("Filter", [
+    ["polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3", key: "1yg77f" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/key-round.js
+  var KeyRound = createLucideIcon("KeyRound", [
+    ["path", { d: "M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z", key: "167ctg" }],
+    ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor", key: "w0ekpg" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/log-out.js
+  var LogOut = createLucideIcon("LogOut", [
+    ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }],
+    ["polyline", { points: "16 17 21 12 16 7", key: "1gabdz" }],
+    ["line", { x1: "21", x2: "9", y1: "12", y2: "12", key: "1uyos4" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/pencil.js
+  var Pencil = createLucideIcon("Pencil", [
+    ["path", { d: "M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z", key: "5qss01" }],
+    ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/plus.js
+  var Plus = createLucideIcon("Plus", [
+    ["path", { d: "M5 12h14", key: "1ays0h" }],
+    ["path", { d: "M12 5v14", key: "s699le" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/refresh-cw.js
+  var RefreshCw = createLucideIcon("RefreshCw", [
+    ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
+    ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
+    ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
+    ["path", { d: "M8 16H3v5", key: "1cv678" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/repeat.js
+  var Repeat = createLucideIcon("Repeat", [
+    ["path", { d: "m17 2 4 4-4 4", key: "nntrym" }],
+    ["path", { d: "M3 11v-1a4 4 0 0 1 4-4h14", key: "84bu3i" }],
+    ["path", { d: "m7 22-4-4 4-4", key: "1wqhfi" }],
+    ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/rotate-ccw.js
+  var RotateCcw = createLucideIcon("RotateCcw", [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+    ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/search.js
+  var Search = createLucideIcon("Search", [
+    ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }],
+    ["path", { d: "m21 21-4.3-4.3", key: "1qie3q" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/settings-2.js
+  var Settings2 = createLucideIcon("Settings2", [
+    ["path", { d: "M20 7h-9", key: "3s1dr2" }],
+    ["path", { d: "M14 17H5", key: "gfn3mx" }],
+    ["circle", { cx: "17", cy: "17", r: "3", key: "18b49y" }],
+    ["circle", { cx: "7", cy: "7", r: "3", key: "dfmy0x" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/trash-2.js
+  var Trash2 = createLucideIcon("Trash2", [
+    ["path", { d: "M3 6h18", key: "d0wm0j" }],
+    ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6", key: "4alrt4" }],
+    ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2", key: "v07s0e" }],
+    ["line", { x1: "10", x2: "10", y1: "11", y2: "17", key: "1uufr5" }],
+    ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/triangle-alert.js
+  var TriangleAlert = createLucideIcon("TriangleAlert", [
+    [
+      "path",
+      {
+        d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+        key: "wmoenq"
+      }
+    ],
+    ["path", { d: "M12 9v4", key: "juzpu7" }],
+    ["path", { d: "M12 17h.01", key: "p32p05" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/upload.js
+  var Upload = createLucideIcon("Upload", [
+    ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+    ["polyline", { points: "17 8 12 3 7 8", key: "t8dd8p" }],
+    ["line", { x1: "12", x2: "12", y1: "3", y2: "15", key: "widbto" }]
+  ]);
+
+  // node_modules/lucide-react/dist/esm/icons/x.js
+  var X = createLucideIcon("X", [
+    ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+    ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+  ]);
+
+  // src/sync.js
+  var DB_NAME = "matrix";
+  var STORE = "kv";
+  var CACHE_KEY = "state";
+  var CONFIG_KEY = "config";
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error("could not open local database"));
+    });
+  }
+  async function idbGet(key) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readonly").objectStore(STORE).get(key);
+      tx.onsuccess = () => resolve(tx.result === void 0 ? null : tx.result);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function idbSet(key, value) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE, "readwrite").objectStore(STORE).put(value, key);
+      tx.onsuccess = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function loadLocal() {
+    try {
+      const v = await idbGet(CACHE_KEY);
+      return { ok: true, data: v ? JSON.parse(v) : null };
+    } catch (e) {
+      return { ok: false, error: String(e && e.message || e), data: null };
+    }
+  }
+  async function saveLocal(state) {
+    try {
+      await idbSet(CACHE_KEY, JSON.stringify(state));
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: String(e && e.message || e) };
+    }
+  }
+  async function loadConfig() {
+    try {
+      const v = await idbGet(CONFIG_KEY);
+      return v ? JSON.parse(v) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  async function saveConfig(cfg) {
+    try {
+      await idbSet(CONFIG_KEY, JSON.stringify(cfg));
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: String(e && e.message || e) };
+    }
+  }
+  async function clearConfig() {
+    try {
+      await idbSet(CONFIG_KEY, "");
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: String(e && e.message || e) };
+    }
+  }
+  var API = "https://api.github.com";
+  var FILE = "matrix-data.json";
+  function headers(token) {
+    return {
+      Authorization: "Bearer " + token,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+  }
+  function toBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    bytes.forEach((b) => {
+      bin += String.fromCharCode(b);
+    });
+    return btoa(bin);
+  }
+  function fromBase64(b64) {
+    const bin = atob(String(b64).replace(/\s/g, ""));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+  function describe(status, body) {
+    if (status === 401) return { kind: "auth", message: "token rejected \u2014 it may be expired or revoked" };
+    if (status === 403) return { kind: "auth", message: "access denied \u2014 check the token has Contents read and write on this repo" };
+    if (status === 404) return { kind: "missing", message: "repository or matrix-data.json not found \u2014 check the owner and repo names" };
+    if (status === 409) return { kind: "conflict", message: "another device wrote first" };
+    if (status === 422) return { kind: "conflict", message: "file changed since it was read" };
+    if (status >= 500) return { kind: "network", message: "GitHub is having trouble \u2014 will retry" };
+    return { kind: "network", message: body && body.message || "request failed (" + status + ")" };
+  }
+  async function fetchRemote(cfg) {
+    let res;
+    try {
+      res = await fetch(
+        `${API}/repos/${cfg.owner}/${cfg.repo}/contents/${FILE}?ref=${cfg.branch || "main"}`,
+        { headers: headers(cfg.token), cache: "no-store" }
+      );
+    } catch (e) {
+      return { ok: false, kind: "network", message: "no connection" };
+    }
+    if (res.status === 404) return { ok: true, data: null, sha: null };
+    if (!res.ok) {
+      let body = null;
+      try {
+        body = await res.json();
+      } catch (e) {
+      }
+      return { ok: false, ...describe(res.status, body) };
+    }
+    const json = await res.json();
+    try {
+      return { ok: true, data: JSON.parse(fromBase64(json.content)), sha: json.sha };
+    } catch (e) {
+      return { ok: false, kind: "corrupt", message: "the file in the repo isn't valid JSON" };
+    }
+  }
+  async function pushRemote(cfg, state, sha, message) {
+    let res;
+    try {
+      res = await fetch(`${API}/repos/${cfg.owner}/${cfg.repo}/contents/${FILE}`, {
+        method: "PUT",
+        headers: { ...headers(cfg.token), "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: message || "Update tasks",
+          content: toBase64(JSON.stringify(state, null, 2)),
+          branch: cfg.branch || "main",
+          ...sha ? { sha } : {}
+        })
+      });
+    } catch (e) {
+      return { ok: false, kind: "network", message: "no connection" };
+    }
+    if (!res.ok) {
+      let body = null;
+      try {
+        body = await res.json();
+      } catch (e) {
+      }
+      return { ok: false, ...describe(res.status, body) };
+    }
+    const json = await res.json();
+    return { ok: true, sha: json.content && json.content.sha };
+  }
+  async function verify(cfg) {
+    const r = await fetchRemote(cfg);
+    if (!r.ok) return r;
+    if (r.sha === null) {
+      return {
+        ok: false,
+        kind: "missing",
+        message: `connected, but ${FILE} isn't in that repo yet \u2014 create it with {"version":1,"tasks":[],"tags":[],"conflicts":[]}`
+      };
+    }
+    return { ok: true };
+  }
+
+  // src/datemarker.js
+  var MONTHS3 = [
+    "jan",
+    "feb",
+    "mar",
+    "apr",
+    "may",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "oct",
+    "nov",
+    "dec"
+  ];
+  var WEEKDAYS = {
+    sun: 0,
+    sunday: 0,
+    mon: 1,
+    monday: 1,
+    tue: 2,
+    tues: 2,
+    tuesday: 2,
+    wed: 3,
+    weds: 3,
+    wednesday: 3,
+    thu: 4,
+    thur: 4,
+    thurs: 4,
+    thursday: 4,
+    fri: 5,
+    friday: 5,
+    sat: 6,
+    saturday: 6
+  };
+  var MARKER_RE = /!([A-Za-z0-9/]+)/;
+  var pad = (n) => String(n).padStart(2, "0");
+  var iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  function startOfToday(now) {
+    const d = now ? new Date(now) : /* @__PURE__ */ new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function addDays(base, n) {
+    const d = new Date(base);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  function monthIndex(word) {
+    const w = word.toLowerCase();
+    const i = MONTHS3.indexOf(w.slice(0, 3));
+    if (i === -1) return -1;
+    const full = [
+      "january",
+      "february",
+      "march",
+      "april",
+      "may",
+      "june",
+      "july",
+      "august",
+      "september",
+      "october",
+      "november",
+      "december"
+    ][i];
+    return w === MONTHS3[i] || w === full ? i : -1;
+  }
+  function parseDateMarker(raw, now) {
+    if (!raw) return null;
+    const t = String(raw).toLowerCase().trim();
+    const today2 = startOfToday(now);
+    if (t === "today" || t === "tod") return iso(today2);
+    if (t === "tomorrow" || t === "tmr" || t === "tom") return iso(addDays(today2, 1));
+    if (t === "nextweek") return iso(addDays(today2, 7));
+    if (t === "nextmonth") {
+      const d = new Date(today2);
+      const day = d.getDate();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + 1);
+      const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(day, last));
+      return iso(d);
+    }
+    if (Object.prototype.hasOwnProperty.call(WEEKDAYS, t)) {
+      const target = WEEKDAYS[t];
+      let delta = (target - today2.getDay() + 7) % 7;
+      if (delta === 0) delta = 7;
+      return iso(addDays(today2, delta));
+    }
+    let m = /^(?:in)?(\d{1,3})(d|day|days|w|week|weeks|m|month|months)$/.exec(t);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      const unit = m[2][0];
+      if (unit === "d") return iso(addDays(today2, n));
+      if (unit === "w") return iso(addDays(today2, n * 7));
+      const d = new Date(today2);
+      const day = d.getDate();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + n);
+      const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(day, last));
+      return iso(d);
+    }
+    m = /^([a-z]{3,9})(\d{1,2})$/.exec(t) || (() => {
+      const r = /^(\d{1,2})([a-z]{3,9})$/.exec(t);
+      return r ? [r[0], r[2], r[1]] : null;
+    })();
+    if (m) {
+      const mi = monthIndex(m[1]);
+      const day = parseInt(m[2], 10);
+      if (mi >= 0 && day >= 1 && day <= 31) {
+        let year = today2.getFullYear();
+        let d = new Date(year, mi, day);
+        if (d.getMonth() !== mi) return null;
+        if (d < today2) d = new Date(year + 1, mi, day);
+        return iso(d);
+      }
+    }
+    m = /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?$/.exec(t);
+    if (m) {
+      const mo = parseInt(m[1], 10) - 1;
+      const day = parseInt(m[2], 10);
+      if (mo < 0 || mo > 11 || day < 1 || day > 31) return null;
+      if (m[3]) {
+        let y = parseInt(m[3], 10);
+        if (y < 100) y += 2e3;
+        const d2 = new Date(y, mo, day);
+        return d2.getMonth() === mo ? iso(d2) : null;
+      }
+      let d = new Date(today2.getFullYear(), mo, day);
+      if (d.getMonth() !== mo) return null;
+      if (d < today2) d = new Date(today2.getFullYear() + 1, mo, day);
+      return iso(d);
+    }
+    return null;
+  }
+  function extractDateMarker(text, now) {
+    const m = MARKER_RE.exec(String(text || ""));
+    if (!m) return { date: null, token: null, rest: text, unknown: null };
+    const date = parseDateMarker(m[1], now);
+    if (!date) return { date: null, token: m[1], rest: text, unknown: m[1] };
+    const rest = String(text).replace(m[0], "").replace(/\s+/g, " ").trim();
+    return { date, token: m[1], rest, unknown: null };
+  }
+
+  // src/recurrence.js
+  var FREQUENCIES = [
+    { id: "weekly", label: "Weekly" },
+    { id: "biweekly", label: "Bi-weekly" },
+    { id: "monthly", label: "Monthly" },
+    { id: "yearly", label: "Annually" }
+  ];
+  var FREQ_LABEL = Object.fromEntries(FREQUENCIES.map((f) => [f.id, f.label]));
+  var SAFETY_MAX = 500;
+  var pad2 = (n) => String(n).padStart(2, "0");
+  var fmt = (y, m, d) => y + "-" + pad2(m + 1) + "-" + pad2(d);
+  var daysInMonth = (y, m) => new Date(y, m + 1, 0).getDate();
+  function parseFloating(s) {
+    const [y, m, d] = String(s).split("-").map(Number);
+    return { y, m: m - 1, d };
+  }
+  function occurrenceDate(start, freq, i) {
+    if (!start || i < 0) return null;
+    const { y, m, d } = parseFloating(start);
+    if (Number.isNaN(y)) return null;
+    if (freq === "weekly" || freq === "biweekly") {
+      const dt = new Date(y, m, d);
+      dt.setDate(dt.getDate() + (freq === "weekly" ? 7 : 14) * i);
+      return fmt(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    }
+    if (freq === "monthly") {
+      const total = m + i;
+      const ny = y + Math.floor(total / 12);
+      const nm = (total % 12 + 12) % 12;
+      return fmt(ny, nm, Math.min(d, daysInMonth(ny, nm)));
+    }
+    if (freq === "yearly") {
+      const ny = y + i;
+      return fmt(ny, m, Math.min(d, daysInMonth(ny, m)));
+    }
+    return null;
+  }
+  var instanceId = (seriesId, date) => seriesId + "::" + date;
+  function generateDue(state, todayStr, stamp) {
+    const series = state.series || [];
+    if (!series.length) return state;
+    const existing = new Set((state.tasks || []).map((t) => t.id));
+    const added = [];
+    let touched = false;
+    const nextSeries = series.map((s) => {
+      if (s.deletedAt || !s.start || !s.freq) return s;
+      let i = s.nextIndex || 0;
+      const from = i;
+      let advanceTo = i;
+      let guard = 0;
+      let lookaheadUsed = false;
+      while (guard++ < SAFETY_MAX) {
+        const date = occurrenceDate(s.start, s.freq, i);
+        if (!date) break;
+        if (s.until && date > s.until) break;
+        const future = date > todayStr;
+        if (future) {
+          if (lookaheadUsed) break;
+          lookaheadUsed = true;
+        }
+        const id = instanceId(s.id, date);
+        if (!existing.has(id)) {
+          existing.add(id);
+          added.push({
+            id,
+            seriesId: s.id,
+            title: s.title,
+            desc: s.desc || "",
+            quad: s.quad,
+            tags: (s.tags || []).slice(),
+            due: date,
+            done: false,
+            completedAt: null,
+            updatedAt: stamp
+          });
+        }
+        i++;
+        if (!future) advanceTo = i;
+      }
+      if (advanceTo !== from) {
+        touched = true;
+        return { ...s, nextIndex: advanceTo, updatedAt: stamp };
+      }
+      return s;
+    });
+    if (!added.length && !touched) return state;
+    return { ...state, series: nextSeries, tasks: [...state.tasks || [], ...added] };
+  }
+  function mergeSeries(mine, theirs, pickNewer2) {
+    const out = /* @__PURE__ */ new Map();
+    (mine || []).forEach((r) => out.set(r.id, r));
+    (theirs || []).forEach((r) => {
+      const cur = out.get(r.id);
+      if (!cur) {
+        out.set(r.id, r);
+        return;
+      }
+      const win = pickNewer2(cur, r);
+      out.set(r.id, { ...win, nextIndex: Math.max(cur.nextIndex || 0, r.nextIndex || 0) });
+    });
+    return [...out.values()];
+  }
+  function describeSeries(s) {
+    if (!s) return "";
+    const base = FREQ_LABEL[s.freq] || "Repeats";
+    if (!s.until) return base;
+    const { y, m, d } = parseFloating(s.until);
+    const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return base + " until " + MON[m] + " " + d + ", " + y;
+  }
+
+  // src/App.jsx
+  var SCHEMA_VERSION = 2;
+  var COMPLETED_RETENTION_DAYS = 730;
+  var TOMBSTONE_RETENTION_DAYS = 60;
+  var CONFLICT_RETENTION_DAYS = 30;
+  var UNDO_WINDOW_MS = 1e4;
+  var LOCAL_SAVE_DEBOUNCE_MS = 500;
+  var REMOTE_PUSH_IDLE_MS = 3e4;
+  var REMOTE_POLL_MS = 6e4;
+  var TAG_PATTERN = /^[\w-]+$/;
+  var C = {
+    bg: "#131313",
+    panel: "#1e1e1e",
+    panelEdge: "#2c2c2c",
+    row: "#262626",
+    field: "#2a2a2a",
+    pop: "#2e2e2e",
+    text: "#e9e9e9",
+    dim: "#8b8b8b",
+    dimmer: "#6a6a6a",
+    overdue: "#e4574c",
+    soon: "#e08a3c",
+    later: "#4a9eda"
+  };
+  var QUADRANTS = [
+    { id: "q1", numeral: "I", label: "Urgent & Important", color: "#e4574c" },
+    { id: "q2", numeral: "II", label: "Not Urgent & Important", color: "#e0a92e" },
+    { id: "q3", numeral: "III", label: "Urgent & Unimportant", color: "#4a7fda" },
+    { id: "q4", numeral: "IV", label: "Not Urgent & Unimportant", color: "#45b06d" }
+  ];
+  var QMAP = Object.fromEntries(QUADRANTS.map((q) => [q.id, q]));
+  var TAG_SWATCHES = [
+    "#7d3b3b",
+    "#6b6a3a",
+    "#5b3f75",
+    "#7a5230",
+    "#3f5f52",
+    "#2f5578",
+    "#6d3a5e",
+    "#4a4a4a",
+    "#7a4a22",
+    "#3d6b43"
+  ];
+  var EMPTY = { version: SCHEMA_VERSION, tasks: [], tags: [], series: [], conflicts: [] };
+  var uid = () => typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+  var nowUTC = () => (/* @__PURE__ */ new Date()).toISOString();
+  function useDayTick() {
+    const [day, setDay] = (0, import_react3.useState)(() => (/* @__PURE__ */ new Date()).toDateString());
+    (0, import_react3.useEffect)(() => {
+      const check = () => {
+        const d = (/* @__PURE__ */ new Date()).toDateString();
+        setDay((prev) => prev === d ? prev : d);
+      };
+      const id = setInterval(check, 3e4);
+      document.addEventListener("visibilitychange", check);
+      window.addEventListener("focus", check);
+      return () => {
+        clearInterval(id);
+        document.removeEventListener("visibilitychange", check);
+        window.removeEventListener("focus", check);
+      };
+    }, []);
+    return day;
+  }
+  var ageDays = (iso2) => iso2 ? (Date.now() - new Date(iso2).getTime()) / 864e5 : 0;
+  var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function today() {
+    const d = /* @__PURE__ */ new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+  function parseDue(s) {
+    if (!s) return null;
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function daysOut(s) {
+    const d = parseDue(s);
+    return d ? Math.round((d - today()) / 864e5) : null;
+  }
+  function bucketOf(t) {
+    if (!t.due) return "No Date";
+    const n = daysOut(t.due);
+    if (n < 0) return "Overdue";
+    if (n === 0) return "Today";
+    if (n <= 7) return "Next 7 Days";
+    return "Later";
+  }
+  var BUCKET_ORDER = ["Overdue", "Today", "Next 7 Days", "Later", "No Date"];
+  function formatDue(s, terse) {
+    if (!s) return "";
+    const n = daysOut(s), d = parseDue(s);
+    if (n === 0) return "Today";
+    if (n === 1) return "Tomorrow";
+    if (n > 1 && n <= 7) return DAYS[d.getDay()];
+    if (d.getFullYear() !== (/* @__PURE__ */ new Date()).getFullYear())
+      return d.getMonth() + 1 + "/" + d.getDate() + "/" + d.getFullYear();
+    return MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  function dueColor(s) {
+    if (!s) return C.dimmer;
+    const n = daysOut(s);
+    if (n < 0) return C.overdue;
+    if (n <= 7) return C.soon;
+    return C.later;
+  }
+  function timeAgo(ms) {
+    if (!ms) return "never";
+    const secs = Math.round((Date.now() - ms) / 1e3);
+    if (secs < 15) return "just now";
+    if (secs < 60) return secs + "s ago";
+    const mins = Math.round(secs / 60);
+    if (mins < 60) return mins + " min ago";
+    const d = new Date(ms);
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    const sameDay = d.toDateString() === (/* @__PURE__ */ new Date()).toDateString();
+    return sameDay ? "at " + hh + ":" + mm : MONTHS[d.getMonth()] + " " + d.getDate() + " " + hh + ":" + mm;
+  }
+  function formatStamp(iso2) {
+    if (!iso2) return "";
+    const d = new Date(iso2);
+    return MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function sortTasks(list) {
+    return [...list].sort((a, b) => {
+      if (!a.due && !b.due) return 0;
+      if (!a.due) return 1;
+      if (!b.due) return -1;
+      return a.due.localeCompare(b.due);
+    });
+  }
+  var tagKey = (n) => String(n || "").toLowerCase();
+  function purge(state) {
+    return {
+      ...state,
+      tasks: state.tasks.filter((t) => {
+        if (t.deletedAt) return ageDays(t.deletedAt) < TOMBSTONE_RETENTION_DAYS;
+        if (t.done && t.completedAt) return ageDays(t.completedAt) < COMPLETED_RETENTION_DAYS;
+        return true;
+      }),
+      tags: (state.tags || []).filter((t) => !t.deletedAt || ageDays(t.deletedAt) < TOMBSTONE_RETENTION_DAYS),
+      /* Series templates are never purged while live - they spawn future
+         occurrences, and the high-water mark they carry is what stops purged
+         occurrences being regenerated. */
+      series: (state.series || []).filter((r) => !r.deletedAt || ageDays(r.deletedAt) < TOMBSTONE_RETENTION_DAYS),
+      conflicts: (state.conflicts || []).filter((c) => ageDays(c.capturedAt) < CONFLICT_RETENTION_DAYS)
+    };
+  }
+  function pickNewer(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    const at = a.deletedAt || a.updatedAt || "";
+    const bt = b.deletedAt || b.updatedAt || "";
+    return bt > at ? b : a;
+  }
+  function mergeById(mine, theirs, key) {
+    const out = /* @__PURE__ */ new Map();
+    (mine || []).forEach((r) => out.set(key(r), r));
+    (theirs || []).forEach((r) => {
+      const k = key(r);
+      out.set(k, pickNewer(out.get(k), r));
+    });
+    return [...out.values()];
+  }
+  function mergeStates(mine, theirs) {
+    return {
+      version: SCHEMA_VERSION,
+      tasks: mergeById(mine.tasks, theirs.tasks, (t) => t.id),
+      tags: mergeById(mine.tags, theirs.tags, (t) => tagKey(t.name)),
+      /* Series need their own rule: content is last-write-wins, but the
+         generation high-water mark takes the max of both sides. */
+      series: mergeSeries(mine.series, theirs.series, pickNewer),
+      conflicts: mergeById(
+        [...mine.conflicts || [], ...theirs.conflicts || []],
+        [],
+        (c) => c.id
+      )
+    };
+  }
+  var todayFloating = () => {
+    const d = /* @__PURE__ */ new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  function reconcile(mine, theirs) {
+    return purge(generateDue(mergeStates(mine, theirs), todayFloating(), nowUTC()));
+  }
+  function purgePreview(state) {
+    const t = state.tasks.filter((x) => x.deletedAt && ageDays(x.deletedAt) >= TOMBSTONE_RETENTION_DAYS || x.done && x.completedAt && ageDays(x.completedAt) >= COMPLETED_RETENTION_DAYS).length;
+    const c = (state.conflicts || []).filter((x) => ageDays(x.capturedAt) >= CONFLICT_RETENTION_DAYS).length;
+    const g = (state.tags || []).filter((x) => x.deletedAt && ageDays(x.deletedAt) >= TOMBSTONE_RETENTION_DAYS).length;
+    const r = (state.series || []).filter((x) => x.deletedAt && ageDays(x.deletedAt) >= TOMBSTONE_RETENTION_DAYS).length;
+    return { tasks: t + g + r, conflicts: c };
+  }
+  function download(name, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  }
+  var csvCell = (v) => {
+    const s = String(v == null ? "" : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  function exportCompletedCsv(tasks) {
+    const rows = [["Title", "Description", "Quadrant", "Tags", "Due", "Completed"]];
+    tasks.filter((t) => t.done && !t.deletedAt).sort((a, b) => String(b.completedAt).localeCompare(String(a.completedAt))).forEach((t) => rows.push([
+      t.title,
+      t.desc || "",
+      (QMAP[t.quad] || {}).label || t.quad,
+      (t.tags || []).join(" "),
+      t.due || "",
+      t.completedAt || ""
+    ]));
+    return rows.map((r) => r.map(csvCell).join(",")).join("\n");
+  }
+  function TagPill({ tag, onClick, active, dim, onRemove, size = 11, maxWidth = 118 }) {
+    if (!tag) return null;
+    return /* @__PURE__ */ import_react3.default.createElement("span", { onClick, title: tag.name, style: {
+      background: tag.color,
+      color: "#e9e9e9",
+      fontSize: size,
+      lineHeight: size + 5 + "px",
+      padding: "1px 7px",
+      borderRadius: 9,
+      whiteSpace: "nowrap",
+      opacity: dim ? 0.35 : 1,
+      cursor: onClick ? "pointer" : "default",
+      border: active ? "1px solid #ddd" : "1px solid transparent",
+      maxWidth,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      display: "inline-flex",
+      alignItems: "center",
+      gap: 4,
+      flexShrink: 1,
+      minWidth: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement("span", { style: { overflow: "hidden", textOverflow: "ellipsis" } }, tag.name), onRemove && /* @__PURE__ */ import_react3.default.createElement(
+      X,
+      {
+        size: 9,
+        style: { cursor: "pointer", opacity: 0.75, flexShrink: 0 },
+        onClick: (e) => {
+          e.stopPropagation();
+          onRemove();
+        }
+      }
+    ));
+  }
+  function Checkbox({ done, color, onToggle, big }) {
+    const s = big ? 18 : 17;
+    return /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: (e) => {
+          e.stopPropagation();
+          onToggle();
+        },
+        "aria-label": "Complete task",
+        style: {
+          width: 44,
+          height: 44,
+          margin: -(44 - s) / 2,
+          padding: 0,
+          flexShrink: 0,
+          background: "none",
+          border: "none",
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          position: "relative",
+          zIndex: 1
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        width: s,
+        height: s,
+        borderRadius: 4,
+        border: `1.6px solid ${color}`,
+        background: done ? color : "transparent",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      } }, done && /* @__PURE__ */ import_react3.default.createElement(Check, { size: 10, color: "#1a1a1a", strokeWidth: 3.5 }))
+    );
+  }
+  function Linkified({ text }) {
+    const parts = String(text || "").split(/(https?:\/\/[^\s]+)/g);
+    return /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, parts.map(
+      (p, i) => /^https?:\/\//.test(p) ? /* @__PURE__ */ import_react3.default.createElement(
+        "a",
+        {
+          key: i,
+          href: p,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          onClick: (e) => e.stopPropagation(),
+          style: { color: C.later, wordBreak: "break-all" }
+        },
+        p
+      ) : /* @__PURE__ */ import_react3.default.createElement("span", { key: i }, p)
+    ));
+  }
+  function Modal({ children, onClose, isMobile, width = 520 }) {
+    (0, import_react3.useEffect)(() => {
+      const esc = (e) => e.key === "Escape" && onClose();
+      window.addEventListener("keydown", esc);
+      return () => window.removeEventListener("keydown", esc);
+    }, [onClose]);
+    return /* @__PURE__ */ import_react3.default.createElement("div", { onClick: onClose, style: {
+      position: "fixed",
+      inset: 0,
+      background: "rgba(0,0,0,.6)",
+      zIndex: 100,
+      display: "flex",
+      alignItems: isMobile ? "flex-end" : "center",
+      justifyContent: "center",
+      padding: isMobile ? 0 : 20
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { onClick: (e) => e.stopPropagation(), style: {
+      background: C.pop,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: isMobile ? "14px 14px 0 0" : 11,
+      width: isMobile ? "100%" : width,
+      maxHeight: "88vh",
+      display: "flex",
+      flexDirection: "column",
+      boxShadow: "0 18px 50px rgba(0,0,0,.6)"
+    } }, children));
+  }
+  function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCancel, isMobile }) {
+    return /* @__PURE__ */ import_react3.default.createElement("div", { onClick: onCancel, style: {
+      position: "fixed",
+      inset: 0,
+      background: "rgba(0,0,0,.65)",
+      zIndex: 130,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 20
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { onClick: (e) => e.stopPropagation(), style: {
+      background: C.pop,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 11,
+      width: isMobile ? "100%" : 400,
+      padding: 20,
+      boxShadow: "0 18px 50px rgba(0,0,0,.6)"
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 9, marginBottom: 9 } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 17, color: C.overdue }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.text, fontSize: 15.5, fontWeight: 600 } }, title)), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dim, fontSize: 13.5, lineHeight: 1.5 } }, message), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 9, marginTop: 18, justifyContent: "flex-end" } }, /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onCancel, style: {
+      background: "none",
+      border: "none",
+      color: C.dim,
+      fontSize: 14,
+      padding: "9px 15px",
+      cursor: "pointer"
+    } }, "Cancel"), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onConfirm, style: {
+      background: C.overdue,
+      border: "none",
+      color: "#fff",
+      fontSize: 14,
+      fontWeight: 600,
+      padding: "9px 18px",
+      borderRadius: 7,
+      cursor: "pointer"
+    } }, confirmLabel))));
+  }
+  function useDateMarker(text, setDue) {
+    const applied = (0, import_react3.useRef)(null);
+    const parsed = (0, import_react3.useMemo)(() => extractDateMarker(text), [text]);
+    (0, import_react3.useEffect)(() => {
+      if (parsed.date && parsed.token !== applied.current) {
+        applied.current = parsed.token;
+        setDue(parsed.date);
+      }
+      if (!parsed.token) applied.current = null;
+    }, [parsed.date, parsed.token, setDue]);
+    return parsed;
+  }
+  function DateMarkerHint({ parsed }) {
+    if (parsed.unknown) {
+      return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        color: C.soon,
+        fontSize: 11.5,
+        marginTop: 8,
+        display: "flex",
+        alignItems: "center",
+        gap: 6
+      } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 12 }), '"!', parsed.unknown, `" isn't a date \u2014 try !today, !tmr, !fri, !nextweek, !in3days, !dec25 or !12/25.`);
+    }
+    if (!parsed.date) return null;
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6, marginTop: 8 } }, /* @__PURE__ */ import_react3.default.createElement(Calendar, { size: 11, color: dueColor(parsed.date) }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 11.5, color: C.dimmer } }, "Due"), /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 11.5, color: dueColor(parsed.date), fontWeight: 600 } }, formatDue(parsed.date)));
+  }
+  function useTagAutocomplete(value, tags) {
+    const partial = (0, import_react3.useMemo)(() => {
+      const m = /#([\w-]*)$/.exec(value);
+      return m ? m[1] : null;
+    }, [value]);
+    const suggestions = (0, import_react3.useMemo)(() => {
+      if (partial === null) return [];
+      const p = partial.toLowerCase();
+      return tags.filter((t) => t.name.toLowerCase().startsWith(p)).slice(0, 6);
+    }, [partial, tags]);
+    const invalid = (0, import_react3.useMemo)(() => {
+      const found = value.match(/#([^\s#]+)/g) || [];
+      return found.map((s) => s.slice(1)).filter((s) => !TAG_PATTERN.test(s));
+    }, [value]);
+    return { partial, suggestions, invalid };
+  }
+  function TagSuggestions({ suggestions, index, onPick, above }) {
+    if (!suggestions.length) return null;
+    const pos = above ? { bottom: "calc(100% + 5px)" } : { top: "calc(100% + 5px)" };
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      position: "absolute",
+      left: 0,
+      zIndex: 40,
+      ...pos,
+      background: C.pop,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 7,
+      padding: 5,
+      minWidth: 190,
+      boxShadow: "0 8px 22px rgba(0,0,0,.5)"
+    } }, suggestions.map((t, i) => /* @__PURE__ */ import_react3.default.createElement(
+      "div",
+      {
+        key: t.name,
+        onMouseDown: (e) => {
+          e.preventDefault();
+          onPick(t);
+        },
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          padding: "6px 7px",
+          borderRadius: 5,
+          cursor: "pointer",
+          background: i === index ? "#3a3a3a" : "transparent"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(TagPill, { tag: t })
+    )));
+  }
+  function DateField({ value, onChange, disabled, style, placeholderColor }) {
+    const ref = (0, import_react3.useRef)(null);
+    const openPicker = () => {
+      if (disabled) return;
+      const el = ref.current;
+      if (!el || typeof el.showPicker !== "function") return;
+      try {
+        el.showPicker();
+      } catch (e) {
+      }
+    };
+    return /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        ref,
+        type: "date",
+        value: value || "",
+        disabled,
+        onChange: (e) => onChange(e.target.value || null),
+        onClick: openPicker,
+        onFocus: openPicker,
+        style: {
+          cursor: disabled ? "default" : "pointer",
+          colorScheme: "dark",
+          ...style
+        }
+      }
+    );
+  }
+  function QuadrantSelect({ value, onChange, above, disabled, style }) {
+    const [open, setOpen] = (0, import_react3.useState)(false);
+    const [flip, setFlip] = (0, import_react3.useState)(!!above);
+    const trigger = (0, import_react3.useRef)(null);
+    const q = QMAP[value] || QUADRANTS[0];
+    const MENU_H = 4 * 36 + 16;
+    const toggle = () => {
+      if (disabled) return;
+      if (!open && trigger.current) {
+        const r = trigger.current.getBoundingClientRect();
+        const below = window.innerHeight - r.bottom;
+        const aboveSpace = r.top;
+        setFlip(below < MENU_H && aboveSpace > below);
+      }
+      setOpen(!open);
+    };
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: { position: "relative", ...style } }, /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        ref: trigger,
+        onClick: toggle,
+        disabled,
+        "aria-label": "Quadrant",
+        title: q.label,
+        style: {
+          width: "100%",
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: C.text,
+          fontSize: 12.5,
+          padding: "9px 10px",
+          borderRadius: 6,
+          cursor: disabled ? "default" : "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          textAlign: "left",
+          boxSizing: "border-box"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        width: 10,
+        height: 10,
+        minWidth: 10,
+        borderRadius: "50%",
+        background: q.color
+      } }),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        flex: 1,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      } }, q.label),
+      /* @__PURE__ */ import_react3.default.createElement(
+        ChevronRight,
+        {
+          size: 12,
+          color: C.dimmer,
+          style: {
+            transform: open ? "rotate(-90deg)" : "rotate(90deg)",
+            transition: "transform .12s",
+            flexShrink: 0
+          }
+        }
+      )
+    ), open && /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement("div", { onClick: () => setOpen(false), style: { position: "fixed", inset: 0, zIndex: 60 } }), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      position: "absolute",
+      left: 0,
+      right: 0,
+      zIndex: 61,
+      [flip ? "bottom" : "top"]: "calc(100% + 5px)",
+      background: C.pop,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 8,
+      padding: 5,
+      boxShadow: "0 8px 24px rgba(0,0,0,.55)",
+      minWidth: 190,
+      maxHeight: "min(60vh, 320px)",
+      overflowY: "auto"
+    } }, QUADRANTS.map((x) => /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        key: x.id,
+        onClick: () => {
+          onChange(x.id);
+          setOpen(false);
+        },
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: 9,
+          width: "100%",
+          background: x.id === value ? C.row : "transparent",
+          border: "none",
+          color: C.text,
+          fontSize: 12.5,
+          padding: "8px 9px",
+          borderRadius: 5,
+          cursor: "pointer",
+          textAlign: "left"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        width: 16,
+        height: 16,
+        minWidth: 16,
+        borderRadius: "50%",
+        background: x.color,
+        color: "#1a1a1a",
+        fontSize: 9,
+        fontWeight: 700,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      } }, x.numeral),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1 } }, x.label),
+      x.id === value && /* @__PURE__ */ import_react3.default.createElement(Check, { size: 12, color: C.dim })
+    )))));
+  }
+  function RepeatSelect({ value, onChange, disabled, style }) {
+    const [open, setOpen] = (0, import_react3.useState)(false);
+    const [flip, setFlip] = (0, import_react3.useState)(false);
+    const trigger = (0, import_react3.useRef)(null);
+    const MENU_H = 300;
+    const toggle = () => {
+      if (disabled) return;
+      if (!open && trigger.current) {
+        const r = trigger.current.getBoundingClientRect();
+        const below = window.innerHeight - r.bottom;
+        setFlip(below < MENU_H && r.top > below);
+      }
+      setOpen(!open);
+    };
+    const active = !!(value && value.freq);
+    const label = active ? FREQ_LABEL[value.freq] : "Does not repeat";
+    const set = (patch) => onChange({ ...value || {}, ...patch });
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: { position: "relative", ...style } }, /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        ref: trigger,
+        onClick: toggle,
+        disabled,
+        "aria-label": "Repeat",
+        title: label,
+        style: {
+          width: "100%",
+          background: C.field,
+          border: `1px solid ${active ? C.later : C.panelEdge}`,
+          color: active ? C.text : C.dim,
+          fontSize: 12.5,
+          padding: "9px 10px",
+          borderRadius: 6,
+          cursor: disabled ? "default" : "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: 7,
+          textAlign: "left",
+          boxSizing: "border-box"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 13, color: active ? C.later : C.dimmer, style: { flexShrink: 0 } }),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        flex: 1,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      } }, label)
+    ), open && /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement("div", { onClick: () => setOpen(false), style: { position: "fixed", inset: 0, zIndex: 60 } }), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      position: "absolute",
+      left: 0,
+      right: 0,
+      zIndex: 61,
+      [flip ? "bottom" : "top"]: "calc(100% + 5px)",
+      background: C.pop,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 8,
+      padding: 5,
+      boxShadow: "0 8px 24px rgba(0,0,0,.55)",
+      minWidth: 210,
+      maxHeight: "min(60vh, 340px)",
+      overflowY: "auto"
+    } }, /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => {
+          onChange(null);
+          setOpen(false);
+        },
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: 9,
+          width: "100%",
+          background: !active ? C.row : "transparent",
+          border: "none",
+          color: C.text,
+          fontSize: 12.5,
+          padding: "8px 9px",
+          borderRadius: 5,
+          cursor: "pointer",
+          textAlign: "left"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1 } }, "Does not repeat"),
+      !active && /* @__PURE__ */ import_react3.default.createElement(Check, { size: 12, color: C.dim })
+    ), FREQUENCIES.map((f) => /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        key: f.id,
+        onClick: () => set({ freq: f.id }),
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: 9,
+          width: "100%",
+          background: value && value.freq === f.id ? C.row : "transparent",
+          border: "none",
+          color: C.text,
+          fontSize: 12.5,
+          padding: "8px 9px",
+          borderRadius: 5,
+          cursor: "pointer",
+          textAlign: "left"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 12, color: C.dimmer }),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1 } }, f.label),
+      value && value.freq === f.id && /* @__PURE__ */ import_react3.default.createElement(Check, { size: 12, color: C.dim })
+    )), active && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      borderTop: `1px solid ${C.panelEdge}`,
+      marginTop: 5,
+      padding: "9px 9px 5px"
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 7,
+      color: C.dim,
+      fontSize: 11.5,
+      marginBottom: 7
+    } }, /* @__PURE__ */ import_react3.default.createElement(CalendarClock, { size: 12 }), " Ends"), /* @__PURE__ */ import_react3.default.createElement(
+      DateField,
+      {
+        value: value.until || "",
+        onChange: (v) => set({ until: v || null }),
+        style: {
+          width: "100%",
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: value.until ? C.text : C.dim,
+          fontSize: 12.5,
+          padding: "7px 9px",
+          borderRadius: 6,
+          outline: "none",
+          boxSizing: "border-box"
+        }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 11, marginTop: 6 } }, value.until ? "Stops after this date." : "Leave empty to repeat indefinitely.")))));
+  }
+  function DetailPanel({
+    task,
+    tags,
+    tagMap,
+    onClose,
+    onPatch,
+    onDelete,
+    onToggle,
+    isMobile,
+    readOnly,
+    series,
+    onEndSeries
+  }) {
+    const [picker, setPicker] = (0, import_react3.useState)(false);
+    const [editingDesc, setEditingDesc] = (0, import_react3.useState)(!task.desc);
+    const q = QMAP[task.quad] || QUADRANTS[0];
+    const untagged = tags.filter((t) => !task.tags.includes(t.name));
+    return /* @__PURE__ */ import_react3.default.createElement(Modal, { onClose, isMobile }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 11,
+      padding: "13px 16px",
+      borderBottom: `1px solid ${C.panelEdge}`,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(Checkbox, { done: task.done, color: q.color, big: true, onToggle: () => onToggle(task.id) }), /* @__PURE__ */ import_react3.default.createElement(Calendar, { size: 14, color: dueColor(task.due) }), /* @__PURE__ */ import_react3.default.createElement(
+      DateField,
+      {
+        value: task.due,
+        disabled: readOnly,
+        onChange: (v) => onPatch(task.id, { due: v }),
+        style: {
+          background: "transparent",
+          border: "none",
+          color: dueColor(task.due),
+          fontSize: 14,
+          outline: "none",
+          flex: 1,
+          minWidth: 0
+        }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: onClose,
+        "aria-label": "Close",
+        style: { background: "none", border: "none", color: C.dim, cursor: "pointer", padding: 6 }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 17 })
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { padding: 16, overflowY: "auto" } }, /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: task.title,
+        disabled: readOnly,
+        onChange: (e) => onPatch(task.id, { title: e.target.value }),
+        placeholder: "Task title",
+        style: {
+          width: "100%",
+          background: "transparent",
+          border: "none",
+          color: C.text,
+          fontSize: 17,
+          fontWeight: 600,
+          outline: "none",
+          padding: "0 0 10px",
+          boxSizing: "border-box",
+          textDecoration: task.done ? "line-through" : "none"
+        }
+      }
+    ), editingDesc && !readOnly ? /* @__PURE__ */ import_react3.default.createElement(
+      "textarea",
+      {
+        autoFocus: !!task.desc,
+        value: task.desc || "",
+        onChange: (e) => onPatch(task.id, { desc: e.target.value }),
+        onBlur: () => task.desc && setEditingDesc(false),
+        placeholder: "Description \u2014 paste URLs, notes, anything",
+        style: {
+          width: "100%",
+          minHeight: 110,
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          borderRadius: 7,
+          color: C.text,
+          fontSize: 14,
+          lineHeight: 1.55,
+          padding: "9px 11px",
+          outline: "none",
+          resize: "vertical",
+          fontFamily: "inherit",
+          boxSizing: "border-box"
+        }
+      }
+    ) : /* @__PURE__ */ import_react3.default.createElement(
+      "div",
+      {
+        onClick: () => !readOnly && setEditingDesc(true),
+        style: {
+          minHeight: 44,
+          color: C.dim,
+          fontSize: 14,
+          lineHeight: 1.6,
+          whiteSpace: "pre-wrap",
+          cursor: "text",
+          padding: "7px 2px"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Linkified, { text: task.desc })
+    ), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 6,
+      flexWrap: "wrap",
+      marginTop: 14
+    } }, task.tags.map((n) => /* @__PURE__ */ import_react3.default.createElement(
+      TagPill,
+      {
+        key: n,
+        tag: tagMap[tagKey(n)] || { name: n, color: "#4a4a4a" },
+        size: 12,
+        onRemove: readOnly ? null : () => onPatch(task.id, { tags: task.tags.filter((x) => x !== n) })
+      }
+    )), !readOnly && /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => setPicker(!picker),
+        "aria-label": picker ? "Close tag picker" : "Add tag",
+        style: {
+          width: 22,
+          height: 22,
+          borderRadius: "50%",
+          background: picker ? C.later : "transparent",
+          border: `1.5px solid ${C.later}`,
+          color: picker ? "#fff" : C.later,
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 0,
+          flexShrink: 0,
+          transform: picker ? "rotate(45deg)" : "none",
+          transition: "transform .12s"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Plus, { size: 12 })
+    )), picker && !readOnly && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      marginTop: 10,
+      background: C.panel,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 8,
+      padding: 10
+    } }, untagged.length === 0 ? /* @__PURE__ */ import_react3.default.createElement("div", { style: { fontSize: 12, color: C.dimmer } }, tags.length ? "All tags already applied." : "No tags yet \u2014 add some in Settings.") : /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", flexWrap: "wrap", gap: 6 } }, untagged.map((t) => /* @__PURE__ */ import_react3.default.createElement(
+      TagPill,
+      {
+        key: t.name,
+        tag: t,
+        size: 12,
+        onClick: () => {
+          onPatch(task.id, { tags: [...task.tags, t.name] });
+          setPicker(false);
+        }
+      }
+    ))))), series && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 9,
+      padding: "9px 16px",
+      borderTop: `1px solid ${C.panelEdge}`,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 13, color: C.later, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1, color: C.dim, fontSize: 12.5 } }, describeSeries(series)), !readOnly && /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => onEndSeries(series.id),
+        style: {
+          background: "none",
+          border: `1px solid ${C.panelEdge}`,
+          color: C.dim,
+          fontSize: 12,
+          padding: "5px 10px",
+          borderRadius: 6,
+          cursor: "pointer",
+          flexShrink: 0
+        }
+      },
+      "End series"
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 9,
+      padding: "11px 16px",
+      borderTop: `1px solid ${C.panelEdge}`,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(
+      QuadrantSelect,
+      {
+        value: task.quad,
+        disabled: readOnly,
+        above: true,
+        onChange: (v) => onPatch(task.id, { quad: v }),
+        style: { flex: 1 }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => onDelete(task.id),
+        disabled: readOnly,
+        style: {
+          background: "none",
+          border: "none",
+          color: C.overdue,
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: 5,
+          fontSize: 13,
+          padding: 8
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Trash2, { size: 13 }),
+      " Delete"
+    )));
+  }
+  function AddSheet({ tags, tagMap, defaultQuad, onClose, onAdd, isMobile }) {
+    const [text, setText] = (0, import_react3.useState)("");
+    const [due, setDue] = (0, import_react3.useState)("");
+    const [quad, setQuad] = (0, import_react3.useState)(defaultQuad);
+    const [repeat, setRepeat] = (0, import_react3.useState)(null);
+    const [idx, setIdx] = (0, import_react3.useState)(0);
+    const ref = (0, import_react3.useRef)(null);
+    const { suggestions, invalid } = useTagAutocomplete(text, tags);
+    const marker = useDateMarker(text, setDue);
+    (0, import_react3.useEffect)(() => {
+      if (ref.current) ref.current.focus();
+    }, []);
+    (0, import_react3.useEffect)(() => setIdx(0), [suggestions.length]);
+    const accept = (t) => {
+      setText((d) => d.replace(/#([\w-]*)$/, "#" + t.name + " "));
+      if (ref.current) ref.current.focus();
+    };
+    const draftTags = (text.match(/#([\w-]+)/g) || []).map((s) => s.slice(1));
+    const submit = () => {
+      if (onAdd(text, due, quad, repeat)) onClose();
+    };
+    return /* @__PURE__ */ import_react3.default.createElement(Modal, { onClose, isMobile, width: 480 }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { padding: 16 } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { position: "relative" } }, /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        ref,
+        value: text,
+        onChange: (e) => setText(e.target.value),
+        onKeyDown: (e) => {
+          if (suggestions.length) {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setIdx((i) => (i + 1) % suggestions.length);
+              return;
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setIdx((i) => (i - 1 + suggestions.length) % suggestions.length);
+              return;
+            }
+            if (e.key === "Enter" || e.key === "Tab") {
+              e.preventDefault();
+              accept(suggestions[idx]);
+              return;
+            }
+          }
+          if (e.key === "Enter") submit();
+        },
+        placeholder: "What needs doing? # to tag, ! for a date",
+        style: {
+          width: "100%",
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: C.text,
+          fontSize: 15,
+          padding: "10px 12px",
+          borderRadius: 7,
+          outline: "none",
+          boxSizing: "border-box"
+        }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(TagSuggestions, { suggestions, index: idx, onPick: accept })), invalid.length > 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      color: C.soon,
+      fontSize: 11.5,
+      marginTop: 8,
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 12 }), '"', invalid[0], `" isn't a valid tag \u2014 letters, numbers and hyphens only.`), /* @__PURE__ */ import_react3.default.createElement(DateMarkerHint, { parsed: marker }), draftTags.length > 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap", alignItems: "center" } }, draftTags.map((n, i) => /* @__PURE__ */ import_react3.default.createElement(TagPill, { key: n + i, tag: tagMap[tagKey(n)] || { name: n, color: "#4a4a4a" } })), draftTags.some((n) => !tagMap[tagKey(n)]) && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 11, color: C.dimmer } }, "grey = new tag")), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap" } }, /* @__PURE__ */ import_react3.default.createElement(
+      DateField,
+      {
+        value: due,
+        onChange: (v) => setDue(v || ""),
+        style: {
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: due ? C.text : C.dim,
+          fontSize: 13,
+          padding: "9px 10px",
+          borderRadius: 6,
+          outline: "none",
+          flex: 1,
+          minWidth: 120
+        }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      QuadrantSelect,
+      {
+        value: quad,
+        onChange: setQuad,
+        above: true,
+        style: { flex: 2, minWidth: 150 }
+      }
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { marginTop: 8 } }, /* @__PURE__ */ import_react3.default.createElement(RepeatSelect, { value: repeat, onChange: setRepeat })), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 8, marginTop: 14, justifyContent: "flex-end" } }, /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onClose, style: {
+      background: "none",
+      border: "none",
+      color: C.dim,
+      fontSize: 14,
+      padding: "9px 15px",
+      cursor: "pointer"
+    } }, "Cancel"), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: submit, style: {
+      background: "#3a3a3a",
+      border: `1px solid ${C.panelEdge}`,
+      color: C.text,
+      fontSize: 14,
+      padding: "9px 22px",
+      borderRadius: 7,
+      cursor: "pointer"
+    } }, "Add"))));
+  }
+  function CompactRow({ task, tagMap, quadColor, onToggle, onOpen }) {
+    const list = task.tags || [];
+    const extra = list.length - 1;
+    const firstTag = list[0];
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 9, padding: "6px 2px", alignItems: "flex-start" } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { marginTop: 1 } }, /* @__PURE__ */ import_react3.default.createElement(Checkbox, { done: task.done, color: quadColor, onToggle: () => onToggle(task.id) })), /* @__PURE__ */ import_react3.default.createElement("div", { onClick: () => onOpen(task.id), style: { flex: 1, minWidth: 0, cursor: "pointer" } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      fontSize: 13.5,
+      lineHeight: 1.32,
+      color: task.done ? C.dimmer : C.text,
+      textDecoration: task.done ? "line-through" : "none",
+      display: "-webkit-box",
+      WebkitLineClamp: 2,
+      WebkitBoxOrient: "vertical",
+      overflow: "hidden",
+      wordBreak: "break-word"
+    } }, task.title), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 5, marginTop: 3, minWidth: 0 } }, task.due && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 12, color: dueColor(task.due), flexShrink: 0 } }, formatDue(task.due, true)), firstTag && /* @__PURE__ */ import_react3.default.createElement(
+      TagPill,
+      {
+        tag: tagMap[tagKey(firstTag)] || { name: firstTag, color: "#4a4a4a" },
+        size: 10,
+        maxWidth: 70
+      }
+    ), extra > 0 && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 10, color: C.dimmer, flexShrink: 0 } }, "+", extra), task.seriesId ? /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 9, color: C.dimmer, style: { flexShrink: 0 } }) : null, task.desc ? /* @__PURE__ */ import_react3.default.createElement(FileText, { size: 10, color: C.dimmer, style: { flexShrink: 0 } }) : null)));
+  }
+  function FullRow({ task, tagMap, quadColor, onToggle, onRename, onOpen, isMobile, readOnly }) {
+    const [editing, setEditing] = (0, import_react3.useState)(false);
+    const [text, setText] = (0, import_react3.useState)(task.title);
+    const inputRef = (0, import_react3.useRef)(null);
+    const timer = (0, import_react3.useRef)(null);
+    (0, import_react3.useEffect)(() => setText(task.title), [task.title]);
+    (0, import_react3.useEffect)(() => {
+      if (editing && inputRef.current) {
+        inputRef.current.focus();
+        inputRef.current.select();
+      }
+    }, [editing]);
+    (0, import_react3.useEffect)(() => () => clearTimeout(timer.current), []);
+    const commit = () => {
+      const v = text.trim();
+      if (v) onRename(task.id, v);
+      else setText(task.title);
+      setEditing(false);
+    };
+    return /* @__PURE__ */ import_react3.default.createElement(
+      "div",
+      {
+        draggable: !isMobile && !editing && !readOnly,
+        onDragStart: (e) => e.dataTransfer.setData("text/plain", task.id),
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "7px 10px",
+          borderRadius: 6,
+          cursor: isMobile || editing ? "default" : "grab"
+        },
+        onMouseEnter: (e) => e.currentTarget.style.background = C.row,
+        onMouseLeave: (e) => e.currentTarget.style.background = "transparent"
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Checkbox, { done: task.done, color: quadColor, onToggle: () => onToggle(task.id) }),
+      editing ? /* @__PURE__ */ import_react3.default.createElement(
+        "input",
+        {
+          ref: inputRef,
+          value: text,
+          onChange: (e) => setText(e.target.value),
+          onBlur: commit,
+          onKeyDown: (e) => {
+            if (e.key === "Enter") commit();
+            if (e.key === "Escape") {
+              setText(task.title);
+              setEditing(false);
+            }
+          },
+          style: {
+            flex: 1,
+            background: C.field,
+            border: `1px solid ${quadColor}`,
+            color: C.text,
+            fontSize: 13.5,
+            padding: "3px 7px",
+            borderRadius: 4,
+            outline: "none",
+            minWidth: 0
+          }
+        }
+      ) : /* @__PURE__ */ import_react3.default.createElement(
+        "span",
+        {
+          onClick: () => {
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => onOpen(task.id), 190);
+          },
+          onDoubleClick: () => {
+            clearTimeout(timer.current);
+            if (isMobile || readOnly) onOpen(task.id);
+            else setEditing(true);
+          },
+          style: {
+            flex: 1,
+            fontSize: 13.5,
+            color: task.done ? C.dimmer : C.text,
+            textDecoration: task.done ? "line-through" : "none",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            cursor: "pointer"
+          }
+        },
+        task.title
+      ),
+      !editing && /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 7, flexShrink: 0 } }, task.seriesId ? /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 11, color: C.dimmer }) : null, task.desc ? /* @__PURE__ */ import_react3.default.createElement(FileText, { size: 12, color: C.dimmer }) : null, (task.tags || []).map((t) => /* @__PURE__ */ import_react3.default.createElement(TagPill, { key: t, tag: tagMap[tagKey(t)] || { name: t, color: "#4a4a4a" } })), task.due && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 12, color: dueColor(task.due), minWidth: 54, textAlign: "right" } }, formatDue(task.due)), /* @__PURE__ */ import_react3.default.createElement(
+        "button",
+        {
+          onClick: () => onOpen(task.id),
+          "aria-label": "Open task",
+          style: {
+            background: "none",
+            border: "none",
+            color: C.dimmer,
+            cursor: "pointer",
+            padding: 6,
+            lineHeight: 0
+          }
+        },
+        /* @__PURE__ */ import_react3.default.createElement(ChevronRight, { size: 13 })
+      ))
+    );
+  }
+  function GridQuadrant({ q, tasks, tagMap, onToggle, onOpen, onFocus }) {
+    const list = sortTasks(tasks);
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      background: C.panel,
+      borderRadius: 14,
+      padding: "10px 9px 8px",
+      display: "flex",
+      flexDirection: "column",
+      minHeight: 0,
+      overflow: "hidden"
+    } }, /* @__PURE__ */ import_react3.default.createElement(
+      "div",
+      {
+        onClick: () => onFocus(q.id),
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: 6,
+          marginBottom: 6,
+          cursor: "pointer",
+          flexShrink: 0
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        width: 18,
+        height: 18,
+        minWidth: 18,
+        borderRadius: "50%",
+        background: q.color,
+        color: "#1a1a1a",
+        fontSize: 9.5,
+        fontWeight: 700,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      } }, q.numeral),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        color: q.color,
+        fontSize: 13,
+        fontWeight: 600,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      } }, q.label),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.dimmer, fontSize: 11, flexShrink: 0 } }, list.length)
+    ), /* @__PURE__ */ import_react3.default.createElement("div", { style: { flex: 1, overflowY: "auto", minHeight: 0, WebkitOverflowScrolling: "touch" } }, list.length === 0 ? /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 12, padding: "6px 2px" } }, "Empty") : list.map((t) => /* @__PURE__ */ import_react3.default.createElement(
+      CompactRow,
+      {
+        key: t.id,
+        task: t,
+        tagMap,
+        quadColor: q.color,
+        onToggle,
+        onOpen
+      }
+    ))));
+  }
+  function ListQuadrant(props) {
+    const { q, tasks, collapsed, toggleGroup, onDrop, isMobile, readOnly, fill } = props;
+    const [over, setOver] = (0, import_react3.useState)(false);
+    const groups = (0, import_react3.useMemo)(() => {
+      const g = {};
+      tasks.forEach((t) => {
+        const b = bucketOf(t);
+        (g[b] = g[b] || []).push(t);
+      });
+      Object.keys(g).forEach((k) => {
+        g[k] = sortTasks(g[k]);
+      });
+      return BUCKET_ORDER.filter((b) => g[b]).map((b) => [b, g[b]]);
+    }, [tasks]);
+    return /* @__PURE__ */ import_react3.default.createElement(
+      "div",
+      {
+        onDragOver: (e) => {
+          if (!readOnly) {
+            e.preventDefault();
+            setOver(true);
+          }
+        },
+        onDragLeave: () => setOver(false),
+        onDrop: (e) => {
+          e.preventDefault();
+          setOver(false);
+          const id = e.dataTransfer.getData("text/plain");
+          if (id && !readOnly) onDrop(id, q.id);
+        },
+        style: {
+          background: C.panel,
+          border: `1px solid ${over ? q.color : C.panelEdge}`,
+          borderRadius: 10,
+          padding: "13px 11px 10px",
+          minHeight: 0,
+          height: fill ? "100%" : "auto",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+          boxSizing: "border-box"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "0 5px 10px",
+        flexShrink: 0
+      } }, /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+        width: 17,
+        height: 17,
+        borderRadius: "50%",
+        background: q.color,
+        color: "#1a1a1a",
+        fontSize: 9.5,
+        fontWeight: 700,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      } }, q.numeral), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: q.color, fontSize: 13.5, fontWeight: 600 } }, q.label), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.dimmer, fontSize: 11.5, marginLeft: "auto" } }, tasks.length)),
+      /* @__PURE__ */ import_react3.default.createElement("div", { style: { flex: 1, minHeight: 0, overflowY: "auto", WebkitOverflowScrolling: "touch" } }, groups.length === 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 12.5, padding: "14px 6px" } }, "Nothing here."), groups.map(([bucket, list]) => {
+        const key = q.id + ":" + bucket;
+        const open = !collapsed[key];
+        return /* @__PURE__ */ import_react3.default.createElement("div", { key: bucket, style: { marginBottom: 3 } }, /* @__PURE__ */ import_react3.default.createElement(
+          "button",
+          {
+            onClick: () => toggleGroup(key),
+            style: {
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              background: "none",
+              border: "none",
+              color: C.dim,
+              fontSize: 12,
+              fontWeight: 600,
+              padding: "6px 5px",
+              cursor: "pointer",
+              width: "100%"
+            }
+          },
+          /* @__PURE__ */ import_react3.default.createElement(ChevronRight, { size: 12, style: {
+            transform: open ? "rotate(90deg)" : "none",
+            transition: "transform .12s"
+          } }),
+          bucket,
+          /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.dimmer, fontWeight: 400 } }, list.length)
+        ), open && list.map((t) => /* @__PURE__ */ import_react3.default.createElement(FullRow, { key: t.id, task: t, quadColor: q.color, ...props })));
+      }))
+    );
+  }
+  function CompletedPanel({ tasks, tagMap, onRestore, onDelete, onClose, isMobile }) {
+    const [q, setQ] = (0, import_react3.useState)("");
+    const all = (0, import_react3.useMemo)(
+      () => tasks.filter((t) => t.done && !t.deletedAt).sort((a, b) => String(b.completedAt).localeCompare(String(a.completedAt))),
+      [tasks]
+    );
+    const done = (0, import_react3.useMemo)(() => {
+      const needle = q.trim().toLowerCase();
+      if (!needle) return all;
+      return all.filter((t) => (t.title + " " + (t.desc || "") + " " + (t.tags || []).join(" ")).toLowerCase().includes(needle));
+    }, [all, q]);
+    return /* @__PURE__ */ import_react3.default.createElement(Modal, { onClose, isMobile, width: 560 }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 9,
+      padding: "13px 16px",
+      borderBottom: `1px solid ${C.panelEdge}`,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(CircleCheck, { size: 16, color: C.dim }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.text, fontSize: 15, fontWeight: 600, flex: 1 } }, "Completed", " ", /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.dimmer, fontWeight: 400 } }, q.trim() ? done.length + " of " + all.length : all.length)), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: onClose,
+        "aria-label": "Close",
+        style: { background: "none", border: "none", color: C.dim, cursor: "pointer", padding: 6 }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 17 })
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { padding: "10px 14px 4px", flexShrink: 0, position: "relative" } }, /* @__PURE__ */ import_react3.default.createElement(
+      Search,
+      {
+        size: 13,
+        color: C.dimmer,
+        style: { position: "absolute", left: 24, top: 20, pointerEvents: "none" }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: q,
+        onChange: (e) => setQ(e.target.value),
+        onKeyDown: (e) => {
+          if (e.key === "Escape") setQ("");
+        },
+        placeholder: "Search completed tasks",
+        style: {
+          width: "100%",
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: C.text,
+          fontSize: 13,
+          padding: "8px 30px 8px 32px",
+          borderRadius: 7,
+          outline: "none",
+          boxSizing: "border-box"
+        }
+      }
+    ), q && /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => setQ(""),
+        "aria-label": "Clear search",
+        style: {
+          position: "absolute",
+          right: 20,
+          top: 15,
+          background: "none",
+          border: "none",
+          color: C.dimmer,
+          cursor: "pointer",
+          padding: 4
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 13 })
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { overflowY: "auto", padding: "6px 10px 14px", flex: 1 } }, done.length === 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 13, padding: "22px 8px", textAlign: "center" } }, q.trim() ? "Nothing matches that." : "Nothing completed yet."), done.map((t) => {
+      const q2 = QMAP[t.quad] || QUADRANTS[0];
+      return /* @__PURE__ */ import_react3.default.createElement(
+        "div",
+        {
+          key: t.id,
+          style: {
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            padding: "9px 8px",
+            borderRadius: 7
+          },
+          onMouseEnter: (e) => e.currentTarget.style.background = C.row,
+          onMouseLeave: (e) => e.currentTarget.style.background = "transparent"
+        },
+        /* @__PURE__ */ import_react3.default.createElement("span", { style: { width: 8, height: 8, minWidth: 8, borderRadius: 2, background: q2.color } }),
+        /* @__PURE__ */ import_react3.default.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+          fontSize: 13.5,
+          color: C.dim,
+          textDecoration: "line-through",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap"
+        } }, t.title), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6, marginTop: 2 } }, /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 11.5, color: C.dimmer } }, formatStamp(t.completedAt)), (t.tags || []).slice(0, 2).map((n) => /* @__PURE__ */ import_react3.default.createElement(TagPill, { key: n, tag: tagMap[tagKey(n)] || { name: n, color: "#4a4a4a" }, size: 10 })))),
+        /* @__PURE__ */ import_react3.default.createElement(
+          "button",
+          {
+            onClick: () => onRestore(t.id),
+            title: "Restore to its quadrant",
+            "aria-label": "Restore task",
+            style: {
+              background: "none",
+              border: "none",
+              color: C.later,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: 5,
+              fontSize: 12.5,
+              padding: 8
+            }
+          },
+          /* @__PURE__ */ import_react3.default.createElement(RotateCcw, { size: 14 }),
+          " ",
+          isMobile ? "" : "Restore"
+        ),
+        /* @__PURE__ */ import_react3.default.createElement(
+          "button",
+          {
+            onClick: () => onDelete(t.id),
+            "aria-label": "Delete task",
+            style: { background: "none", border: "none", color: C.dimmer, cursor: "pointer", padding: 8 }
+          },
+          /* @__PURE__ */ import_react3.default.createElement(Trash2, { size: 14 })
+        )
+      );
+    })), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      borderTop: `1px solid ${C.panelEdge}`,
+      padding: "9px 16px",
+      color: C.dimmer,
+      fontSize: 11.5,
+      flexShrink: 0
+    } }, "Completed tasks are kept for 2 years, then removed automatically."));
+  }
+  function SettingsPanel({
+    tags,
+    tasks,
+    conflicts,
+    onClose,
+    isMobile,
+    onAddTag,
+    onRenameTag,
+    onRecolour,
+    onDeleteTag,
+    onExportJson,
+    onExportCsv,
+    onImport,
+    onForcePurge,
+    purgeInfo,
+    cfg,
+    onDisconnect,
+    seriesCount
+  }) {
+    const [newTag, setNewTag] = (0, import_react3.useState)("");
+    const [error, setError] = (0, import_react3.useState)("");
+    const [editing, setEditing] = (0, import_react3.useState)(null);
+    const [editText, setEditText] = (0, import_react3.useState)("");
+    const [debug, setDebug] = (0, import_react3.useState)(false);
+    const fileRef = (0, import_react3.useRef)(null);
+    const submitNew = () => {
+      const r = onAddTag(newTag);
+      if (r.ok) {
+        setNewTag("");
+        setError("");
+      } else setError(r.error);
+    };
+    const submitRename = (oldName) => {
+      const r = onRenameTag(oldName, editText);
+      if (r.ok) {
+        setEditing(null);
+        setError("");
+      } else setError(r.error);
+    };
+    const counts = (0, import_react3.useMemo)(() => {
+      const m = {};
+      tasks.forEach((t) => (t.tags || []).forEach((n) => {
+        m[tagKey(n)] = (m[tagKey(n)] || 0) + 1;
+      }));
+      return m;
+    }, [tasks]);
+    const sectionLabel = { color: C.dim, fontSize: 12, fontWeight: 600, letterSpacing: 0.4 };
+    return /* @__PURE__ */ import_react3.default.createElement(Modal, { onClose, isMobile, width: 560 }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 9,
+      padding: "13px 16px",
+      borderBottom: `1px solid ${C.panelEdge}`,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(Settings2, { size: 16, color: C.dim }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.text, fontSize: 15, fontWeight: 600, flex: 1 } }, "Settings"), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: onClose,
+        "aria-label": "Close",
+        style: { background: "none", border: "none", color: C.dim, cursor: "pointer", padding: 6 }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 17 })
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { overflowY: "auto", padding: 16, flex: 1 } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { ...sectionLabel, marginBottom: 9 } }, "TAGS"), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 7, marginBottom: 6 } }, /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: newTag,
+        onChange: (e) => setNewTag(e.target.value),
+        onKeyDown: (e) => e.key === "Enter" && submitNew(),
+        placeholder: "New tag name",
+        style: {
+          flex: 1,
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: C.text,
+          fontSize: 13,
+          padding: "8px 10px",
+          borderRadius: 6,
+          outline: "none",
+          boxSizing: "border-box",
+          minWidth: 0
+        }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: submitNew,
+        style: {
+          background: C.field,
+          border: `1px solid ${C.panelEdge}`,
+          color: C.text,
+          padding: "8px 12px",
+          borderRadius: 6,
+          cursor: "pointer",
+          display: "flex",
+          alignItems: "center",
+          gap: 5,
+          fontSize: 13,
+          flexShrink: 0
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Plus, { size: 13 }),
+      " Add"
+    )), error && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      color: C.overdue,
+      fontSize: 11.5,
+      marginBottom: 8,
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 12 }), " ", error), tags.length === 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 12.5, padding: "6px 0 12px", lineHeight: 1.5 } }, "No tags yet. Add one above, or type #name when creating a task."), tags.map((t) => /* @__PURE__ */ import_react3.default.createElement("div", { key: t.name, style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 9,
+      padding: "6px 0",
+      flexWrap: "wrap"
+    } }, editing === t.name ? /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: editText,
+        autoFocus: true,
+        onChange: (e) => setEditText(e.target.value),
+        onKeyDown: (e) => {
+          if (e.key === "Enter") submitRename(t.name);
+          if (e.key === "Escape") {
+            setEditing(null);
+            setError("");
+          }
+        },
+        style: {
+          width: 140,
+          background: C.field,
+          border: `1px solid ${C.later}`,
+          color: C.text,
+          fontSize: 12.5,
+          padding: "4px 8px",
+          borderRadius: 6,
+          outline: "none"
+        }
+      }
+    ) : /* @__PURE__ */ import_react3.default.createElement("div", { style: { width: 140, display: "flex", alignItems: "center", gap: 6, minWidth: 0 } }, /* @__PURE__ */ import_react3.default.createElement(TagPill, { tag: t, size: 12, maxWidth: 104 }), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => {
+          setEditing(t.name);
+          setEditText(t.name);
+          setError("");
+        },
+        "aria-label": "Rename " + t.name,
+        style: {
+          background: "none",
+          border: "none",
+          color: C.dimmer,
+          cursor: "pointer",
+          padding: 4,
+          lineHeight: 0,
+          flexShrink: 0
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Pencil, { size: 11 })
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 3 } }, TAG_SWATCHES.map((c) => /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        key: c,
+        onClick: () => onRecolour(t.name, c),
+        "aria-label": "Set colour",
+        style: {
+          width: 15,
+          height: 15,
+          borderRadius: 4,
+          background: c,
+          cursor: "pointer",
+          border: t.color === c ? "1.5px solid #ddd" : "1.5px solid transparent"
+        }
+      }
+    ))), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.dimmer, fontSize: 11, marginLeft: "auto" } }, counts[tagKey(t.name)] || 0), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => onDeleteTag(t.name),
+        "aria-label": "Delete " + t.name,
+        style: { background: "none", border: "none", color: C.dimmer, cursor: "pointer", padding: 6 }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Trash2, { size: 13 })
+    ))), /* @__PURE__ */ import_react3.default.createElement("div", { style: { ...sectionLabel, margin: "22px 0 9px" } }, "DATA"), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onExportJson, style: {
+      background: C.field,
+      border: `1px solid ${C.panelEdge}`,
+      color: C.text,
+      fontSize: 12.5,
+      padding: "8px 12px",
+      borderRadius: 6,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(Download, { size: 13 }), " Export JSON"), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onExportCsv, style: {
+      background: C.field,
+      border: `1px solid ${C.panelEdge}`,
+      color: C.text,
+      fontSize: 12.5,
+      padding: "8px 12px",
+      borderRadius: 6,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(Download, { size: 13 }), " Completed CSV"), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: () => fileRef.current && fileRef.current.click(), style: {
+      background: C.field,
+      border: `1px solid ${C.panelEdge}`,
+      color: C.text,
+      fontSize: 12.5,
+      padding: "8px 12px",
+      borderRadius: 6,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(Upload, { size: 13 }), " Import JSON"), /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        ref: fileRef,
+        type: "file",
+        accept: "application/json,.json",
+        style: { display: "none" },
+        onChange: (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) onImport(f);
+          e.target.value = "";
+        }
+      }
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 11.5, marginTop: 9, lineHeight: 1.5 } }, "Export is the escape hatch. Keep a copy somewhere other than this browser."), /* @__PURE__ */ import_react3.default.createElement("div", { style: { ...sectionLabel, margin: "22px 0 9px" } }, "SYNC"), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dim, fontSize: 12.5, lineHeight: 1.6, marginBottom: 10 } }, cfg ? /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, "Connected to ", /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.text } }, cfg.owner, "/", cfg.repo)) : "Not connected."), cfg && /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onDisconnect, style: {
+      background: "none",
+      border: `1px solid ${C.panelEdge}`,
+      color: C.dim,
+      fontSize: 12.5,
+      padding: "8px 12px",
+      borderRadius: 6,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(LogOut, { size: 13 }), " Disconnect this device"), /* @__PURE__ */ import_react3.default.createElement(
+      "div",
+      {
+        onClick: () => setDebug(!debug),
+        style: { color: C.dimmer, fontSize: 11, marginTop: 22, cursor: "pointer", userSelect: "none" }
+      },
+      "Schema v",
+      SCHEMA_VERSION,
+      " \xB7 ",
+      tasks.length,
+      " records \xB7 ",
+      seriesCount,
+      " series \xB7 ",
+      conflicts.length,
+      " conflicts"
+    ), debug && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      marginTop: 10,
+      padding: 11,
+      background: C.panel,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 7
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dim, fontSize: 11.5, marginBottom: 9, lineHeight: 1.55 } }, "A purge right now would remove ", purgeInfo.tasks, " task", purgeInfo.tasks === 1 ? "" : "s", " and", " ", purgeInfo.conflicts, " conflict record", purgeInfo.conflicts === 1 ? "" : "s", ". Retention: completed ", COMPLETED_RETENTION_DAYS, "d \xB7 tombstones ", TOMBSTONE_RETENTION_DAYS, "d \xB7 conflicts ", CONFLICT_RETENTION_DAYS, "d."), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onForcePurge, style: {
+      background: "none",
+      border: `1px solid ${C.overdue}`,
+      color: C.overdue,
+      fontSize: 12,
+      padding: "6px 12px",
+      borderRadius: 6,
+      cursor: "pointer"
+    } }, "Run purge now"))));
+  }
+  function UndoToast({ undo, onUndo, onExpire, isMobile }) {
+    const [left, setLeft] = (0, import_react3.useState)(UNDO_WINDOW_MS);
+    (0, import_react3.useEffect)(() => {
+      if (!undo) return;
+      setLeft(UNDO_WINDOW_MS);
+      const tick = setInterval(() => {
+        const remaining = UNDO_WINDOW_MS - (Date.now() - undo.at);
+        if (remaining <= 0) {
+          clearInterval(tick);
+          onExpire();
+        } else setLeft(remaining);
+      }, 100);
+      return () => clearInterval(tick);
+    }, [undo, onExpire]);
+    if (!undo) return null;
+    const pct = Math.max(0, left / UNDO_WINDOW_MS * 100);
+    const Icon2 = undo.kind === "complete" ? Check : Trash2;
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      position: "fixed",
+      left: isMobile ? 12 : "50%",
+      right: isMobile ? 86 : "auto",
+      bottom: isMobile ? 34 : 26,
+      transform: isMobile ? "none" : "translateX(-50%)",
+      background: C.pop,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 9,
+      boxShadow: "0 8px 26px rgba(0,0,0,.55)",
+      zIndex: 120,
+      minWidth: isMobile ? 0 : 280,
+      maxWidth: isMobile ? "none" : "calc(100vw - 32px)",
+      overflow: "hidden"
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 11, padding: "10px 13px" } }, /* @__PURE__ */ import_react3.default.createElement(Icon2, { size: 14, color: C.dim, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+      flex: 1,
+      fontSize: 13,
+      color: C.text,
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap"
+    } }, undo.title), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => onUndo(undo),
+        style: {
+          background: "none",
+          border: "none",
+          color: C.later,
+          fontSize: 13,
+          fontWeight: 600,
+          cursor: "pointer",
+          padding: "4px 6px",
+          flexShrink: 0
+        }
+      },
+      "Undo"
+    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { height: 2, background: C.panelEdge } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      height: "100%",
+      width: pct + "%",
+      background: C.later,
+      transition: "width .1s linear"
+    } })));
+  }
+  function ErrorBanner({ message, onDownload, onDismiss }) {
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      background: "#4a1f1c",
+      border: `1px solid ${C.overdue}`,
+      borderRadius: 8,
+      padding: "10px 13px",
+      marginBottom: 11,
+      display: "flex",
+      alignItems: "center",
+      gap: 11,
+      flexWrap: "wrap"
+    } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 16, color: C.overdue, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: "#f3d5d2", fontSize: 12.5, flex: 1, minWidth: 170, lineHeight: 1.45 } }, message), onDownload && /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onDownload, style: {
+      background: "none",
+      border: `1px solid ${C.overdue}`,
+      color: "#f3d5d2",
+      fontSize: 12,
+      padding: "5px 11px",
+      borderRadius: 6,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      gap: 5,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(Download, { size: 12 }), " Download a copy"), onDismiss && /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: onDismiss,
+        "aria-label": "Dismiss",
+        style: {
+          background: "none",
+          border: "none",
+          color: "#f3d5d2",
+          cursor: "pointer",
+          padding: 4,
+          flexShrink: 0
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 14 })
+    ));
+  }
+  function Setup({ initial, onDone }) {
+    const [owner, setOwner] = (0, import_react3.useState)(initial && initial.owner || "");
+    const [repo, setRepo] = (0, import_react3.useState)(initial && initial.repo || "matrix-data");
+    const [token, setToken] = (0, import_react3.useState)("");
+    const [busy, setBusy] = (0, import_react3.useState)(false);
+    const [error, setError] = (0, import_react3.useState)("");
+    const connect = async () => {
+      setBusy(true);
+      setError("");
+      const cfg = { owner: owner.trim(), repo: repo.trim(), token: token.trim(), branch: "main" };
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        setError("All three fields are needed.");
+        setBusy(false);
+        return;
+      }
+      const r = await verify(cfg);
+      setBusy(false);
+      if (!r.ok) {
+        setError(r.message);
+        return;
+      }
+      await saveConfig(cfg);
+      onDone(cfg);
+    };
+    const label = { color: C.dim, fontSize: 12, display: "block", marginBottom: 5 };
+    const input = {
+      width: "100%",
+      background: C.field,
+      border: `1px solid ${C.panelEdge}`,
+      color: C.text,
+      fontSize: 14,
+      padding: "10px 12px",
+      borderRadius: 7,
+      outline: "none",
+      boxSizing: "border-box",
+      marginBottom: 14
+    };
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      background: C.bg,
+      minHeight: "100vh",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: 20,
+      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { width: "100%", maxWidth: 420 } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 10, marginBottom: 6 } }, /* @__PURE__ */ import_react3.default.createElement(KeyRound, { size: 20, color: C.later }), /* @__PURE__ */ import_react3.default.createElement("h1", { style: { color: C.text, fontSize: 20, fontWeight: 600, margin: 0 } }, "Connect your data")), /* @__PURE__ */ import_react3.default.createElement("p", { style: { color: C.dim, fontSize: 13, lineHeight: 1.55, marginTop: 0, marginBottom: 20 } }, "Your tasks live in a private GitHub repository. These details stay in this browser and are never sent anywhere except GitHub."), /* @__PURE__ */ import_react3.default.createElement("label", { style: label }, "GitHub username"), /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: owner,
+        onChange: (e) => setOwner(e.target.value),
+        placeholder: "your-username",
+        autoCapitalize: "off",
+        autoCorrect: "off",
+        style: input
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement("label", { style: label }, "Private repository name"), /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: repo,
+        onChange: (e) => setRepo(e.target.value),
+        placeholder: "matrix-data",
+        autoCapitalize: "off",
+        autoCorrect: "off",
+        style: input
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement("label", { style: label }, "Access token"), /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: token,
+        onChange: (e) => setToken(e.target.value),
+        onKeyDown: (e) => e.key === "Enter" && connect(),
+        placeholder: "github_pat_...",
+        type: "password",
+        autoCapitalize: "off",
+        autoCorrect: "off",
+        spellCheck: false,
+        style: input
+      }
+    ), error && /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 14 } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 14, color: C.overdue, style: { flexShrink: 0, marginTop: 2 } }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.overdue, fontSize: 12.5, lineHeight: 1.5 } }, error)), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: connect, disabled: busy, style: {
+      width: "100%",
+      background: busy ? C.field : "#3a6ea5",
+      border: "none",
+      color: "#fff",
+      fontSize: 15,
+      fontWeight: 600,
+      padding: "12px",
+      borderRadius: 8,
+      cursor: busy ? "default" : "pointer"
+    } }, busy ? "Checking\u2026" : "Connect"), /* @__PURE__ */ import_react3.default.createElement("p", { style: { color: C.dimmer, fontSize: 11.5, lineHeight: 1.55, marginTop: 16 } }, "The token needs Contents read and write access on this one repository, and nothing else. You can revoke it at any time in GitHub settings.")));
+  }
+  function App() {
+    const [state, setState] = (0, import_react3.useState)(EMPTY);
+    const [ready, setReady] = (0, import_react3.useState)(false);
+    const [readOnly, setReadOnly] = (0, import_react3.useState)(false);
+    const [cfg, setCfg] = (0, import_react3.useState)(null);
+    const [needsSetup, setNeedsSetup] = (0, import_react3.useState)(false);
+    const [syncing, setSyncing] = (0, import_react3.useState)(false);
+    const [remoteError, setRemoteError] = (0, import_react3.useState)(null);
+    const [incoming, setIncoming] = (0, import_react3.useState)(null);
+    const [lastSync, setLastSync] = (0, import_react3.useState)(null);
+    const [pending, setPending] = (0, import_react3.useState)(false);
+    const [clockTick, setClockTick] = (0, import_react3.useState)(0);
+    const [collapsed, setCollapsed] = (0, import_react3.useState)({});
+    const [activeTags, setActiveTags] = (0, import_react3.useState)([]);
+    const [filterMode, setFilterMode] = (0, import_react3.useState)("or");
+    const [query, setQuery] = (0, import_react3.useState)("");
+    const [searchOpen, setSearchOpen] = (0, import_react3.useState)(false);
+    const [focusQuad, setFocusQuad] = (0, import_react3.useState)(null);
+    const [isMobile, setIsMobile] = (0, import_react3.useState)(false);
+    const [detailId, setDetailId] = (0, import_react3.useState)(null);
+    const [adding, setAdding] = (0, import_react3.useState)(false);
+    const [showCompleted, setShowCompleted] = (0, import_react3.useState)(false);
+    const [showSettings, setShowSettings] = (0, import_react3.useState)(false);
+    const [undo, setUndo] = (0, import_react3.useState)(null);
+    const [confirm, setConfirm] = (0, import_react3.useState)(null);
+    const [saveError, setSaveError] = (0, import_react3.useState)(null);
+    const [draft, setDraft] = (0, import_react3.useState)("");
+    const [draftQuad, setDraftQuad] = (0, import_react3.useState)("q1");
+    const [draftDue, setDraftDue] = (0, import_react3.useState)("");
+    const [draftRepeat, setDraftRepeat] = (0, import_react3.useState)(null);
+    const [sugIndex, setSugIndex] = (0, import_react3.useState)(0);
+    const dayStamp = useDayTick();
+    const stateRef = (0, import_react3.useRef)(state);
+    const saveTimer = (0, import_react3.useRef)(null);
+    const pushTimer = (0, import_react3.useRef)(null);
+    const bootstrapped = (0, import_react3.useRef)(false);
+    const addRef = (0, import_react3.useRef)(null);
+    const shaRef = (0, import_react3.useRef)(null);
+    const cfgRef = (0, import_react3.useRef)(null);
+    const dirtyRef = (0, import_react3.useRef)(false);
+    const inFlight = (0, import_react3.useRef)(false);
+    const failingSince = (0, import_react3.useRef)(null);
+    (0, import_react3.useEffect)(() => {
+      cfgRef.current = cfg;
+    }, [cfg]);
+    (0, import_react3.useEffect)(() => {
+      stateRef.current = state;
+    }, [state]);
+    (0, import_react3.useEffect)(() => {
+      const check = () => setIsMobile(window.innerWidth < 820);
+      check();
+      window.addEventListener("resize", check);
+      return () => window.removeEventListener("resize", check);
+    }, []);
+    const normalise = (d) => ({
+      version: SCHEMA_VERSION,
+      tags: d.tags || [],
+      series: d.series || [],
+      conflicts: d.conflicts || [],
+      tasks: (d.tasks || []).map((t) => ({ desc: "", updatedAt: nowUTC(), ...t }))
+    });
+    (0, import_react3.useEffect)(() => {
+      (async () => {
+        const local = await loadLocal();
+        if (!local.ok) setSaveError(local.error);
+        if (local.data) {
+          if ((local.data.version || 1) > SCHEMA_VERSION) {
+            setState({ ...EMPTY, ...local.data });
+            setReadOnly(true);
+          } else {
+            setState(reconcile(EMPTY, normalise(local.data)));
+          }
+        }
+        const saved = await loadConfig();
+        if (saved && saved.token) {
+          setCfg(saved);
+        } else {
+          setNeedsSetup(true);
+        }
+        setReady(true);
+      })();
+    }, []);
+    const flush = (0, import_react3.useCallback)(async () => {
+      clearTimeout(saveTimer.current);
+      if (readOnly) return;
+      const r = await saveLocal(stateRef.current);
+      setSaveError(r.ok ? null : r.error || "unknown storage error");
+    }, [readOnly]);
+    const scheduleSave = (0, import_react3.useCallback)((immediate) => {
+      clearTimeout(saveTimer.current);
+      if (immediate) {
+        flush();
+        return;
+      }
+      saveTimer.current = setTimeout(flush, LOCAL_SAVE_DEBOUNCE_MS);
+    }, [flush]);
+    (0, import_react3.useEffect)(() => {
+      if (!ready) return;
+      if (!bootstrapped.current) {
+        bootstrapped.current = true;
+        return;
+      }
+      scheduleSave(false);
+    }, [state, ready, scheduleSave]);
+    (0, import_react3.useEffect)(() => {
+      const onHide = () => {
+        if (document.visibilityState === "hidden") flush();
+      };
+      document.addEventListener("visibilitychange", onHide);
+      window.addEventListener("pagehide", flush);
+      return () => {
+        document.removeEventListener("visibilitychange", onHide);
+        window.removeEventListener("pagehide", flush);
+      };
+    }, [flush]);
+    const editing = !!(detailId || adding || confirm || showSettings);
+    const editingRef = (0, import_react3.useRef)(editing);
+    (0, import_react3.useEffect)(() => {
+      editingRef.current = editing;
+    }, [editing]);
+    const noteFailure = (r) => {
+      if (r.kind === "auth" || r.kind === "missing" || r.kind === "corrupt") {
+        setRemoteError({ hard: true, message: r.message });
+        failingSince.current = null;
+        return;
+      }
+      if (!failingSince.current) failingSince.current = Date.now();
+      setRemoteError({
+        hard: Date.now() - failingSince.current > 12e4,
+        message: r.message
+      });
+    };
+    const clearFailure = () => {
+      failingSince.current = null;
+      setRemoteError(null);
+    };
+    const pull = (0, import_react3.useCallback)(async (opts) => {
+      const c = cfgRef.current;
+      if (!c || readOnly) return;
+      setSyncing(true);
+      const r = await fetchRemote(c);
+      setSyncing(false);
+      if (!r.ok) {
+        noteFailure(r);
+        return;
+      }
+      clearFailure();
+      shaRef.current = r.sha;
+      setLastSync(Date.now());
+      if (!r.data) {
+        dirtyRef.current = true;
+        return;
+      }
+      if ((r.data.version || 1) > SCHEMA_VERSION) {
+        setReadOnly(true);
+        return;
+      }
+      const merged = reconcile(stateRef.current, normalise(r.data));
+      const changed = JSON.stringify(merged) !== JSON.stringify(stateRef.current);
+      if (!changed) return;
+      if (editingRef.current && !(opts && opts.force)) {
+        setIncoming(merged);
+        return;
+      }
+      setState(merged);
+      setIncoming(null);
+      dirtyRef.current = true;
+      scheduleSave(true);
+    }, [readOnly, scheduleSave]);
+    const push = (0, import_react3.useCallback)(async () => {
+      const c = cfgRef.current;
+      if (!c || readOnly || inFlight.current || !dirtyRef.current) return;
+      inFlight.current = true;
+      setSyncing(true);
+      let r = await pushRemote(c, stateRef.current, shaRef.current, "Update tasks");
+      if (!r.ok && r.kind === "conflict") {
+        const latest = await fetchRemote(c);
+        if (latest.ok && latest.data) {
+          const merged = reconcile(stateRef.current, normalise(latest.data));
+          setState(merged);
+          stateRef.current = merged;
+          shaRef.current = latest.sha;
+          await saveLocal(merged);
+          r = await pushRemote(c, merged, latest.sha, "Update tasks (merged)");
+        }
+      }
+      inFlight.current = false;
+      setSyncing(false);
+      if (!r.ok) {
+        noteFailure(r);
+        return;
+      }
+      clearFailure();
+      shaRef.current = r.sha;
+      dirtyRef.current = false;
+      setPending(false);
+      setLastSync(Date.now());
+    }, [readOnly]);
+    const markDirty = (0, import_react3.useCallback)((immediate) => {
+      dirtyRef.current = true;
+      setPending(true);
+      clearTimeout(pushTimer.current);
+      pushTimer.current = setTimeout(push, immediate ? 400 : REMOTE_PUSH_IDLE_MS);
+    }, [push]);
+    (0, import_react3.useEffect)(() => {
+      const id = setInterval(() => setClockTick((n) => n + 1), 2e4);
+      return () => clearInterval(id);
+    }, []);
+    (0, import_react3.useEffect)(() => {
+      if (!ready) return;
+      setState((st) => {
+        const next = generateDue(st, todayFloating(), nowUTC());
+        if (next === st) return st;
+        scheduleSave(true);
+        markDirty(true);
+        return next;
+      });
+    }, [dayStamp, ready]);
+    (0, import_react3.useEffect)(() => {
+      if (cfg && ready) pull();
+    }, [cfg, ready, pull]);
+    (0, import_react3.useEffect)(() => {
+      if (!cfg) return;
+      const tick = () => {
+        if (document.visibilityState === "visible") pull();
+      };
+      const id = setInterval(tick, REMOTE_POLL_MS);
+      return () => clearInterval(id);
+    }, [cfg, pull]);
+    (0, import_react3.useEffect)(() => {
+      const onHide = () => {
+        if (document.visibilityState === "hidden") push();
+      };
+      const onShow = () => {
+        if (document.visibilityState === "visible") pull();
+      };
+      document.addEventListener("visibilitychange", onHide);
+      document.addEventListener("visibilitychange", onShow);
+      window.addEventListener("pagehide", push);
+      return () => {
+        document.removeEventListener("visibilitychange", onHide);
+        document.removeEventListener("visibilitychange", onShow);
+        window.removeEventListener("pagehide", push);
+      };
+    }, [push, pull]);
+    const acceptIncoming = () => {
+      if (!incoming) return;
+      setState(incoming);
+      setIncoming(null);
+      scheduleSave(true);
+    };
+    const disconnect = async () => {
+      await clearConfig();
+      setCfg(null);
+      setNeedsSetup(true);
+    };
+    const tasks = state.tasks;
+    const tags = (0, import_react3.useMemo)(() => state.tags.filter((t) => !t.deletedAt), [state.tags]);
+    const tagMap = (0, import_react3.useMemo)(
+      () => Object.fromEntries(tags.map((t) => [tagKey(t.name), t])),
+      [tags]
+    );
+    const visible = (0, import_react3.useMemo)(() => {
+      const q = query.trim().toLowerCase();
+      const wanted = activeTags.map(tagKey);
+      return tasks.filter((t) => {
+        if (t.deletedAt || t.done) return false;
+        if (wanted.length) {
+          const has = (t.tags || []).map(tagKey);
+          const match = filterMode === "and" ? wanted.every((x) => has.includes(x)) : wanted.some((x) => has.includes(x));
+          if (!match) return false;
+        }
+        if (q && !(t.title + " " + (t.desc || "")).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }, [tasks, activeTags, filterMode, query]);
+    const { suggestions, invalid } = useTagAutocomplete(draft, tags);
+    const marker = useDateMarker(draft, setDraftDue);
+    (0, import_react3.useEffect)(() => setSugIndex(0), [suggestions.length]);
+    const draftTags = (0, import_react3.useMemo)(
+      () => (draft.match(/#([\w-]+)/g) || []).map((s) => s.slice(1)),
+      [draft]
+    );
+    const mutate = (fn, immediate) => {
+      setState((s) => fn(s));
+      scheduleSave(immediate);
+      markDirty(immediate);
+    };
+    const overTasks = (fn) => (s) => ({ ...s, tasks: fn(s.tasks) });
+    const patch = (id, fields, immediate) => mutate(overTasks((ts) => ts.map((t) => t.id === id ? { ...t, ...fields, updatedAt: nowUTC() } : t)), immediate);
+    const move = (id, quad) => patch(id, { quad }, true);
+    const rename = (id, title) => patch(id, { title }, true);
+    const toggle = (id) => {
+      const t = tasks.find((x) => x.id === id);
+      if (!t) return;
+      const finishing = !t.done;
+      patch(id, { done: finishing, completedAt: finishing ? nowUTC() : null }, true);
+      setUndo(finishing ? { kind: "complete", id, title: t.title, at: Date.now() } : null);
+    };
+    const restore = (id) => {
+      patch(id, { done: false, completedAt: null }, true);
+      setUndo(null);
+    };
+    const doDelete = (id) => {
+      const snapshot = tasks.find((x) => x.id === id);
+      if (!snapshot) return;
+      mutate(overTasks((ts) => ts.map((t) => t.id === id ? { id: t.id, deletedAt: nowUTC(), updatedAt: nowUTC() } : t)), true);
+      setUndo({ kind: "delete", id, title: snapshot.title, at: Date.now(), snapshot });
+      setDetailId(null);
+    };
+    const requestDelete = (id) => {
+      const t = tasks.find((x) => x.id === id);
+      if (!t) return;
+      setConfirm({
+        title: "Delete this task?",
+        message: `"${t.title}" will be removed. You'll have ten seconds to undo.`,
+        confirmLabel: "Delete",
+        run: () => doDelete(id)
+      });
+    };
+    const runUndo = (u) => {
+      if (u.kind === "delete") {
+        mutate(overTasks((ts) => ts.map((t) => t.id === u.id ? { ...u.snapshot, updatedAt: nowUTC() } : t)), true);
+      } else if (u.kind === "tag") {
+        mutate((s) => ({ ...s, tags: u.snapshot.tags, tasks: u.snapshot.tasks }), true);
+      } else {
+        restore(u.id);
+      }
+      setUndo(null);
+    };
+    const toggleGroup = (k) => setCollapsed((p) => ({ ...p, [k]: !p[k] }));
+    const endSeries = (id) => {
+      const found = (state.series || []).find((r) => r.id === id);
+      setConfirm({
+        title: "Stop this from repeating?",
+        message: found ? `No new occurrences will be created after this. Tasks already on the board stay where they are.` : "No new occurrences will be created.",
+        confirmLabel: "End series",
+        run: () => mutate((st) => ({
+          ...st,
+          series: (st.series || []).map((r) => r.id === id ? { ...r, deletedAt: nowUTC(), updatedAt: nowUTC() } : r)
+        }), true)
+      });
+    };
+    const validateTag = (name, exceptKey) => {
+      const n = String(name || "").trim().replace(/^#/, "");
+      if (!n) return { ok: false, error: "Tag name can't be empty." };
+      if (!TAG_PATTERN.test(n)) return { ok: false, error: "Letters, numbers and hyphens only." };
+      const clash = tags.find((t) => !t.deletedAt && tagKey(t.name) === tagKey(n) && tagKey(t.name) !== exceptKey);
+      if (clash) return { ok: false, error: `"${clash.name}" already exists.` };
+      return { ok: true, name: n };
+    };
+    const addTag = (name) => {
+      const v = validateTag(name);
+      if (!v.ok) return v;
+      mutate((s) => {
+        const buried = s.tags.find((t) => t.deletedAt && tagKey(t.name) === tagKey(v.name));
+        if (buried) {
+          return {
+            ...s,
+            tags: s.tags.map((t) => t === buried ? { name: v.name, color: t.color, updatedAt: nowUTC() } : t)
+          };
+        }
+        return {
+          ...s,
+          tags: [...s.tags, {
+            name: v.name,
+            color: TAG_SWATCHES[s.tags.length % TAG_SWATCHES.length],
+            updatedAt: nowUTC()
+          }]
+        };
+      }, true);
+      return { ok: true };
+    };
+    const renameTag = (oldName, next) => {
+      const v = validateTag(next, tagKey(oldName));
+      if (!v.ok) return v;
+      if (v.name === oldName) return { ok: true };
+      mutate((s) => ({
+        ...s,
+        tags: s.tags.map((t) => t.name === oldName ? { ...t, name: v.name, updatedAt: nowUTC() } : t),
+        tasks: s.tasks.map((t) => t.tags ? { ...t, tags: t.tags.map((x) => tagKey(x) === tagKey(oldName) ? v.name : x) } : t)
+      }), true);
+      setActiveTags((p) => p.map((x) => tagKey(x) === tagKey(oldName) ? v.name : x));
+      return { ok: true };
+    };
+    const recolour = (name, color) => mutate((s) => ({ ...s, tags: s.tags.map((t) => t.name === name ? { ...t, color, updatedAt: nowUTC() } : t) }), true);
+    const requestDeleteTag = (name) => {
+      const n = tasks.filter((t) => !t.deletedAt && (t.tags || []).some((x) => tagKey(x) === tagKey(name))).length;
+      const snapshot = { tags: state.tags, tasks: state.tasks };
+      setConfirm({
+        title: `Delete the "${name}" tag?`,
+        message: n === 0 ? "No tasks are using it." : `${n} task${n === 1 ? "" : "s"} will lose this tag. You'll have ten seconds to undo.`,
+        confirmLabel: "Delete tag",
+        run: () => {
+          mutate((s) => ({
+            ...s,
+            tags: s.tags.map((t) => tagKey(t.name) === tagKey(name) ? { name: t.name, color: t.color, deletedAt: nowUTC(), updatedAt: nowUTC() } : t),
+            tasks: s.tasks.map((t) => t.tags ? {
+              ...t,
+              tags: t.tags.filter((x) => tagKey(x) !== tagKey(name)),
+              updatedAt: (t.tags || []).some((x) => tagKey(x) === tagKey(name)) ? nowUTC() : t.updatedAt
+            } : t)
+          }), true);
+          setActiveTags((p) => p.filter((x) => tagKey(x) !== tagKey(name)));
+          setUndo({ kind: "tag", title: `Tag "${name}" deleted`, at: Date.now(), snapshot });
+        }
+      });
+    };
+    const createTask = (raw, due, quad, repeat) => {
+      const s = (raw || "").trim();
+      if (!s) return false;
+      const found = [];
+      const marked = extractDateMarker(s);
+      const title = String(marked.date ? marked.rest : s).replace(/#([\w-]+)/g, (_, n) => {
+        found.push(n);
+        return "";
+      }).replace(/\s+/g, " ").trim();
+      if (!title) return false;
+      if (!due && marked.date) due = marked.date;
+      const canonical = found.map((n) => tagMap[tagKey(n)] ? tagMap[tagKey(n)].name : n);
+      const fresh = [];
+      canonical.forEach((n) => {
+        if (!tagMap[tagKey(n)] && !fresh.some((f) => tagKey(f) === tagKey(n))) fresh.push(n);
+      });
+      const stamp2 = nowUTC();
+      const withTags = (st) => [...st.tags, ...fresh.map((n, i) => ({
+        name: n,
+        color: TAG_SWATCHES[(st.tags.length + i) % TAG_SWATCHES.length],
+        updatedAt: stamp2
+      }))];
+      if (repeat && repeat.freq) {
+        const start = due || todayFloating();
+        const series = {
+          id: uid(),
+          title,
+          quad,
+          tags: canonical,
+          desc: "",
+          freq: repeat.freq,
+          start,
+          until: repeat.until || null,
+          nextIndex: 0,
+          updatedAt: stamp2
+        };
+        mutate((st) => generateDue(
+          { ...st, tags: withTags(st), series: [...st.series || [], series] },
+          todayFloating(),
+          stamp2
+        ), true);
+        return true;
+      }
+      mutate((st) => ({
+        ...st,
+        tags: withTags(st),
+        tasks: [...st.tasks, {
+          id: uid(),
+          title,
+          quad,
+          tags: canonical,
+          due: due || null,
+          desc: "",
+          done: false,
+          completedAt: null,
+          updatedAt: stamp2
+        }]
+      }), true);
+      return true;
+    };
+    const addFromBar = () => {
+      if (createTask(draft, draftDue, draftQuad, draftRepeat)) {
+        setDraft("");
+        setDraftDue("");
+        setDraftRepeat(null);
+      }
+    };
+    const acceptSuggestion = (tag) => {
+      setDraft((d) => d.replace(/#([\w-]*)$/, "#" + tag.name + " "));
+      if (addRef.current) addRef.current.focus();
+    };
+    const stamp = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+    const exportJson = () => download(`matrix-${stamp}.json`, JSON.stringify(stateRef.current, null, 2), "application/json");
+    const exportCsv = () => download(`matrix-completed-${stamp}.csv`, exportCompletedCsv(tasks), "text/csv");
+    const importJson = (file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        let parsed;
+        try {
+          parsed = JSON.parse(String(reader.result));
+        } catch (e) {
+          setSaveError("that file isn't valid JSON");
+          return;
+        }
+        if (!parsed || !Array.isArray(parsed.tasks)) {
+          setSaveError("that file doesn't look like a matrix export");
+          return;
+        }
+        if ((parsed.version || 1) > SCHEMA_VERSION) {
+          setSaveError("that file was written by a newer version of the app");
+          return;
+        }
+        setConfirm({
+          title: "Replace everything?",
+          message: `This replaces your ${tasks.length} current record${tasks.length === 1 ? "" : "s"} with ${parsed.tasks.length} from the file. Export first if you want a copy.`,
+          confirmLabel: "Replace",
+          run: () => {
+            setState(reconcile(EMPTY, normalise(parsed)));
+            scheduleSave(true);
+            setShowSettings(false);
+          }
+        });
+      };
+      reader.onerror = () => setSaveError("couldn't read that file");
+      reader.readAsText(file);
+    };
+    const forcePurge = () => mutate((s) => purge(s), true);
+    const detail = tasks.find((t) => t.id === detailId && !t.deletedAt) || null;
+    const purgeInfo = (0, import_react3.useMemo)(() => purgePreview(state), [state]);
+    const btn = {
+      background: C.field,
+      border: `1px solid ${C.panelEdge}`,
+      color: C.dim,
+      fontSize: 12,
+      padding: "7px 11px",
+      borderRadius: 6,
+      cursor: "pointer",
+      display: "flex",
+      alignItems: "center",
+      gap: 5
+    };
+    const field = {
+      background: C.field,
+      border: `1px solid ${C.panelEdge}`,
+      color: C.text,
+      fontSize: 13,
+      padding: "9px 11px",
+      borderRadius: 6,
+      outline: "none"
+    };
+    const iconBtn = {
+      background: C.field,
+      border: "none",
+      color: C.dim,
+      borderRadius: "50%",
+      width: 36,
+      height: 36,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      cursor: "pointer",
+      position: "relative",
+      flexShrink: 0
+    };
+    const focused = focusQuad ? QMAP[focusQuad] : null;
+    if (ready && needsSetup && !cfg) {
+      return /* @__PURE__ */ import_react3.default.createElement(Setup, { initial: cfg, onDone: (c) => {
+        setCfg(c);
+        setNeedsSetup(false);
+      } });
+    }
+    const banners = /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, readOnly && /* @__PURE__ */ import_react3.default.createElement(ErrorBanner, { message: "This data was written by a newer version of the app. Editing is disabled \u2014 refresh the page to update." }), saveError && /* @__PURE__ */ import_react3.default.createElement(
+      ErrorBanner,
+      {
+        message: `Couldn't save your changes (${saveError}). Anything you do now may be lost when this tab closes.`,
+        onDownload: exportJson,
+        onDismiss: () => setSaveError(null)
+      }
+    ), remoteError && remoteError.hard && /* @__PURE__ */ import_react3.default.createElement(
+      ErrorBanner,
+      {
+        message: `Not syncing with GitHub \u2014 ${remoteError.message}. Your changes are saved on this device only.`,
+        onDismiss: () => setRemoteError(null)
+      }
+    ), incoming && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      background: "#1c3348",
+      border: `1px solid ${C.later}`,
+      borderRadius: 8,
+      padding: "9px 13px",
+      marginBottom: 11,
+      display: "flex",
+      alignItems: "center",
+      gap: 11,
+      flexWrap: "wrap"
+    } }, /* @__PURE__ */ import_react3.default.createElement(RefreshCw, { size: 15, color: C.later, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: "#cfe4f5", fontSize: 12.5, flex: 1, minWidth: 150 } }, "Changes from another device are ready."), /* @__PURE__ */ import_react3.default.createElement("button", { onClick: acceptIncoming, style: {
+      background: C.later,
+      border: "none",
+      color: "#fff",
+      fontSize: 12,
+      fontWeight: 600,
+      padding: "6px 13px",
+      borderRadius: 6,
+      cursor: "pointer"
+    } }, "Apply")));
+    const filterBar = /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      gap: 6,
+      flexWrap: isMobile ? "nowrap" : "wrap",
+      overflowX: isMobile ? "auto" : "visible",
+      paddingBottom: isMobile ? 3 : 0
+    } }, /* @__PURE__ */ import_react3.default.createElement(Filter, { size: 12, color: C.dimmer, style: { flexShrink: 0 } }), tags.map((t) => {
+      const on = activeTags.includes(t.name);
+      return /* @__PURE__ */ import_react3.default.createElement(
+        TagPill,
+        {
+          key: t.name,
+          tag: t,
+          active: on,
+          dim: activeTags.length > 0 && !on,
+          onClick: () => setActiveTags((p) => on ? p.filter((x) => x !== t.name) : [...p, t.name])
+        }
+      );
+    }), activeTags.length > 1 && /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => setFilterMode((m) => m === "or" ? "and" : "or"),
+        title: filterMode === "or" ? "Matching any selected tag" : "Matching every selected tag",
+        style: {
+          ...btn,
+          padding: "2px 9px",
+          fontSize: 11,
+          flexShrink: 0,
+          color: C.later,
+          borderColor: C.later
+        }
+      },
+      filterMode === "or" ? "ANY" : "ALL"
+    ), activeTags.length > 0 && /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => setActiveTags([]),
+        "aria-label": "Clear filters",
+        style: { ...btn, padding: "3px 8px", flexShrink: 0 }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 11 })
+    ));
+    const searchControl = searchOpen ? /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 6, flex: isMobile ? 1 : "0 1 260px" } }, /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        value: query,
+        autoFocus: true,
+        onChange: (e) => setQuery(e.target.value),
+        onKeyDown: (e) => {
+          if (e.key === "Escape") {
+            setQuery("");
+            setSearchOpen(false);
+          }
+        },
+        placeholder: "Search titles and descriptions",
+        style: { ...field, flex: 1, minWidth: 0, fontSize: 13, padding: "7px 10px" }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => {
+          setQuery("");
+          setSearchOpen(false);
+        },
+        "aria-label": "Close search",
+        style: { ...iconBtn, width: 30, height: 30 }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(X, { size: 14 })
+    )) : /* @__PURE__ */ import_react3.default.createElement("button", { onClick: () => setSearchOpen(true), "aria-label": "Search", style: iconBtn }, /* @__PURE__ */ import_react3.default.createElement(Search, { size: 15 }), query && /* @__PURE__ */ import_react3.default.createElement("span", { style: {
+      position: "absolute",
+      top: 4,
+      right: 4,
+      width: 6,
+      height: 6,
+      borderRadius: "50%",
+      background: C.later
+    } }));
+    const syncLine = (() => {
+      let text, colour;
+      if (!cfg) {
+        text = "Not connected";
+        colour = C.dimmer;
+      } else if (syncing) {
+        text = "Syncing\u2026";
+        colour = C.later;
+      } else if (remoteError) {
+        text = "Not synced \u2014 " + remoteError.message;
+        colour = remoteError.hard ? C.overdue : C.soon;
+      } else if (pending) {
+        text = "Not saved yet\u2026";
+        colour = C.soon;
+      } else {
+        text = "Synced " + timeAgo(lastSync);
+        colour = C.dimmer;
+      }
+      return /* @__PURE__ */ import_react3.default.createElement(
+        "span",
+        {
+          onClick: () => pull({ force: true }),
+          title: "Tap to sync now",
+          style: {
+            color: colour,
+            fontSize: 11.5,
+            cursor: "pointer",
+            whiteSpace: "nowrap",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5
+          }
+        },
+        pending && !syncing ? /* @__PURE__ */ import_react3.default.createElement(Cloud, { size: 11 }) : syncing ? /* @__PURE__ */ import_react3.default.createElement(RefreshCw, { size: 11 }) : null,
+        text
+      );
+    })();
+    const syncBtn = /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => pull({ force: true }),
+        style: iconBtn,
+        title: remoteError ? remoteError.message : lastSync ? "Last synced " + new Date(lastSync).toLocaleTimeString() : "Not synced yet",
+        "aria-label": "Sync now"
+      },
+      syncing ? /* @__PURE__ */ import_react3.default.createElement(RefreshCw, { size: 15, color: C.later }) : remoteError ? /* @__PURE__ */ import_react3.default.createElement(CloudOff, { size: 15, color: remoteError.hard ? C.overdue : C.soon }) : /* @__PURE__ */ import_react3.default.createElement(Cloud, { size: 15 })
+    );
+    const completedBtn = /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: () => setShowCompleted(true),
+        "aria-label": "Completed tasks",
+        title: "Completed tasks",
+        style: iconBtn
+      },
+      /* @__PURE__ */ import_react3.default.createElement(CircleCheck, { size: 15 })
+    );
+    const overlays = /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, detail && /* @__PURE__ */ import_react3.default.createElement(
+      DetailPanel,
+      {
+        task: detail,
+        tags,
+        tagMap,
+        isMobile,
+        readOnly,
+        onClose: () => setDetailId(null),
+        onPatch: patch,
+        onDelete: requestDelete,
+        onToggle: toggle,
+        series: detail.seriesId ? (state.series || []).find((r) => r.id === detail.seriesId && !r.deletedAt) : null,
+        onEndSeries: endSeries
+      }
+    ), showCompleted && /* @__PURE__ */ import_react3.default.createElement(
+      CompletedPanel,
+      {
+        tasks,
+        tagMap,
+        isMobile,
+        onRestore: restore,
+        onDelete: requestDelete,
+        onClose: () => setShowCompleted(false)
+      }
+    ), showSettings && /* @__PURE__ */ import_react3.default.createElement(
+      SettingsPanel,
+      {
+        tags,
+        tasks,
+        conflicts: state.conflicts || [],
+        isMobile,
+        onClose: () => setShowSettings(false),
+        onAddTag: addTag,
+        onRenameTag: renameTag,
+        onRecolour: recolour,
+        onDeleteTag: requestDeleteTag,
+        onExportJson: exportJson,
+        onExportCsv: exportCsv,
+        onImport: importJson,
+        onForcePurge: forcePurge,
+        purgeInfo,
+        cfg,
+        onDisconnect: disconnect,
+        seriesCount: (state.series || []).filter((r) => !r.deletedAt).length
+      }
+    ), adding && /* @__PURE__ */ import_react3.default.createElement(
+      AddSheet,
+      {
+        tags,
+        tagMap,
+        defaultQuad: focusQuad || "q1",
+        isMobile,
+        onClose: () => setAdding(false),
+        onAdd: createTask
+      }
+    ), confirm && /* @__PURE__ */ import_react3.default.createElement(
+      ConfirmDialog,
+      {
+        title: confirm.title,
+        message: confirm.message,
+        confirmLabel: confirm.confirmLabel,
+        isMobile,
+        onCancel: () => setConfirm(null),
+        onConfirm: () => {
+          confirm.run();
+          setConfirm(null);
+        }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(UndoToast, { undo, onUndo: runUndo, onExpire: () => setUndo(null), isMobile }));
+    if (isMobile) {
+      return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        background: C.bg,
+        height: "100dvh",
+        display: "flex",
+        flexDirection: "column",
+        padding: 10,
+        boxSizing: "border-box",
+        overflow: "hidden",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        display: "flex",
+        alignItems: "center",
+        gap: 7,
+        paddingBottom: 10,
+        flexShrink: 0
+      } }, focused && !searchOpen && /* @__PURE__ */ import_react3.default.createElement(
+        "button",
+        {
+          onClick: () => setFocusQuad(null),
+          "aria-label": "Back to grid",
+          style: { ...iconBtn, background: "none" }
+        },
+        /* @__PURE__ */ import_react3.default.createElement(ArrowLeft, { size: 19 })
+      ), !searchOpen && /* @__PURE__ */ import_react3.default.createElement("h1", { style: {
+        color: C.text,
+        fontSize: 17,
+        fontWeight: 600,
+        margin: 0,
+        flex: 1,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        whiteSpace: "nowrap"
+      } }, focused ? focused.label : "Eisenhower Matrix"), searchControl, !searchOpen && syncBtn, !searchOpen && completedBtn, !searchOpen && /* @__PURE__ */ import_react3.default.createElement("button", { onClick: () => setShowSettings(true), "aria-label": "Settings", style: iconBtn }, /* @__PURE__ */ import_react3.default.createElement(Settings2, { size: 15 }))), /* @__PURE__ */ import_react3.default.createElement("div", { style: { flexShrink: 0 } }, banners), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        flexShrink: 0,
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        paddingBottom: 9,
+        minWidth: 0
+      } }, tags.length > 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { flex: 1, minWidth: 0 } }, filterBar), /* @__PURE__ */ import_react3.default.createElement("div", { style: { flexShrink: 0, marginLeft: tags.length ? 0 : "auto" } }, syncLine)), focused ? /* @__PURE__ */ import_react3.default.createElement("div", { style: { flex: 1, minHeight: 0, display: "flex" } }, /* @__PURE__ */ import_react3.default.createElement(
+        ListQuadrant,
+        {
+          q: focused,
+          tasks: visible.filter((t) => t.quad === focused.id),
+          tags,
+          tagMap,
+          collapsed,
+          toggleGroup,
+          onToggle: toggle,
+          onDrop: move,
+          onRename: rename,
+          onOpen: setDetailId,
+          isMobile: true,
+          readOnly,
+          fill: true
+        }
+      )) : /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        flex: 1,
+        minHeight: 0,
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gridTemplateRows: "1fr 1fr",
+        gap: 8
+      } }, QUADRANTS.map((q) => /* @__PURE__ */ import_react3.default.createElement(
+        GridQuadrant,
+        {
+          key: q.id,
+          q,
+          tasks: visible.filter((t) => t.quad === q.id),
+          tagMap,
+          onToggle: toggle,
+          onOpen: setDetailId,
+          onFocus: setFocusQuad
+        }
+      ))), !readOnly && /* @__PURE__ */ import_react3.default.createElement(
+        "button",
+        {
+          onClick: () => setAdding(true),
+          "aria-label": "Add task",
+          style: {
+            position: "fixed",
+            right: 18,
+            bottom: 22,
+            width: 56,
+            height: 56,
+            borderRadius: "50%",
+            background: "#e07b39",
+            border: "none",
+            color: "#fff",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            boxShadow: "0 6px 20px rgba(0,0,0,.5)",
+            zIndex: 50
+          }
+        },
+        /* @__PURE__ */ import_react3.default.createElement(Plus, { size: 27, strokeWidth: 2.5 })
+      ), overlays);
+    }
+    return /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      background: C.bg,
+      height: "100dvh",
+      padding: 20,
+      boxSizing: "border-box",
+      display: "flex",
+      flexDirection: "column",
+      overflow: "hidden",
+      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      maxWidth: 1500,
+      margin: "0 auto",
+      width: "100%",
+      flex: 1,
+      minHeight: 0,
+      display: "flex",
+      flexDirection: "column"
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      marginBottom: 14,
+      flexWrap: "wrap",
+      gap: 10,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement("h1", { style: { color: C.text, fontSize: 23, fontWeight: 600, margin: 0 } }, "Eisenhower Matrix"), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 8, alignItems: "center" } }, searchControl, syncBtn, completedBtn, /* @__PURE__ */ import_react3.default.createElement("button", { onClick: () => setShowSettings(true), "aria-label": "Settings", style: iconBtn }, /* @__PURE__ */ import_react3.default.createElement(Settings2, { size: 15 })))), banners, tags.length > 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { marginBottom: 13, flexShrink: 0 } }, filterBar), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      flex: 1,
+      minHeight: 0,
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gridTemplateRows: "1fr 1fr",
+      gap: 13
+    } }, QUADRANTS.map((q) => /* @__PURE__ */ import_react3.default.createElement(
+      ListQuadrant,
+      {
+        key: q.id,
+        q,
+        tasks: visible.filter((t) => t.quad === q.id),
+        tags,
+        tagMap,
+        collapsed,
+        toggleGroup,
+        onToggle: toggle,
+        onDrop: move,
+        onRename: rename,
+        onOpen: setDetailId,
+        isMobile: false,
+        readOnly,
+        fill: true
+      }
+    ))), !readOnly && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      marginTop: 13,
+      background: C.panel,
+      border: `1px solid ${C.panelEdge}`,
+      borderRadius: 9,
+      padding: 10,
+      flexShrink: 0
+    } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 7, flexWrap: "wrap" } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { position: "relative", flex: 1, minWidth: 200 } }, /* @__PURE__ */ import_react3.default.createElement(
+      "input",
+      {
+        ref: addRef,
+        value: draft,
+        onChange: (e) => setDraft(e.target.value),
+        onKeyDown: (e) => {
+          if (suggestions.length) {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setSugIndex((i) => (i + 1) % suggestions.length);
+              return;
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setSugIndex((i) => (i - 1 + suggestions.length) % suggestions.length);
+              return;
+            }
+            if (e.key === "Enter" || e.key === "Tab") {
+              e.preventDefault();
+              acceptSuggestion(suggestions[sugIndex]);
+              return;
+            }
+          }
+          if (e.key === "Enter") addFromBar();
+        },
+        placeholder: "Add a task \u2014 # to tag, ! for a date",
+        style: { ...field, width: "100%", fontSize: 13.5, boxSizing: "border-box" }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      TagSuggestions,
+      {
+        suggestions,
+        index: sugIndex,
+        onPick: acceptSuggestion,
+        above: true
+      }
+    )), /* @__PURE__ */ import_react3.default.createElement(
+      DateField,
+      {
+        value: draftDue,
+        onChange: (v) => setDraftDue(v || ""),
+        style: { ...field, color: draftDue ? C.text : C.dim, fontSize: 12.5 }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      QuadrantSelect,
+      {
+        value: draftQuad,
+        onChange: setDraftQuad,
+        above: true,
+        style: { width: 196 }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      RepeatSelect,
+      {
+        value: draftRepeat,
+        onChange: setDraftRepeat,
+        style: { width: 168 }
+      }
+    ), /* @__PURE__ */ import_react3.default.createElement(
+      "button",
+      {
+        onClick: addFromBar,
+        style: { ...btn, background: "#3a3a3a", color: C.text, padding: "9px 15px" }
+      },
+      /* @__PURE__ */ import_react3.default.createElement(Plus, { size: 13 }),
+      " Add"
+    )), invalid.length > 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      color: C.soon,
+      fontSize: 11.5,
+      marginTop: 8,
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 12 }), '"', invalid[0], `" isn't a valid tag \u2014 letters, numbers and hyphens only.`), /* @__PURE__ */ import_react3.default.createElement(DateMarkerHint, { parsed: marker }), draftTags.length > 0 && /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 6, marginTop: 9, alignItems: "center", flexWrap: "wrap" } }, /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 11, color: C.dimmer } }, "Tags on this task"), draftTags.map((n, i) => /* @__PURE__ */ import_react3.default.createElement(TagPill, { key: n + i, tag: tagMap[tagKey(n)] || { name: n, color: "#4a4a4a" } })), draftTags.some((n) => !tagMap[tagKey(n)]) && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 11, color: C.dimmer } }, "\xB7 grey ones are new"))), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+      marginTop: 7,
+      flexShrink: 0,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 10,
+      flexWrap: "wrap"
+    } }, /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.dimmer, fontSize: 11 } }, "Click a task to open it \xB7 double-click to rename \xB7 drag between quadrants"), /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.panelEdge } }, "|"), syncLine)), overlays);
+  }
+
+  // src/main.jsx
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react4.default.createElement(App, null));
+})();
