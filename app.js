@@ -7900,6 +7900,11 @@
         out.set(r.id, r);
         return;
       }
+      const ce = cur.epoch || 0, re = r.epoch || 0;
+      if (ce !== re) {
+        out.set(r.id, ce > re ? cur : r);
+        return;
+      }
       const win = pickNewer2(cur, r);
       out.set(r.id, { ...win, nextIndex: Math.max(cur.nextIndex || 0, r.nextIndex || 0) });
     });
@@ -7915,7 +7920,7 @@
   }
 
   // src/App.jsx
-  var SCHEMA_VERSION = 2;
+  var SCHEMA_VERSION = 3;
   var COMPLETED_RETENTION_DAYS = 730;
   var TOMBSTONE_RETENTION_DAYS = 60;
   var CONFLICT_RETENTION_DAYS = 30;
@@ -8510,7 +8515,7 @@
       x.id === value && /* @__PURE__ */ import_react3.default.createElement(Check, { size: 12, color: C.dim })
     )))));
   }
-  function RepeatSelect({ value, onChange, disabled, style }) {
+  function RepeatSelect({ value, onChange, disabled, style, noneLabel = "Does not repeat" }) {
     const [open, setOpen] = (0, import_react3.useState)(false);
     const [flip, setFlip] = (0, import_react3.useState)(false);
     const trigger = (0, import_react3.useRef)(null);
@@ -8525,7 +8530,7 @@
       setOpen(!open);
     };
     const active = !!(value && value.freq);
-    const label = active ? FREQ_LABEL[value.freq] : "Does not repeat";
+    const label = active ? describeSeries(value) : noneLabel;
     const set = (patch) => onChange({ ...value || {}, ...patch });
     return /* @__PURE__ */ import_react3.default.createElement("div", { style: { position: "relative", ...style } }, /* @__PURE__ */ import_react3.default.createElement(
       "button",
@@ -8594,7 +8599,7 @@
           textAlign: "left"
         }
       },
-      /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1 } }, "Does not repeat"),
+      /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1 } }, noneLabel),
       !active && /* @__PURE__ */ import_react3.default.createElement(Check, { size: 12, color: C.dim })
     ), FREQUENCIES.map((f) => /* @__PURE__ */ import_react3.default.createElement(
       "button",
@@ -8660,7 +8665,9 @@
     isMobile,
     readOnly,
     series,
-    onEndSeries
+    onEndSeries,
+    onMakeRecurring,
+    onUpdateSeries
   }) {
     const [picker, setPicker] = (0, import_react3.useState)(false);
     const [editingDesc, setEditingDesc] = (0, import_react3.useState)(!task.desc);
@@ -8810,29 +8817,21 @@
           setPicker(false);
         }
       }
-    ))))), series && /* @__PURE__ */ import_react3.default.createElement("div", { style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 9,
-      padding: "9px 16px",
-      borderTop: `1px solid ${C.panelEdge}`,
-      flexShrink: 0
-    } }, /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 13, color: C.later, style: { flexShrink: 0 } }), /* @__PURE__ */ import_react3.default.createElement("span", { style: { flex: 1, color: C.dim, fontSize: 12.5 } }, describeSeries(series)), !readOnly && /* @__PURE__ */ import_react3.default.createElement(
-      "button",
+    ))))), /* @__PURE__ */ import_react3.default.createElement("div", { style: { padding: "9px 16px", borderTop: `1px solid ${C.panelEdge}`, flexShrink: 0 } }, /* @__PURE__ */ import_react3.default.createElement(
+      RepeatSelect,
       {
-        onClick: () => onEndSeries(series.id),
-        style: {
-          background: "none",
-          border: `1px solid ${C.panelEdge}`,
-          color: C.dim,
-          fontSize: 12,
-          padding: "5px 10px",
-          borderRadius: 6,
-          cursor: "pointer",
-          flexShrink: 0
+        value: series ? { freq: series.freq, until: series.until || null } : null,
+        disabled: readOnly || !series && task.done,
+        noneLabel: series ? "Stop repeating" : "Does not repeat",
+        onChange: (v) => {
+          if (!v) {
+            if (series) onEndSeries(series.id);
+            return;
+          }
+          if (series) onUpdateSeries(series.id, v);
+          else onMakeRecurring(task.id, v);
         }
-      },
-      "End series"
+      }
     )), /* @__PURE__ */ import_react3.default.createElement("div", { style: {
       display: "flex",
       alignItems: "center",
@@ -8983,24 +8982,40 @@
     const list = task.tags || [];
     const extra = list.length - 1;
     const firstTag = list[0];
-    return /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", gap: 9, padding: "6px 2px", alignItems: "flex-start" } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: { marginTop: 1 } }, /* @__PURE__ */ import_react3.default.createElement(Checkbox, { done: task.done, color: quadColor, onToggle: () => onToggle(task.id) })), /* @__PURE__ */ import_react3.default.createElement("div", { onClick: () => onOpen(task.id), style: { flex: 1, minWidth: 0, cursor: "pointer" } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
-      fontSize: 13.5,
-      lineHeight: 1.32,
-      color: task.done ? C.dimmer : C.text,
-      textDecoration: task.done ? "line-through" : "none",
-      display: "-webkit-box",
-      WebkitLineClamp: 2,
-      WebkitBoxOrient: "vertical",
-      overflow: "hidden",
-      wordBreak: "break-word"
-    } }, task.title), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 5, marginTop: 3, minWidth: 0 } }, task.due && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 12, color: dueColor(task.due), flexShrink: 0 } }, formatDue(task.due, true)), firstTag && /* @__PURE__ */ import_react3.default.createElement(
-      TagPill,
+    return /* @__PURE__ */ import_react3.default.createElement(
+      "div",
       {
-        tag: tagMap[tagKey(firstTag)] || { name: firstTag, color: "#4a4a4a" },
-        size: 10,
-        maxWidth: 70
-      }
-    ), extra > 0 && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 10, color: C.dimmer, flexShrink: 0 } }, "+", extra), task.seriesId ? /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 9, color: C.dimmer, style: { flexShrink: 0 } }) : null, task.desc ? /* @__PURE__ */ import_react3.default.createElement(FileText, { size: 10, color: C.dimmer, style: { flexShrink: 0 } }) : null)));
+        onClick: (e) => {
+          if (!e.target.closest("[data-noopen]")) onOpen(task.id);
+        },
+        style: {
+          display: "flex",
+          gap: 9,
+          padding: "6px 2px",
+          alignItems: "flex-start",
+          cursor: "pointer"
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("div", { style: { marginTop: 1 } }, /* @__PURE__ */ import_react3.default.createElement(Checkbox, { done: task.done, color: quadColor, onToggle: () => onToggle(task.id) })),
+      /* @__PURE__ */ import_react3.default.createElement("div", { style: { flex: 1, minWidth: 0 } }, /* @__PURE__ */ import_react3.default.createElement("div", { style: {
+        fontSize: 13.5,
+        lineHeight: 1.32,
+        color: task.done ? C.dimmer : C.text,
+        textDecoration: task.done ? "line-through" : "none",
+        display: "-webkit-box",
+        WebkitLineClamp: 2,
+        WebkitBoxOrient: "vertical",
+        overflow: "hidden",
+        wordBreak: "break-word"
+      } }, task.title), /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 5, marginTop: 3, minWidth: 0 } }, task.due && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 12, color: dueColor(task.due), flexShrink: 0 } }, formatDue(task.due, true)), firstTag && /* @__PURE__ */ import_react3.default.createElement("span", { "data-noopen": true, style: { display: "inline-flex", minWidth: 0 } }, /* @__PURE__ */ import_react3.default.createElement(
+        TagPill,
+        {
+          tag: tagMap[tagKey(firstTag)] || { name: firstTag, color: "#4a4a4a" },
+          size: 10,
+          maxWidth: 70
+        }
+      )), extra > 0 && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 10, color: C.dimmer, flexShrink: 0 } }, "+", extra), task.seriesId ? /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 9, color: C.dimmer, style: { flexShrink: 0 } }) : null, task.desc ? /* @__PURE__ */ import_react3.default.createElement(FileText, { size: 10, color: C.dimmer, style: { flexShrink: 0 } }) : null))
+    );
   }
   function FullRow({ task, tagMap, quadColor, onToggle, onRename, onOpen, isMobile, readOnly }) {
     const [editing, setEditing] = (0, import_react3.useState)(false);
@@ -9026,13 +9041,18 @@
       {
         draggable: !isMobile && !editing && !readOnly,
         onDragStart: (e) => e.dataTransfer.setData("text/plain", task.id),
+        onClick: (e) => {
+          if (editing || e.target.closest("[data-noopen]")) return;
+          clearTimeout(timer.current);
+          timer.current = setTimeout(() => onOpen(task.id), 190);
+        },
         style: {
           display: "flex",
           alignItems: "center",
           gap: 10,
           padding: "7px 10px",
           borderRadius: 6,
-          cursor: isMobile || editing ? "default" : "grab"
+          cursor: editing ? "default" : "pointer"
         },
         onMouseEnter: (e) => e.currentTarget.style.background = C.row,
         onMouseLeave: (e) => e.currentTarget.style.background = "transparent"
@@ -9067,10 +9087,6 @@
       ) : /* @__PURE__ */ import_react3.default.createElement(
         "span",
         {
-          onClick: () => {
-            clearTimeout(timer.current);
-            timer.current = setTimeout(() => onOpen(task.id), 190);
-          },
           onDoubleClick: () => {
             clearTimeout(timer.current);
             if (isMobile || readOnly) onOpen(task.id);
@@ -9083,16 +9099,18 @@
             textDecoration: task.done ? "line-through" : "none",
             overflow: "hidden",
             textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-            cursor: "pointer"
+            whiteSpace: "nowrap"
           }
         },
         task.title
       ),
-      !editing && /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 7, flexShrink: 0 } }, task.seriesId ? /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 11, color: C.dimmer }) : null, task.desc ? /* @__PURE__ */ import_react3.default.createElement(FileText, { size: 12, color: C.dimmer }) : null, (task.tags || []).map((t) => /* @__PURE__ */ import_react3.default.createElement(TagPill, { key: t, tag: tagMap[tagKey(t)] || { name: t, color: "#4a4a4a" } })), task.due && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 12, color: dueColor(task.due), minWidth: 54, textAlign: "right" } }, formatDue(task.due)), /* @__PURE__ */ import_react3.default.createElement(
+      !editing && /* @__PURE__ */ import_react3.default.createElement("div", { style: { display: "flex", alignItems: "center", gap: 7, flexShrink: 0 } }, task.seriesId ? /* @__PURE__ */ import_react3.default.createElement(Repeat, { size: 11, color: C.dimmer }) : null, task.desc ? /* @__PURE__ */ import_react3.default.createElement(FileText, { size: 12, color: C.dimmer }) : null, (task.tags || []).length > 0 && /* @__PURE__ */ import_react3.default.createElement("span", { "data-noopen": true, style: { display: "inline-flex", alignItems: "center", gap: 7 } }, (task.tags || []).map((t) => /* @__PURE__ */ import_react3.default.createElement(TagPill, { key: t, tag: tagMap[tagKey(t)] || { name: t, color: "#4a4a4a" } }))), task.due && /* @__PURE__ */ import_react3.default.createElement("span", { style: { fontSize: 12, color: dueColor(task.due), minWidth: 54, textAlign: "right" } }, formatDue(task.due)), /* @__PURE__ */ import_react3.default.createElement(
         "button",
         {
-          onClick: () => onOpen(task.id),
+          onClick: (e) => {
+            e.stopPropagation();
+            onOpen(task.id);
+          },
           "aria-label": "Open task",
           style: {
             background: "none",
@@ -10196,6 +10214,66 @@
         }), true)
       });
     };
+    const makeRecurring = (id, repeat) => {
+      if (!repeat || !repeat.freq) return;
+      const t = tasks.find((x) => x.id === id);
+      if (!t || t.done) return;
+      const stamp2 = nowUTC();
+      const today2 = todayFloating();
+      const start = t.due || today2;
+      const seriesId = uid();
+      let next = 0;
+      if (start < today2) {
+        next = 1;
+        while (next < 600 && occurrenceDate(start, repeat.freq, next) < today2) next++;
+      }
+      const series = {
+        id: seriesId,
+        title: t.title,
+        quad: t.quad,
+        tags: (t.tags || []).slice(),
+        desc: t.desc || "",
+        freq: repeat.freq,
+        start,
+        until: repeat.until || null,
+        nextIndex: next,
+        epoch: 0,
+        updatedAt: stamp2
+      };
+      const first = instanceId(seriesId, start);
+      mutate((st) => generateDue({
+        ...st,
+        series: [...st.series || [], series],
+        tasks: st.tasks.map((x) => x.id === id ? { id, deletedAt: stamp2, updatedAt: stamp2 } : x).concat([{ ...t, id: first, seriesId, due: start, updatedAt: stamp2 }])
+      }, today2, stamp2), true);
+      setDetailId(first);
+    };
+    const updateSeries = (id, repeat) => {
+      if (!repeat || !repeat.freq) return;
+      const stamp2 = nowUTC();
+      const today2 = todayFloating();
+      mutate((st) => {
+        const s = (st.series || []).find((r) => r.id === id && !r.deletedAt);
+        if (!s) return st;
+        const until = repeat.until || null;
+        if (repeat.freq === s.freq && until === (s.until || null)) return st;
+        let nextS = { ...s, until, updatedAt: stamp2 };
+        if (repeat.freq !== s.freq) {
+          const dates = st.tasks.filter((x) => x.seriesId === id && !x.deletedAt && x.due).map((x) => x.due).sort();
+          nextS = {
+            ...nextS,
+            freq: repeat.freq,
+            start: dates.length ? dates[dates.length - 1] : today2,
+            nextIndex: 1,
+            epoch: (s.epoch || 0) + 1
+          };
+        }
+        return generateDue({
+          ...st,
+          series: st.series.map((r) => r.id === id ? nextS : r)
+        }, today2, stamp2);
+      }, true);
+    };
     const validateTag = (name, exceptKey) => {
       const n = String(name || "").trim().replace(/^#/, "");
       if (!n) return { ok: false, error: "Tag name can't be empty." };
@@ -10593,7 +10671,9 @@
         onDelete: requestDelete,
         onToggle: toggle,
         series: detail.seriesId ? (state.series || []).find((r) => r.id === detail.seriesId && !r.deletedAt) : null,
-        onEndSeries: endSeries
+        onEndSeries: endSeries,
+        onMakeRecurring: makeRecurring,
+        onUpdateSeries: updateSeries
       }
     ), showCompleted && /* @__PURE__ */ import_react3.default.createElement(
       CompletedPanel,
@@ -10896,3 +10976,74 @@
   // src/main.jsx
   (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react4.default.createElement(App, null));
 })();
+/*! Bundled license information:
+
+react/cjs/react.production.min.js:
+  (**
+   * @license React
+   * react.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+scheduler/cjs/scheduler.production.min.js:
+  (**
+   * @license React
+   * scheduler.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react-dom/cjs/react-dom.production.min.js:
+  (**
+   * @license React
+   * react-dom.production.min.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+lucide-react/dist/esm/shared/src/utils.js:
+lucide-react/dist/esm/defaultAttributes.js:
+lucide-react/dist/esm/Icon.js:
+lucide-react/dist/esm/createLucideIcon.js:
+lucide-react/dist/esm/icons/arrow-left.js:
+lucide-react/dist/esm/icons/calendar-clock.js:
+lucide-react/dist/esm/icons/calendar.js:
+lucide-react/dist/esm/icons/check.js:
+lucide-react/dist/esm/icons/chevron-right.js:
+lucide-react/dist/esm/icons/circle-check.js:
+lucide-react/dist/esm/icons/cloud-off.js:
+lucide-react/dist/esm/icons/cloud.js:
+lucide-react/dist/esm/icons/download.js:
+lucide-react/dist/esm/icons/file-text.js:
+lucide-react/dist/esm/icons/filter.js:
+lucide-react/dist/esm/icons/key-round.js:
+lucide-react/dist/esm/icons/log-out.js:
+lucide-react/dist/esm/icons/pencil.js:
+lucide-react/dist/esm/icons/plus.js:
+lucide-react/dist/esm/icons/refresh-cw.js:
+lucide-react/dist/esm/icons/repeat.js:
+lucide-react/dist/esm/icons/rotate-ccw.js:
+lucide-react/dist/esm/icons/search.js:
+lucide-react/dist/esm/icons/settings-2.js:
+lucide-react/dist/esm/icons/trash-2.js:
+lucide-react/dist/esm/icons/triangle-alert.js:
+lucide-react/dist/esm/icons/upload.js:
+lucide-react/dist/esm/icons/x.js:
+lucide-react/dist/esm/lucide-react.js:
+  (**
+   * @license lucide-react v0.383.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   *)
+*/
