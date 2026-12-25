@@ -8107,6 +8107,35 @@
   function reconcile(mine, theirs) {
     return purge(generateDue(mergeStates(mine, theirs), todayFloating(), nowUTC()));
   }
+  function replaceState(current, next, stamp) {
+    /* An import has to win the next merge on every device. Imported records are
+       re-stamped as the newest version, and anything the file doesn't contain
+       is recorded as deleted rather than just left out. */
+    const replaceList = (cur, imported, key, bury) => {
+      const old = new Map((cur || []).map((r) => [key(r), r]));
+      const seen = new Set((imported || []).map(key));
+      const kept = (imported || []).map((r) => {
+        const was = old.get(key(r));
+        const out = { ...r, updatedAt: stamp };
+        if (r.deletedAt) {
+          if (!was || was.deletedAt) return r;
+          out.deletedAt = stamp;
+        }
+        if (was && (was.epoch !== void 0 || r.epoch !== void 0)) {
+          out.epoch = Math.max(was.epoch || 0, r.epoch || 0) + 1;
+        }
+        return out;
+      });
+      const removed = (cur || []).filter((r) => !seen.has(key(r))).map((r) => r.deletedAt ? r : { ...bury(r), deletedAt: stamp, updatedAt: stamp });
+      return [...kept, ...removed];
+    };
+    return {
+      ...next,
+      tasks: replaceList(current.tasks, next.tasks, (t) => t.id, (t) => ({ id: t.id })),
+      tags: replaceList(current.tags, next.tags, (t) => tagKey(t.name), (t) => t),
+      series: replaceList(current.series, next.series, (r) => r.id, (r) => r)
+    };
+  }
   function purgePreview(state) {
     const t = state.tasks.filter((x) => x.deletedAt && ageDays(x.deletedAt) >= TOMBSTONE_RETENTION_DAYS || x.done && x.completedAt && ageDays(x.completedAt) >= COMPLETED_RETENTION_DAYS).length;
     const c = (state.conflicts || []).filter((x) => ageDays(x.capturedAt) >= CONFLICT_RETENTION_DAYS).length;
@@ -9423,6 +9452,7 @@
     onExportJson,
     onExportCsv,
     onImport,
+    importError,
     onForcePurge,
     purgeInfo,
     cfg,
@@ -9638,7 +9668,15 @@
           e.target.value = "";
         }
       }
-    )), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 11.5, marginTop: 9, lineHeight: 1.5 } }, "Export is the escape hatch. Keep a copy somewhere other than this browser."), /* @__PURE__ */ import_react3.default.createElement("div", { style: { ...sectionLabel, margin: "22px 0 9px" } }, "SYNC"), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dim, fontSize: 12.5, lineHeight: 1.6, marginBottom: 10 } }, cfg ? /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, "Connected to ", /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.text } }, cfg.owner, "/", cfg.repo)) : "Not connected."), cfg && /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onDisconnect, style: {
+    )), importError && /* @__PURE__ */ import_react3.default.createElement("div", { role: "alert", style: {
+      color: C.text,
+      fontSize: 12.5,
+      lineHeight: 1.5,
+      marginTop: 9,
+      display: "flex",
+      alignItems: "center",
+      gap: 6
+    } }, /* @__PURE__ */ import_react3.default.createElement(TriangleAlert, { size: 14, color: C.overdue, style: { flexShrink: 0 } }), " ", importError), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dimmer, fontSize: 11.5, marginTop: 9, lineHeight: 1.5 } }, "Export is the escape hatch. Keep a copy somewhere other than this browser."), /* @__PURE__ */ import_react3.default.createElement("div", { style: { ...sectionLabel, margin: "22px 0 9px" } }, "SYNC"), /* @__PURE__ */ import_react3.default.createElement("div", { style: { color: C.dim, fontSize: 12.5, lineHeight: 1.6, marginBottom: 10 } }, cfg ? /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, "Connected to ", /* @__PURE__ */ import_react3.default.createElement("span", { style: { color: C.text } }, cfg.owner, "/", cfg.repo)) : "Not connected."), cfg && /* @__PURE__ */ import_react3.default.createElement("button", { onClick: onDisconnect, style: {
       background: "none",
       border: `1px solid ${C.panelEdge}`,
       color: C.dim,
@@ -9897,6 +9935,7 @@
     const [undo, setUndo] = (0, import_react3.useState)(null);
     const [confirm, setConfirm] = (0, import_react3.useState)(null);
     const [saveError, setSaveError] = (0, import_react3.useState)(null);
+    const [importError, setImportError] = (0, import_react3.useState)("");
     const [draft, setDraft] = (0, import_react3.useState)("");
     const [draftQuad, setDraftQuad] = (0, import_react3.useState)("q1");
     const [draftDue, setDraftDue] = (0, import_react3.useState)("");
@@ -10018,9 +10057,9 @@
         return;
       }
       clearFailure();
-      shaRef.current = r.sha;
       setLastSync(Date.now());
       if (!r.data) {
+        shaRef.current = r.sha;
         dirtyRef.current = true;
         return;
       }
@@ -10030,11 +10069,18 @@
       }
       const merged = reconcile(stateRef.current, normalise(r.data));
       const changed = JSON.stringify(merged) !== JSON.stringify(stateRef.current);
-      if (!changed) return;
-      if (editingRef.current && !(opts && opts.force)) {
-        setIncoming(merged);
+      if (!changed) {
+        shaRef.current = r.sha;
+        setIncoming(null);
         return;
       }
+      if (editingRef.current && !(opts && opts.force)) {
+        /* Keep the old sha while these changes wait. A save made in the
+           meantime is then rejected by GitHub and merged, not overwritten. */
+        setIncoming(normalise(r.data));
+        return;
+      }
+      shaRef.current = r.sha;
       setState(merged);
       setIncoming(null);
       dirtyRef.current = true;
@@ -10045,13 +10091,16 @@
       if (!c || readOnly || inFlight.current || !dirtyRef.current) return;
       inFlight.current = true;
       setSyncing(true);
-      let r = await pushRemote(c, stateRef.current, shaRef.current, "Update tasks");
+      let sent = stateRef.current;
+      let r = await pushRemote(c, sent, shaRef.current, "Update tasks");
       if (!r.ok && r.kind === "conflict") {
         const latest = await fetchRemote(c);
         if (latest.ok && latest.data) {
           const merged = reconcile(stateRef.current, normalise(latest.data));
           setState(merged);
+          setIncoming(null);
           stateRef.current = merged;
+          sent = merged;
           shaRef.current = latest.sha;
           await saveLocal(merged);
           r = await pushRemote(c, merged, latest.sha, "Update tasks (merged)");
@@ -10065,9 +10114,15 @@
       }
       clearFailure();
       shaRef.current = r.sha;
+      setLastSync(Date.now());
+      if (stateRef.current !== sent) {
+        /* Something changed while this save was on its way: send that too. */
+        clearTimeout(pushTimer.current);
+        pushTimer.current = setTimeout(push, 400);
+        return;
+      }
       dirtyRef.current = false;
       setPending(false);
-      setLastSync(Date.now());
     }, [readOnly]);
     const markDirty = (0, import_react3.useCallback)((immediate) => {
       dirtyRef.current = true;
@@ -10118,7 +10173,7 @@
     }, [push, pull]);
     const acceptIncoming = () => {
       if (!incoming) return;
-      setState(incoming);
+      setState((s) => reconcile(s, incoming));
       setIncoming(null);
       scheduleSave(true);
     };
@@ -10414,35 +10469,39 @@
     const exportJson = () => download(`matrix-${stamp}.json`, JSON.stringify(stateRef.current, null, 2), "application/json");
     const exportCsv = () => download(`matrix-completed-${stamp}.csv`, exportCompletedCsv(tasks), "text/csv");
     const importJson = (file) => {
+      setImportError("");
       const reader = new FileReader();
       reader.onload = () => {
         let parsed;
         try {
           parsed = JSON.parse(String(reader.result));
         } catch (e) {
-          setSaveError("that file isn't valid JSON");
+          setImportError("That file isn't a matrix export. Nothing was changed.");
           return;
         }
         if (!parsed || !Array.isArray(parsed.tasks)) {
-          setSaveError("that file doesn't look like a matrix export");
+          setImportError("That file isn't a matrix export. Nothing was changed.");
           return;
         }
         if ((parsed.version || 1) > SCHEMA_VERSION) {
-          setSaveError("that file was written by a newer version of the app");
+          setImportError("That file was made by a newer version of the app. Refresh this page, then try again. Nothing was changed.");
           return;
         }
+        const live = (list) => list.filter((t) => !t.deletedAt).length;
+        const have = live(tasks);
         setConfirm({
           title: "Replace everything?",
-          message: `This replaces your ${tasks.length} current record${tasks.length === 1 ? "" : "s"} with ${parsed.tasks.length} from the file. Export first if you want a copy.`,
+          message: `This replaces your ${have} current task${have === 1 ? "" : "s"} with ${live(parsed.tasks)} from the file, on every device. Export first if you want a copy.`,
           confirmLabel: "Replace",
           run: () => {
-            setState(reconcile(EMPTY, normalise(parsed)));
-            scheduleSave(true);
+            const next = reconcile(EMPTY, normalise(parsed));
+            mutate((s) => replaceState(s, next, nowUTC()), true);
+            setUndo(null);
             setShowSettings(false);
           }
         });
       };
-      reader.onerror = () => setSaveError("couldn't read that file");
+      reader.onerror = () => setImportError("That file couldn't be read. Nothing was changed.");
       reader.readAsText(file);
     };
     const forcePurge = () => mutate((s) => purge(s), true);
@@ -10692,7 +10751,10 @@
         tasks,
         conflicts: state.conflicts || [],
         isMobile,
-        onClose: () => setShowSettings(false),
+        onClose: () => {
+          setShowSettings(false);
+          setImportError("");
+        },
         onAddTag: addTag,
         onRenameTag: renameTag,
         onRecolour: recolour,
@@ -10700,6 +10762,7 @@
         onExportJson: exportJson,
         onExportCsv: exportCsv,
         onImport: importJson,
+        importError,
         onForcePurge: forcePurge,
         purgeInfo,
         cfg,
